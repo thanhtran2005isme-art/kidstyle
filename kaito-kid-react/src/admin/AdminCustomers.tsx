@@ -301,44 +301,11 @@ export default function AdminCustomers() {
         <div className="customers-concierge-shell">
         <aside className="customers-sideboard">
           <section className="customers-brand-card">
-            <span className="customers-overline">Quản lý khách hàng</span>
             <h1>Khách hàng</h1>
-            <p>
-              Quản lý tệp khách, lọc phân khúc và mở nhanh hồ sơ chăm sóc trên cùng một màn hình.
-            </p>
+            <p>Tìm kiếm và xem hồ sơ khách hàng.</p>
           </section>
 
-          <section className="customers-side-panel customers-snapshot-panel">
-            <div className="customers-side-head">
-              <span className="customers-overline">Tổng quan</span>
-              <strong>{stats.total} hồ sơ</strong>
-            </div>
-
-            <div className="customers-stat-stack">
-              <article className="customers-stat-card">
-                <div className="customers-stat-icon"><AdminIcon name="fa-users" /></div>
-                <div><span>Tổng khách hàng</span><strong>{stats.total}</strong></div>
-              </article>
-              <article className="customers-stat-card">
-                <div className="customers-stat-icon is-vip"><AdminIcon name="fa-star" /></div>
-                <div><span>Khách VIP</span><strong>{stats.vip}</strong></div>
-              </article>
-              <article className="customers-stat-card">
-                <div className="customers-stat-icon is-new"><AdminIcon name="fa-user-plus" /></div>
-                <div><span>Khách mới</span><strong>{stats.newCustomers}</strong></div>
-              </article>
-              <article className="customers-stat-card">
-                <div className="customers-stat-icon is-risk"><AdminIcon name="fa-refresh" /></div>
-                <div><span>Cần kích hoạt lại</span><strong>{stats.atRisk}</strong></div>
-              </article>
-            </div>
-
-            <div className="customers-money-block">
-              <span className="customers-overline">Tổng chi tiêu</span>
-              <strong>{formatCurrency(stats.totalRevenue)}</strong>
-              <p>{stats.repeated} khách đã mua từ 2 đơn trở lên, {stats.tagged} hồ sơ đã có gắn tag.</p>
-            </div>
-          </section>
+          <p>Tổng khách hàng: {stats.total}</p>
 
           <section className="customers-side-panel customers-filter-panel">
             <div className="customers-side-head">
@@ -384,29 +351,7 @@ export default function AdminCustomers() {
             </div>
           </section>
 
-          <section className="customers-side-panel customers-care-panel">
-            <div className="customers-side-head">
-              <span className="customers-overline">Nhịp chăm sóc</span>
-              <strong>Nhịp chăm sóc</strong>
-            </div>
-
-            <div className="customers-care-list">
-              {careCounts.map((item) => (
-                <div key={item.value} className="customers-care-row">
-                  <div>
-                    <strong>{item.label}</strong>
-                    <p>{item.detail}</p>
-                  </div>
-                  <span>{item.count}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="customers-side-footnote">
-              <AdminIcon name="fa-circle-info" />
-              <span>{stats.noPhone} khách chưa có số điện thoại để chăm sóc trực tiếp.</span>
-            </div>
-          </section>
+          
         </aside>
 
         <section className="customers-roster-stage">
