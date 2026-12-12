@@ -13,7 +13,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import {
   couponApi, settingsApi, shippingApi, paymentApi, cartApi, addressApi,
-  type SettingDTO, type ShippingQuoteOption, type ComboDiscountResult,
+  type SettingDTO, type ShippingQuoteOption,
 } from '../services/api';
 import apiClient from '../services/apiClient';
 import CheckoutForm from '../components/checkout/CheckoutForm';
@@ -55,8 +55,6 @@ export default function Checkout() {
   const [selectedShipping, setSelectedShipping] = useState<ShippingQuoteOption | null>(null);
   const [shippingLoading, setShippingLoading] = useState(false);
 
-  // Combo discount (server-evaluated)
-  const [combo, setCombo] = useState<ComboDiscountResult | null>(null);
 
   // Step state
   const [paymentStep, setPaymentStep] = useState(false);
@@ -67,7 +65,7 @@ export default function Checkout() {
   const [allowSimulatePaid, setAllowSimulatePaid] = useState(false);
 
   const shippingFee = selectedShipping?.fee ?? 0;
-  const comboDiscount = combo?.eligible ? combo.discount : 0;
+  const comboDiscount = 0;
   const total = useMemo(
     () => Math.max(0, subtotal - couponDiscount - comboDiscount) + shippingFee,
     [subtotal, couponDiscount, comboDiscount, shippingFee],
@@ -111,13 +109,6 @@ export default function Checkout() {
     });
   }, [subtotal, appliedCoupon]);
 
-  // Combo discount
-  useEffect(() => {
-    if (cart.length === 0) { setCombo(null); return; }
-    void cartApi.getComboDiscount().then((r) => {
-      if (r.success && r.data) setCombo(r.data); else setCombo(null);
-    });
-  }, [cart]);
 
   // Quote phí ship khi địa chỉ đổi
   useEffect(() => {
@@ -326,7 +317,7 @@ export default function Checkout() {
           shippingFee={shippingFee}
           couponCode={appliedCoupon}
           couponDiscount={couponDiscount}
-          comboLabel={combo?.eligible ? `Mua kèm −${combo.percent}%` : undefined}
+          comboLabel={undefined}
           comboDiscount={comboDiscount}
           total={total}
           promoInput={promoInput}
