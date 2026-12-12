@@ -683,8 +683,20 @@ select.form-control {
   color: var(--primary-color);
 }
 
-.admin-confirm-modal {
+/* Customer pages also define .modal globally as a hidden, fixed overlay.
+   Scope the admin confirmation panel so those rules cannot hide it. */
+.admin-confirm-overlay.active > .admin-confirm-modal {
+  display: block;
+  position: relative;
+  inset: auto;
+  padding: 0;
+  width: min(90%, 560px);
   max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 24px;
+  transform: none;
 }
 
 .admin-confirm-header {
