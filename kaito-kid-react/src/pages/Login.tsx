@@ -7,7 +7,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFocusTrap } from '../hooks/useFocusTrap';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import {
   PiEnvelopeFill,
@@ -83,8 +83,10 @@ export default function Login({ initialTab = 'login' }: { initialTab?: Tab }) {
   const navigate = useNavigate();
   const { login, register } = useAuth();
 
-  const [tab, setTab] = useState<Tab>(initialTab);
-  useEffect(() => { setTab(initialTab); }, [initialTab]);
+  const [params] = useSearchParams();
+  const requestedTab = params.get('tab') === 'register' ? 'register' : initialTab;
+  const [tab, setTab] = useState<Tab>(requestedTab);
+  useEffect(() => { setTab(requestedTab); }, [requestedTab]);
   const [loading, setLoading] = useState(false);
   const [twoFaState, setTwoFaState] = useState<{ identifier: string; password: string } | null>(null);
   const [twoFaCode, setTwoFaCode] = useState('');
