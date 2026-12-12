@@ -419,7 +419,7 @@ export default function Home() {
 
       <section className="products-section" id="section-newarrivals">
         <div className="section-header">
-          <h2>NEW ARRIVALS</h2>
+          <h2>HÀNG MỚI</h2>
           <p>Cập nhật mẫu mới mỗi tuần</p>
         </div>
 
@@ -497,7 +497,7 @@ export default function Home() {
 
       <section className="products-section bestseller-section" id="section-bestsellers">
         <div className="section-header">
-          <h2>BEST SELLERS</h2>
+          <h2>SẢN PHẨM BÁN CHẠY</h2>
           <p>Được yêu thích nhất tuần này</p>
         </div>
 
@@ -799,9 +799,9 @@ export default function Home() {
         <div className="newsletter-social-container">
           <div className="newsletter-box">
             <h3>Nhận ưu đãi & tin mới nhất</h3>
-            <p>Đăng ký email để nhận voucher 10% cho đơn đầu tiên</p>
+            <p>Đăng ký email để nhận thông tin ưu đãi</p>
 
-            <form className="newsletter-form" onSubmit={async (event) => {
+            <form id="kidstyle-home-newsletter" className="newsletter-form" onSubmit={async (event) => {
               event.preventDefault();
               if (!newsletterEmail.trim() || !newsletterEmail.includes('@')) {
                 toast.error('Vui lòng nhập email hợp lệ');
@@ -819,15 +819,15 @@ export default function Home() {
               }
             }}>
               <input type="email" placeholder="Email của bạn" required value={newsletterEmail} onChange={(e) => setNewsletterEmail(e.target.value)} disabled={newsletterSubmitting} />
-              <button type="submit">
+              <button type="submit" disabled={newsletterSubmitting}>
                 <PiPaperPlaneTiltFill aria-hidden="true" />
                 <span>Đăng ký</span>
               </button>
             </form>
 
             <label className="checkbox-label">
-              <input type="checkbox" required />
-              <span>Tôi đồng ý với Chính sách bảo mật</span>
+              <input type="checkbox" form="kidstyle-home-newsletter" required />
+              <span>Tôi đồng ý với <Link to="/pages/privacy">Chính sách bảo mật</Link></span>
             </label>
           </div>
 
