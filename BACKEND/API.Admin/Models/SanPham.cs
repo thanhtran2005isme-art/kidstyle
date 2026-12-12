@@ -27,7 +27,7 @@ public class SanPham
     public string MaSanPham { get; set; } = string.Empty;
     public string? Slug { get; set; }
     public string? Menu { get; set; }
-    public int? BoSuuTapId { get; set; }
+
     public string? MetaTitle { get; set; }
     public string? MetaDescription { get; set; }
     public bool LaSanPhamMoi { get; set; }
