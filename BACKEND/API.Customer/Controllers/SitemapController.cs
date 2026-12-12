@@ -19,7 +19,7 @@ public class SitemapController(CustomerDbContext db) : ControllerBase
         var baseUrl = $"{Request.Scheme}://{Request.Host}".TrimEnd('/');
 
         var products = await db.Products
-            .Where(p => p.Status == "active")
+            .Where(p => p.Status == "active" && p.Gender == "Tre em")
             .Select(p => new { p.Id, p.Slug, p.UpdatedAt, p.CreatedAt })
             .ToListAsync();
 
@@ -37,8 +37,6 @@ public class SitemapController(CustomerDbContext db) : ControllerBase
         {
             ("/", 1.0, "daily"),
             ("/products", 0.9, "daily"),
-            ("/women", 0.9, "daily"),
-            ("/men", 0.9, "daily"),
             ("/kids", 0.9, "daily"),
             ("/new-in", 0.8, "daily"),
             ("/sale", 0.8, "daily"),
@@ -57,9 +55,7 @@ public class SitemapController(CustomerDbContext db) : ControllerBase
         // Products
         foreach (var p in products)
         {
-            var loc = string.IsNullOrEmpty(p.Slug)
-                ? $"{baseUrl}/product/{p.Id}"
-                : $"{baseUrl}/p/{p.Slug}";
+            var loc = $"{baseUrl}/product/{p.Id}";
             var lastmod = (p.UpdatedAt ?? p.CreatedAt).ToString("yyyy-MM-dd");
             sb.Append("<url><loc>").Append(loc).Append("</loc>")
               .Append("<lastmod>").Append(lastmod).Append("</lastmod>")
