@@ -12,6 +12,7 @@ export interface ProductDTO {
   name: string;
   category: string;
   subcategory?: string;
+  ageGroup?: string;
   gender: string;
   price: number;
   oldPrice: number | null;
@@ -52,6 +53,7 @@ export interface ProductDetailDTO extends ProductDTO {
 export interface ProductsPagedResult {
   items: ProductDTO[];
   total: number;
+  totalCount?: number;
   page: number;
   pageSize: number;
 }
@@ -84,6 +86,7 @@ function mapProductDTOToProduct(dto: ProductDTO): Product {
     name: dto.name,
     category: dto.category,
     subcategory: dto.subcategory,
+    ageGroup: dto.ageGroup,
     gender: dto.gender,
     price: dto.price,
     oldPrice: dto.oldPrice,
@@ -178,7 +181,7 @@ export const productApi = {
         success: true,
         data: {
           products,
-          total: response.data.total,
+          total: response.data.totalCount ?? response.data.total,
           page: response.data.page,
           pageSize: response.data.pageSize,
         },
