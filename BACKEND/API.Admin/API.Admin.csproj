@@ -28,6 +28,16 @@
   <!-- SQL Server migrations are retained for historical reference only. -->
   <ItemGroup>
     <Compile Remove="Migrations/**/*.cs" />
+    <!-- Retired store modules: not compiled or exposed as controllers. -->
+    <Compile Remove="Controllers/AdminCollectionsController.cs" />
+    <Compile Remove="Controllers/AdminFlashSalesController.cs" />
+    <Compile Remove="Controllers/AdminHomepageBlocksController.cs" />
+    <Compile Remove="Controllers/AdminHomepageController.cs" />
+    <Compile Remove="Controllers/AdminLookbookController.cs" />
+    <Compile Remove="Controllers/AdminMenusController.cs" />
+    <Compile Remove="Controllers/AdminPagesController.cs" />
+    <Compile Remove="Controllers/AdminPromotionsController.cs" />
+    <Compile Remove="Controllers/FlashSalesController.cs" />
   </ItemGroup>
 
 </Project>
