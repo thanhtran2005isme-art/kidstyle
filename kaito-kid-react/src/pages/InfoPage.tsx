@@ -11,8 +11,8 @@ const pages: Record<string, Info> = {
   returns: { title: 'Thông tin đổi trả và bảo hành', paragraphs: ['Kiểm tra kích thước, chất liệu và tình trạng sản phẩm khi nhận hàng. Nếu cần hỗ trợ, chuẩn bị mã đơn hàng và thông tin sản phẩm.', 'Điều kiện, thời hạn và chi phí đổi trả hoặc bảo hành chính thức đang chờ đơn vị vận hành phê duyệt.'], link: { to: '/orders', label: 'Xem đơn hàng' } },
   shipping: { title: 'Thông tin giao nhận', paragraphs: ['Nhập địa chỉ giao hàng chính xác và kiểm tra phương thức giao nhận tại bước đặt hàng.', 'Phí, phạm vi và thời gian giao hàng phụ thuộc cấu hình vận chuyển. Thông tin thương mại chính thức đang chờ phê duyệt.'] },
   membership: { title: 'Thông tin thành viên', paragraphs: ['Tài khoản giúp quản lý đơn hàng, địa chỉ và danh sách yêu thích. Các chương trình tích điểm, hạng thành viên và ưu đãi phụ thuộc cấu hình hiện hành.'], link: { to: '/account', label: 'Tài khoản của tôi' } },
-  contact: { title: 'Liên hệ và hỗ trợ', paragraphs: ['Bạn có thể mở công cụ hỗ trợ trực tuyến ở góc dưới màn hình để trao đổi về sản phẩm hoặc đơn hàng.', 'Kênh hotline, email, địa chỉ cửa hàng và mạng xã hội chính thức chưa được xác nhận.'] },
-  faq: { title: 'Câu hỏi thường gặp', paragraphs: ['Chọn size như thế nào? Hãy đối chiếu kích thước của bé với bảng size của từng sản phẩm; độ tuổi chỉ là tham khảo.', 'Xem đơn hàng ở đâu? Đăng nhập và mở mục đơn hàng của tôi.', 'Cần thêm trợ giúp? Sử dụng công cụ hỗ trợ trực tuyến.'], link: { to: '/pages/contact', label: 'Liên hệ và hỗ trợ' } },
+  contact: { title: 'Liên hệ và hỗ trợ', paragraphs: ['Đăng nhập để xem thông tin đơn hàng. Kênh hỗ trợ chính thức sẽ được công bố khi cửa hàng đi vào hoạt động.', 'Kênh hotline, email, địa chỉ cửa hàng và mạng xã hội chính thức chưa được xác nhận.'] },
+  faq: { title: 'Câu hỏi thường gặp', paragraphs: ['Chọn size như thế nào? Hãy đối chiếu kích thước của bé với bảng size của từng sản phẩm; độ tuổi chỉ là tham khảo.', 'Xem đơn hàng ở đâu? Đăng nhập và mở mục đơn hàng của tôi.', 'Cần thêm trợ giúp? Xem trang liên hệ.'], link: { to: '/pages/contact', label: 'Liên hệ và hỗ trợ' } },
 };
 
 export function NotFound() {
@@ -33,6 +33,5 @@ export default function InfoPage() {
     <h1 style={{ fontSize: 'clamp(24px, 4vw, 36px)', margin: '22px 0' }}>{page.title}</h1>
     {page.paragraphs.map((paragraph) => <p key={paragraph} style={{ margin: '0 0 16px' }}>{paragraph}</p>)}
     {page.link && <p><Link to={page.link.to}>{page.link.label}</Link></p>}
-    {slug === 'contact' && <button type="button" onClick={() => document.querySelector<HTMLButtonElement>('.kk-chat__bubble')?.click()}>Mở hỗ trợ trực tuyến</button>}
   </article>;
 }
