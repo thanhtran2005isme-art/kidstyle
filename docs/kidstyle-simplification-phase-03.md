@@ -1,0 +1,17 @@
+# KidStyle — phase 3: core MySQL schema (2026-12-12)
+
+## Source scope
+Baseline: 51 tables. Fresh-install SQL now creates 35; static statement audit found 25 remaining FK references and 51 explicit indexes, all referencing retained tables. The init script expects 35 tables. Existing local database has NOT been migrated yet; it was last verified with 51 tables. No live data was deleted.
+
+Retired (16): BoSuuTap, KhuyenMai, FlashSale, ChiTietFlashSale, Lookbook, LookbookHotspot, TrangTinh, MenuDieuHuong, CauHinhTrangChu, HomepageBlock, CuocHoiThoai, TinNhan, SanPhamEmbedding, LichSuDiem, DangKyNewsletter, GioiThieu.
+Retained (35): NguoiDung, DanhMuc, SanPham, ThuocTinhSanPham, GioHang, DonHang, ChiTietDonHang, DanhSachYeuThich, DanhGia, DiaChi, MaGiamGia, Banner, TonKho_LichSu, CanhBaoTonKho, CauHinhCuaHang, LichSuThanhToan, ThongBao, NhatKyHoatDong, NhaCungCap, PhieuNhap, ChiTietPhieuNhap, TonKhoBienThe, PasswordResetToken, OtpCode, LoginActivity, EmailVerificationToken, BangSize, CauHoiSanPham, PhienXemSanPham, LichSuTrangThaiVanChuyen, VaiTro, QuyenHan, VaiTro_QuyenHan, NhanVien, LichSuDangNhapNV.
+
+Admin/Customer DbContexts removed retired mappings. Product models and API mapping no longer access SanPham.BoSuuTapId. Auth DbContext unchanged. Chat services and old chat-only tests excluded from compilation, historical source retained. Added 3 EF model regression tests across all DbContexts (not executed yet); 3 catalog tests remain active. Legacy loyalty/referral/social columns and permission seeds are retained for compatibility; no account or permission deletion. CauHoiSanPham and PhienXemSanPham still have active product-detail calls, so deferred. BangSize and product attributes retained. Payment/inventory/audit tables retained even where not currently populated.
+
+## FK audit and migration
+Known dependency order: SanPham.BoSuuTapId FK and nullable column removed before BoSuuTap; ChiTietFlashSale before FlashSale; LookbookHotspot before Lookbook; TinNhan before CuocHoiThoai. MenuDieuHuong self-FK is removed with the empty table. Retired child tables referencing products/users do not require deleting those parents.
+
+BACKEND/scripts/simplify-mysql-schema.ps1 defaults to read-only. It compares the actual table set to the exact 51-table baseline, checks row counts for all tables, refuses if any retired table has data or product collection references exist, checks actual incoming FK metadata, rejects unexpected cross-schema/inbound FKs and unsafe order, and refuses custom views/triggers/routines/events. With -Apply, all KidStyle services must be stopped, and other database sessions closed. A private mysqldump backup and SHA256 are created before DDL. Table row counts are rechecked; FK checks are never disabled. DDL auto-commits; script stops on failure and does not attempt automatic restore. On success, validates the exact 35-table set, absence of the retired product column and unchanged counts in retained tables. Backup is stored outside the repo under LOCALAPPDATA. The migration and backup have not been executed. Do not re-run bootstrap against an existing database.
+
+## Next verification
+Stop owned local stack, pull, build, run core EF/catalog tests, run dry-run, then apply only after successful preflight and backup. Restart services, verify categories, catalog, admin session and all retained APIs, then conduct actual customer/order CRUD with QA data. No live MySQL or runtime acceptance claimed for this phase yet.
