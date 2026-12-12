@@ -27,7 +27,7 @@ export default function Footer() {
         {/* Col 1: Logo + Social + Hotline */}
         <div className="ivy-footer-col ivy-footer-brand">
           <div className="ivy-footer-logo">
-            <img src="/images/logokaitokid.png" alt="KAITO KID"  loading="lazy" decoding="async" />
+            <Link to="/" style={{ fontSize: 26, fontWeight: 800, color: "#b4533c" }}>KidStyle</Link>
           </div>
           <div className="ivy-footer-socials">
             <a href="#" aria-label="Facebook"><PiFacebookLogoFill aria-hidden="true" /></a>
@@ -45,7 +45,7 @@ export default function Footer() {
         <div className="ivy-footer-col">
           <h4>Giới thiệu</h4>
           <ul>
-            <li><Link to="/lookbook">Về KAITO KID</Link></li>
+            <li><Link to="/lookbook">Về KidStyle</Link></li>
             <li><a href="#">Tuyển dụng</a></li>
             <li><a href="#">Hệ thống cửa hàng</a></li>
           </ul>
@@ -81,7 +81,7 @@ export default function Footer() {
         {/* Col 5: Newsletter + Download */}
         <div className="ivy-footer-col ivy-footer-newsletter">
           <div className="ivy-newsletter-box">
-            <p className="ivy-newsletter-title">Nhận thông tin các chương trình của KAITO KID</p>
+            <p className="ivy-newsletter-title">Nhận thông tin các chương trình của KidStyle</p>
             <form className="ivy-newsletter-form" onSubmit={handleSubscribe}>
               <input
                 type="email"
@@ -109,7 +109,7 @@ export default function Footer() {
 
       {/* Bottom */}
       <div className="ivy-footer-bottom">
-        <p>©KAITO KID All rights reserved</p>
+        <p>©KidStyle All rights reserved</p>
       </div>
     </footer>
   );
