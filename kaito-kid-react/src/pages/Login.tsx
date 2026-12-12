@@ -79,11 +79,12 @@ async function getRecaptchaToken(action: string): Promise<string> {
 }
 
 // ================================================================
-export default function Login() {
+export default function Login({ initialTab = 'login' }: { initialTab?: Tab }) {
   const navigate = useNavigate();
   const { login, register } = useAuth();
 
-  const [tab, setTab] = useState<Tab>('login');
+  const [tab, setTab] = useState<Tab>(initialTab);
+  useEffect(() => { setTab(initialTab); }, [initialTab]);
   const [loading, setLoading] = useState(false);
   const [twoFaState, setTwoFaState] = useState<{ identifier: string; password: string } | null>(null);
   const [twoFaCode, setTwoFaCode] = useState('');
