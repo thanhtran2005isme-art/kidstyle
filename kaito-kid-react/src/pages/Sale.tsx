@@ -9,7 +9,7 @@ export default function Sale() {
       </div>
       <ProductListPage
         title="Khuyến mãi & Giảm giá"
-        subtitle="Săn deal cực hot — giá tốt nhất chỉ có ở KaitoKid"
+        subtitle="Săn deal cực hot — giá tốt nhất chỉ có ở KidStyle"
         fixedFilters={{ isSale: true }}
       />
     </>
