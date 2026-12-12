@@ -118,14 +118,10 @@ export default function AdminInventory() {
   return (
     <div className="inventory-shell inventory-ops-page">
       {/* HERO */}
-      <section className="inventory-ops-hero">
+      <section className="page-header" style={{flexWrap: "wrap", gap: 12}}>
         <div className="inventory-ops-hero-copy">
-          <span className="inventory-ops-overline">Inventory tracking</span>
           <h1>Theo dõi tồn kho</h1>
-          <p>
-            Xem nhanh tình trạng tồn kho của tất cả sản phẩm. Để nhập hàng → tạo <strong>Phiếu nhập</strong>.
-            Để điều chỉnh khi kiểm kê → mở chi tiết biến thể.
-          </p>
+          <p>Tồn kho theo sản phẩm và biến thể.</p>
         </div>
 
         <div className="inventory-ops-hero-actions">
