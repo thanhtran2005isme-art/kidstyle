@@ -44,8 +44,6 @@ const MENU_TO_GENDER: Record<ProductMenuKey, Product['gender']> = {
 };
 
 const MENU_OPTIONS: Array<{ value: ProductMenuKey; label: string; description: string }> = [
-  { value: 'nu', label: 'Nữ', description: 'Sản phẩm nữ.' },
-  { value: 'nam', label: 'Nam', description: 'Sản phẩm nam.' },
   { value: 'treem', label: 'Trẻ em', description: 'Sản phẩm trẻ em.' },
 ];
 
@@ -81,7 +79,7 @@ const DEFAULT_COLLECTIONS: CollectionOption[] = [
   { id: 3, name: 'Street Wear', slug: 'street-wear', status: 'active' },
 ];
 
-const DEFAULT_SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+const DEFAULT_SIZES = ['56', '62', '68', '74', '80', '90', '100', '110', '120', '130', '140', '150', '160'];
 
 const COLOR_OPTIONS = [
   { name: 'Trắng', color: '#ffffff', border: true },
@@ -110,7 +108,7 @@ const DEFAULT_FORM: BuilderFormState = {
   specs: '',
   price: 0,
   salePrice: 0,
-  menu: '',
+  menu: 'treem',
   category: '',
   style: '',
   ageGroup: '',
@@ -668,8 +666,13 @@ export default function AdminProductAdd() {
       return;
     }
 
+    if (form.menu !== 'treem') {
+      notify({ tone: 'error', message: 'KidStyle chỉ tạo và mở bán sản phẩm trẻ em. Sản phẩm cũ cần được xử lý riêng.' });
+      return;
+    }
+
     if (!draftMode) {
-      if (!form.menu || !form.category) {
+      if (!form.category) {
         notify({
           tone: 'error',
           message: 'Cần chọn menu và danh mục trước khi tạo sản phẩm.',
@@ -720,7 +723,7 @@ export default function AdminProductAdd() {
     }
 
     const canonicalCategory = form.category ? toCanonicalCategory(form.category) || 'Ao' : 'Ao';
-    const gender = form.menu ? MENU_TO_GENDER[form.menu] : 'Unisex';
+    const gender = MENU_TO_GENDER.treem;
     const descriptionParts = [form.shortDesc.trim(), form.description.trim()].filter(Boolean);
 
     if (form.specs.trim()) {
@@ -754,7 +757,7 @@ export default function AdminProductAdd() {
       rating: 0,
       soldCount: 0,
       colors: selectedColors.length > 0 ? selectedColors : ['Trắng'],
-      sizes: selectedSizes.length > 0 ? selectedSizes : ['M'],
+      sizes: selectedSizes,
       variants: variantPairs.length > 0 ? variantPairs : undefined,
       specs: form.specs.trim() || undefined,
     };
@@ -1538,7 +1541,7 @@ export default function AdminProductAdd() {
                   {hasSalePrice ? <small>{formatCurrency(form.price)}</small> : null}
                 </div>
                 <div className="builder-preview-variants">
-                  <span>{selectedSizes.length > 0 ? selectedSizes.join(', ') : 'Size mặc định M'}</span>
+                  <span>{selectedSizes.length > 0 ? selectedSizes.join(', ') : 'Chưa chọn size'}</span>
                   <span>{selectedColors.length > 0 ? selectedColors.join(', ') : 'Màu mặc định Trắng'}</span>
                 </div>
               </div>
