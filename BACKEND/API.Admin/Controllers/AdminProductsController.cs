@@ -41,6 +41,9 @@ public class AdminProductsController(AdminDbContext db) : ControllerBase
     [HasPermission("products.create")]
     public async Task<IActionResult> Create([FromBody] SanPham sp)
     {
+        if (sp.GioiTinh != "Tre em")
+            return BadRequest(new { message = "KidStyle chỉ kinh doanh sản phẩm trẻ em." });
+        sp.Menu = "treem";
         sp.NgayTao = DateTime.UtcNow;
         db.SanPham.Add(sp);
         await db.SaveChangesAsync();
@@ -54,6 +57,10 @@ public class AdminProductsController(AdminDbContext db) : ControllerBase
         var sp = await db.SanPham.FindAsync(id);
         if (sp is null) return NotFound();
 
+        if (dto.GioiTinh != "Tre em" && (dto.TrangThai == "active" || dto.GioiTinh != sp.GioiTinh))
+            return BadRequest(new { message = "Không thể mở bán sản phẩm ngoài danh mục trẻ em." });
+        sp.NhomTuoi = dto.NhomTuoi;
+        sp.Menu = dto.GioiTinh == "Tre em" ? "treem" : sp.Menu;
         sp.TenSanPham = dto.TenSanPham; sp.DanhMucId = dto.DanhMucId; sp.DanhMuc = dto.DanhMuc;
         sp.DanhMucPhu = dto.DanhMucPhu; sp.PhongCach = dto.PhongCach; sp.GioiTinh = dto.GioiTinh;
         sp.Gia = dto.Gia; sp.GiaCu = dto.GiaCu; sp.TonKho = dto.TonKho; sp.TrangThai = dto.TrangThai;
