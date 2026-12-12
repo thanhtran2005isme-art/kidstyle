@@ -56,7 +56,6 @@ CREATE TABLE SanPham (
     MaSanPham       VARCHAR(50)        NOT NULL,
     Slug            VARCHAR(200)       NULL,
     Menu            VARCHAR(100)       NULL,
-    BoSuuTapId      INT                 NULL,
     MetaTitle       VARCHAR(200)       NULL,
     MetaDescription VARCHAR(500)       NULL,
     LaSanPhamMoi    TINYINT(1)                 NOT NULL DEFAULT 0,
@@ -83,16 +82,6 @@ CREATE TABLE ThuocTinhSanPham (
     NgayTao         DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
  ) ENGINE=InnoDB;
 
-CREATE TABLE BoSuuTap (
-    Id              INT AUTO_INCREMENT    PRIMARY KEY,
-    TenBoSuuTap     VARCHAR(200)       NOT NULL,
-    Slug            VARCHAR(200)       NULL,
-    MoTa            VARCHAR(1000)      NULL,
-    HinhAnh         VARCHAR(500)       NULL,
-    TrangThai       TINYINT(1)                 NOT NULL DEFAULT 1,
-    ThuTu           INT                 NOT NULL DEFAULT 0,
-    NgayTao         DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
- ) ENGINE=InnoDB;
 
 CREATE TABLE GioHang (
     Id              INT AUTO_INCREMENT    PRIMARY KEY,
@@ -208,39 +197,8 @@ CREATE TABLE MaGiamGia (
     CONSTRAINT UQ_MaGiamGia_Ma UNIQUE (MaCoupon)
  ) ENGINE=InnoDB;
 
-CREATE TABLE KhuyenMai (
-    Id              INT AUTO_INCREMENT    PRIMARY KEY,
-    TenKhuyenMai    VARCHAR(200)       NOT NULL,
-    LoaiGiamGia     VARCHAR(20)        NOT NULL DEFAULT 'percent',
-    GiaTri          DECIMAL(18,0)       NOT NULL,
-    ApDungCho       VARCHAR(50)        NOT NULL DEFAULT 'all',
-    DanhMucApDung   VARCHAR(200)       NULL,
-    SanPhamApDung   LONGTEXT       NULL,
-    NgayBatDau      DATETIME(6)           NOT NULL,
-    NgayKetThuc     DATETIME(6)           NOT NULL,
-    TrangThai       TINYINT(1)                 NOT NULL DEFAULT 1,
-    NgayTao         DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
- ) ENGINE=InnoDB;
 
-CREATE TABLE FlashSale (
-    Id              INT AUTO_INCREMENT    PRIMARY KEY,
-    TenFlashSale    VARCHAR(200)       NOT NULL,
-    NgayBatDau      DATETIME(6)           NOT NULL,
-    NgayKetThuc     DATETIME(6)           NOT NULL,
-    TrangThai       TINYINT(1)                 NOT NULL DEFAULT 1,
-    NgayTao         DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
- ) ENGINE=InnoDB;
 
-CREATE TABLE ChiTietFlashSale (
-    Id              INT AUTO_INCREMENT    PRIMARY KEY,
-    FlashSaleId     INT                 NOT NULL,
-    SanPhamId       INT                 NOT NULL,
-    GiaFlashSale    DECIMAL(18,0)       NOT NULL,
-    SoLuongGioiHan  INT                 NOT NULL DEFAULT 0,
-    DaBan           INT                 NOT NULL DEFAULT 0,
-    CONSTRAINT FK_CTFS_FlashSale FOREIGN KEY (FlashSaleId) REFERENCES FlashSale(Id) ON DELETE CASCADE,
-    CONSTRAINT FK_CTFS_SanPham FOREIGN KEY (SanPhamId) REFERENCES SanPham(Id)
- ) ENGINE=InnoDB;
 
 CREATE TABLE Banner (
     Id              INT AUTO_INCREMENT    PRIMARY KEY,
@@ -258,17 +216,6 @@ CREATE TABLE Banner (
     NgayTao         DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
  ) ENGINE=InnoDB;
 
-CREATE TABLE Lookbook (
-    Id              INT AUTO_INCREMENT    PRIMARY KEY,
-    TieuDe          VARCHAR(200)       NOT NULL,
-    TieuDePhu       VARCHAR(200)       NULL,
-    MoTa            VARCHAR(1000)      NULL,
-    HinhAnh         VARCHAR(500)       NOT NULL,
-    LienKet         VARCHAR(500)       NULL,
-    TrangThai       VARCHAR(20)        NOT NULL DEFAULT 'active',
-    ThuTu           INT                 NOT NULL DEFAULT 0,
-    NgayTao         DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
- ) ENGINE=InnoDB;
 
 CREATE TABLE TonKho_LichSu (
     Id              INT AUTO_INCREMENT    PRIMARY KEY,
@@ -296,31 +243,7 @@ CREATE TABLE CanhBaoTonKho (
     CONSTRAINT FK_CanhBao_SanPham FOREIGN KEY (SanPhamId) REFERENCES SanPham(Id)
  ) ENGINE=InnoDB;
 
-CREATE TABLE TrangTinh (
-    Id              INT AUTO_INCREMENT    PRIMARY KEY,
-    TieuDe          VARCHAR(200)       NOT NULL,
-    Slug            VARCHAR(200)       NOT NULL,
-    NoiDung         LONGTEXT       NOT NULL,
-    TrangThai       VARCHAR(20)        NOT NULL DEFAULT 'published',
-    MetaTitle       VARCHAR(200)       NULL,
-    MetaDescription VARCHAR(500)       NULL,
-    NgayTao         DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-    NgayCapNhat     DATETIME(6)           NULL,
-    CONSTRAINT UQ_TrangTinh_Slug UNIQUE (Slug)
- ) ENGINE=InnoDB;
 
-CREATE TABLE MenuDieuHuong (
-    Id              INT AUTO_INCREMENT    PRIMARY KEY,
-    TenMenu         VARCHAR(100)       NOT NULL,
-    LienKet         VARCHAR(300)       NOT NULL,
-    ViTri           VARCHAR(30)        NOT NULL DEFAULT 'header',
-    MenuChaId       INT                 NULL,
-    ThuTu           INT                 NOT NULL DEFAULT 0,
-    TrangThai       TINYINT(1)                 NOT NULL DEFAULT 1,
-    BieuTuong       VARCHAR(100)       NULL,
-    NgayTao         DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-    CONSTRAINT FK_Menu_Cha FOREIGN KEY (MenuChaId) REFERENCES MenuDieuHuong(Id)
- ) ENGINE=InnoDB;
 
 CREATE TABLE CauHinhCuaHang (
     Id              INT AUTO_INCREMENT    PRIMARY KEY,
@@ -332,14 +255,6 @@ CREATE TABLE CauHinhCuaHang (
     CONSTRAINT UQ_CauHinh_Ma UNIQUE (MaCauHinh)
  ) ENGINE=InnoDB;
 
-CREATE TABLE CauHinhTrangChu (
-    Id              INT AUTO_INCREMENT    PRIMARY KEY,
-    TenSection      VARCHAR(100)       NOT NULL,
-    DanhSachSPId    LONGTEXT       NULL,
-    ThuTu           INT                 NOT NULL DEFAULT 0,
-    TrangThai       TINYINT(1)                 NOT NULL DEFAULT 1,
-    NgayCapNhat     DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
- ) ENGINE=InnoDB;
 
 CREATE TABLE LichSuThanhToan (
     Id              INT AUTO_INCREMENT    PRIMARY KEY,
@@ -433,48 +348,8 @@ CREATE TABLE TonKhoBienThe (
         NgayCapNhat DATETIME(6) NULL
      ) ENGINE=InnoDB;
 
-CREATE TABLE CuocHoiThoai (
-    Id                  INT AUTO_INCREMENT    PRIMARY KEY,
-    NguoiDungId         INT                 NULL,
-    MaKhachVangLai      VARCHAR(64)        NULL,
-    TenHienThi          VARCHAR(100)       NULL,
-    TrangThai           VARCHAR(20)        NOT NULL DEFAULT 'bot',
-    NhanVienId          INT                 NULL,
-    SanPhamNguCanhId    INT                 NULL,
-    TinNhanCuoi         VARCHAR(500)       NULL,
-    ThoiGianTinCuoi     DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-    SoTinChuaDocKhach   INT                 NOT NULL DEFAULT 0,
-    SoTinChuaDocNV      INT                 NOT NULL DEFAULT 0,
-    NgayTao             DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-    NgayCapNhat         DATETIME(6)           NULL
- ) ENGINE=InnoDB;
 
-CREATE TABLE TinNhan (
-    Id              INT AUTO_INCREMENT    PRIMARY KEY,
-    CuocHoiThoaiId  INT                 NOT NULL,
-    LoaiNguoiGui    VARCHAR(20)        NOT NULL,
-    NguoiGuiId      INT                 NULL,
-    NoiDung         LONGTEXT       NOT NULL,
-    LoaiDinhKem     VARCHAR(20)        NULL,
-    DinhKemId       VARCHAR(50)        NULL,
-    DinhKemJson     LONGTEXT       NULL,
-    DaDoc           TINYINT(1)                 NOT NULL DEFAULT 0,
-    NgayTao         DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-    CONSTRAINT FK_TinNhan_CuocHoiThoai FOREIGN KEY (CuocHoiThoaiId)
-        REFERENCES CuocHoiThoai(Id) ON DELETE CASCADE
- ) ENGINE=InnoDB;
 
-CREATE TABLE SanPhamEmbedding (
-    Id              INT AUTO_INCREMENT    PRIMARY KEY,
-    SanPhamId       INT                 NOT NULL,
-    SoChieu         INT                 NOT NULL,
-    Vector          LONGTEXT       NOT NULL,
-    Model           VARCHAR(200)       NOT NULL,
-    NguonHash       VARCHAR(100)       NOT NULL,
-    NgayCapNhat     DATETIME(6)           NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-    CONSTRAINT FK_SanPhamEmbedding_SanPham FOREIGN KEY (SanPhamId)
-        REFERENCES SanPham(Id) ON DELETE CASCADE
- ) ENGINE=InnoDB;
 
 CREATE TABLE PasswordResetToken (
         Id INT AUTO_INCREMENT  PRIMARY KEY,
@@ -525,58 +400,9 @@ CREATE TABLE EmailVerificationToken (
         CreatedAt DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
      ) ENGINE=InnoDB;
 
-CREATE TABLE HomepageBlock (
-        Id          INT AUTO_INCREMENT PRIMARY KEY,
-        BlockType   VARCHAR(40)  NOT NULL,
-        TieuDe      VARCHAR(200) NULL,
-        TieuDePhu   VARCHAR(200) NULL,
-        MoTa        VARCHAR(500) NULL,
-        HinhAnh     VARCHAR(500) NULL,
-        LienKet     VARCHAR(500) NULL,
-        Icon        VARCHAR(80)  NULL,
-        ThuTu       INT NOT NULL DEFAULT 0,
-        TrangThai   TINYINT(1) NOT NULL DEFAULT 1,
-        NgayTao     DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-        NgayCapNhat DATETIME(6) NULL
-     ) ENGINE=InnoDB;
 
-CREATE TABLE LookbookHotspot (
-        Id          INT AUTO_INCREMENT PRIMARY KEY,
-        LookbookId  INT NOT NULL,
-        SanPhamId   INT NOT NULL,
-        ToaDoX      DECIMAL(5,2) NOT NULL,
-        ToaDoY      DECIMAL(5,2) NOT NULL,
-        GhiChu      VARCHAR(255) NULL,
-        ThuTu       INT NOT NULL DEFAULT 0,
-        NgayTao     DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-        CONSTRAINT FK_LookbookHotspot_Lookbook FOREIGN KEY (LookbookId)
-            REFERENCES Lookbook(Id) ON DELETE CASCADE,
-        CONSTRAINT FK_LookbookHotspot_SanPham FOREIGN KEY (SanPhamId)
-            REFERENCES SanPham(Id)
-     ) ENGINE=InnoDB;
 
-CREATE TABLE LichSuDiem (
-        Id INT AUTO_INCREMENT  PRIMARY KEY,
-        NguoiDungId INT NOT NULL,
-        LoaiGiaoDich VARCHAR(20) NOT NULL,
-        SoDiem INT NOT NULL,
-        SoDuSauGiaoDich INT NOT NULL,
-        DonHangId INT NULL,
-        MoTa VARCHAR(500) NULL,
-        NgayTao DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-        CONSTRAINT FK_LichSuDiem_NguoiDung FOREIGN KEY (NguoiDungId) REFERENCES NguoiDung(Id)
-     ) ENGINE=InnoDB;
 
-CREATE TABLE DangKyNewsletter (
-        Id INT AUTO_INCREMENT  PRIMARY KEY,
-        Email VARCHAR(255) NOT NULL,
-        Source VARCHAR(50) NULL,
-        VoucherCode VARCHAR(100) NULL,
-        Ip VARCHAR(50) NULL,
-        UserAgent VARCHAR(500) NULL,
-        SubscribedAt DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-        UnsubscribedAt DATETIME(6) NULL
-     ) ENGINE=InnoDB;
 
 CREATE TABLE BangSize (
         Id INT AUTO_INCREMENT  PRIMARY KEY,
@@ -618,18 +444,6 @@ CREATE TABLE PhienXemSanPham (
         LastSeenAt DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
      ) ENGINE=InnoDB;
 
-CREATE TABLE GioiThieu (
-        Id            INT AUTO_INCREMENT PRIMARY KEY,
-        NguoiMoiId    INT NOT NULL,
-        NguoiGioiThieuId INT NOT NULL,
-        MaCouponMoi   VARCHAR(50) NULL,
-        MaCouponGT    VARCHAR(50) NULL,
-        TrangThai     VARCHAR(20) NOT NULL DEFAULT 'pending',
-        NgayTao       DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-        NgayThuong    DATETIME(6) NULL,
-        CONSTRAINT FK_GioiThieu_NguoiMoi FOREIGN KEY (NguoiMoiId) REFERENCES NguoiDung(Id),
-        CONSTRAINT FK_GioiThieu_NguoiGT FOREIGN KEY (NguoiGioiThieuId) REFERENCES NguoiDung(Id)
-     ) ENGINE=InnoDB;
 
 CREATE TABLE LichSuTrangThaiVanChuyen (
         Id INT AUTO_INCREMENT  PRIMARY KEY,
@@ -703,7 +517,6 @@ CREATE TABLE LichSuDangNhapNV (
      ) ENGINE=InnoDB;
 
 -- Additional columns and constraints
-ALTER TABLE SanPham ADD CONSTRAINT FK_SanPham_BoSuuTap FOREIGN KEY (BoSuuTapId) REFERENCES BoSuuTap(Id);
 ALTER TABLE NguoiDung ADD EmailDaXacThuc TINYINT(1) NOT NULL DEFAULT 0;
 ALTER TABLE NguoiDung ADD SDTDaXacThuc TINYINT(1) NOT NULL DEFAULT 0;
 ALTER TABLE NguoiDung ADD NhaCungCap VARCHAR(20) NULL;
@@ -715,9 +528,6 @@ ALTER TABLE NguoiDung ADD BiKhoaDenLuc DATETIME(6) NULL;
 ALTER TABLE TonKhoBienThe ADD SoLuongDaGiu INT NOT NULL DEFAULT 0;
 ALTER TABLE SanPham ADD SoLuongDaGiu INT NOT NULL DEFAULT 0;
 ALTER TABLE GioHang ADD GiuDenLuc DATETIME(6) NULL;
-ALTER TABLE Lookbook ADD VideoUrl VARCHAR(500) NULL;
-ALTER TABLE Lookbook ADD Season VARCHAR(50) NULL;
-ALTER TABLE Lookbook ADD Style VARCHAR(80) NULL;
 ALTER TABLE NguoiDung ADD DiemThuong INT NOT NULL DEFAULT 0;
 ALTER TABLE NguoiDung ADD CapBac VARCHAR(20) NOT NULL DEFAULT 'Member';
 ALTER TABLE NguoiDung ADD TongChiTieu DECIMAL(18,0) NOT NULL DEFAULT 0;
@@ -755,7 +565,6 @@ CREATE INDEX IX_SanPham_GioiTinh ON SanPham(GioiTinh);
 CREATE INDEX IX_SanPham_Gia ON SanPham(Gia);
 CREATE INDEX IX_SanPham_SoLuongDaBan ON SanPham(SoLuongDaBan DESC);
 CREATE UNIQUE INDEX IX_SanPham_Slug ON SanPham(Slug);
-CREATE UNIQUE INDEX IX_BoSuuTap_Slug ON BoSuuTap(Slug);
 CREATE INDEX IX_GioHang_NguoiDung ON GioHang(NguoiDungId);
 CREATE INDEX IX_DonHang_NguoiDung ON DonHang(NguoiDungId);
 CREATE INDEX IX_DonHang_TrangThai ON DonHang(TrangThai);
@@ -776,28 +585,18 @@ CREATE INDEX IX_ChiTietPhieuNhap_PhieuNhapId ON ChiTietPhieuNhap(PhieuNhapId);
 CREATE INDEX IX_ChiTietPhieuNhap_SanPhamId ON ChiTietPhieuNhap(SanPhamId);
 CREATE INDEX IX_TonKhoBienThe_SanPhamId ON TonKhoBienThe(SanPhamId);
 CREATE UNIQUE INDEX IX_TonKhoBienThe_Variant ON TonKhoBienThe(SanPhamId, KichCo, MauSac);
-CREATE INDEX IX_CuocHoiThoai_TrangThai_ThoiGianTinCuoi ON CuocHoiThoai(TrangThai, ThoiGianTinCuoi);
-CREATE INDEX IX_CuocHoiThoai_NguoiDungId ON CuocHoiThoai(NguoiDungId);
-CREATE INDEX IX_CuocHoiThoai_MaKhachVangLai ON CuocHoiThoai(MaKhachVangLai);
-CREATE INDEX IX_TinNhan_CuocHoiThoaiId ON TinNhan(CuocHoiThoaiId, Id);
-CREATE UNIQUE INDEX IX_SanPhamEmbedding_SanPhamId ON SanPhamEmbedding(SanPhamId);
 CREATE UNIQUE INDEX IX_PRT_Token ON PasswordResetToken(Token);
 CREATE INDEX IX_PRT_UserId ON PasswordResetToken(UserId);
 CREATE INDEX IX_OtpCode_Identifier ON OtpCode(Identifier, Purpose);
 CREATE INDEX IX_LoginActivity_UserId ON LoginActivity(UserId);
 CREATE INDEX IX_LoginActivity_Email ON LoginActivity(Email);
 CREATE UNIQUE INDEX IX_EVT_Token ON EmailVerificationToken(Token);
-CREATE INDEX IX_HomepageBlock_Type ON HomepageBlock(BlockType, TrangThai, ThuTu);
-CREATE INDEX IX_LookbookHotspot_Lookbook ON LookbookHotspot(LookbookId);
-CREATE INDEX IX_LichSuDiem_NguoiDungId ON LichSuDiem(NguoiDungId);
-CREATE UNIQUE INDEX IX_Newsletter_Email ON DangKyNewsletter(Email);
 CREATE INDEX IX_BangSize_Loai ON BangSize(Loai);
 CREATE INDEX IX_QA_SanPhamId ON CauHoiSanPham(SanPhamId);
 CREATE UNIQUE INDEX IX_PhienXem_SP_Session ON PhienXemSanPham(SanPhamId, SessionId);
 CREATE INDEX IX_PhienXem_LastSeen ON PhienXemSanPham(LastSeenAt);
 CREATE UNIQUE INDEX UX_NguoiDung_MaGioiThieu
         ON NguoiDung(MaGioiThieu);
-CREATE INDEX IX_GioiThieu_NguoiGT ON GioiThieu(NguoiGioiThieuId, TrangThai);
 CREATE INDEX IX_LSTTVC_DonHangId ON LichSuTrangThaiVanChuyen(DonHangId);
 CREATE UNIQUE INDEX IX_VaiTro_MaVaiTro ON VaiTro(MaVaiTro);
 CREATE UNIQUE INDEX IX_QuyenHan_MaQuyen ON QuyenHan(MaQuyen);
