@@ -1,12 +1,12 @@
 <div align="center">
 
-# 🎩 KAITO KID SHOP
+# KidStyle
 
-### Nền tảng thương mại điện tử thời trang hiện đại
+### Website mua sắm và quản lý cửa hàng thời trang trẻ em
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Status](https://img.shields.io/badge/Status-Active-success)](https://github.com/thanhtran2005isme-art/kaitokidshop)
-[![GitHub stars](https://img.shields.io/github/stars/thanhtran2005isme-art/kaitokidshop?style=social)](https://github.com/thanhtran2005isme-art/kaitokidshop)
+[![Status](https://img.shields.io/badge/Status-Active-success)](https://github.com/thanhtran2005isme-art/kidstyle)
+[![GitHub stars](https://img.shields.io/github/stars/thanhtran2005isme-art/kidstyle?style=social)](https://github.com/thanhtran2005isme-art/kidstyle)
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -24,12 +24,16 @@
 
 ---
 
+## Trạng thái chuyển đổi
+
+Xem [kế hoạch chuyển đổi KidStyle](docs/kidstyle-conversion-plan.md) và [nhật ký giai đoạn 1](docs/kidstyle-phase-01.md). Các thay đổi catalog đang chờ build, kiểm thử và nghiệm thu. Không dùng chung database đang vận hành của dự án nguồn; cần tạo database KidStyle riêng và kiểm tra connection string trước khi chạy migration hoặc seed.
+
 ## 📌 Giới thiệu
 
-**Kaito Kid Shop** là một nền tảng thương mại điện tử thời trang hoàn chỉnh, được xây dựng theo mô hình **Microservices** với 4 service backend độc lập, hệ thống Gateway thống nhất và frontend SPA hiện đại sử dụng React + TypeScript.
+**KidStyle** là một nền tảng thương mại điện tử thời trang hoàn chỉnh, được xây dựng theo mô hình **Microservices** với 4 service backend độc lập, hệ thống Gateway thống nhất và frontend SPA hiện đại sử dụng React + TypeScript.
 
 Dự án mô phỏng đầy đủ các tính năng của một sàn thương mại điện tử thực tế như Shopee, Lazada với:
-- 🛍️ Hệ thống mua sắm đa dạng cho Nam, Nữ, Trẻ em
+- 🛍️ Danh mục mua sắm thời trang trẻ em (đang chuyển đổi từ mã nguồn thời trang tổng hợp)
 - 🎯 Gợi ý sản phẩm thông minh dựa trên hành vi người dùng
 - ⚡ Flash Sale theo thời gian thực với countdown
 - 📊 Dashboard quản trị chuyên nghiệp với biểu đồ
@@ -170,8 +174,8 @@ kaito-kid-react/
 ### 1️⃣ Clone repository
 
 ```bash
-git clone https://github.com/thanhtran2005isme-art/kaitokidshop.git
-cd kaitokidshop
+git clone https://github.com/thanhtran2005isme-art/kidstyle.git
+cd kidstyle
 ```
 
 ### 2️⃣ Cài đặt Database
@@ -232,7 +236,7 @@ npm run dev
 > Hero banner, sản phẩm mới, gợi ý cá nhân hóa, flash sale động
 
 ### 🛍️ Trang sản phẩm
-> Lọc đa tiêu chí theo danh mục, size, màu, giá - 3 trang Nam/Nữ/Trẻ em
+> Lọc đa tiêu chí theo danh mục, size, màu, giá - danh mục thời trang trẻ em
 
 ### 🛒 Giỏ hàng & Thanh toán
 > Áp mã giảm giá, chọn địa chỉ, thanh toán đa phương thức (COD, ATM, chuyển khoản)
@@ -274,7 +278,7 @@ Theo dõi hành vi người dùng để đưa ra đề xuất phù hợp:
 ## 📂 Cấu trúc dự án
 
 ```
-kaitokidshop/
+kidstyle/
 ├── 📁 BACKEND/                 # .NET Backend
 │   ├── 📁 API.Gateway/         # Ocelot Gateway
 │   ├── 📁 API.Auth/            # Authentication service
