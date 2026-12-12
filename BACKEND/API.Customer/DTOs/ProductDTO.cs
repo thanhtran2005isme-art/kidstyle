@@ -6,6 +6,7 @@ public class ProductDTO
     public string Name { get; set; } = string.Empty;
     public string Category { get; set; } = string.Empty;
     public string? Subcategory { get; set; }
+    public string? AgeGroup { get; set; }
     public string Gender { get; set; } = string.Empty;
     public decimal Price { get; set; }
     public decimal? OldPrice { get; set; }
@@ -27,7 +28,6 @@ public class ProductDTO
 public class ProductDetailDTO : ProductDTO
 {
     public string? Style { get; set; }
-    public string? AgeGroup { get; set; }
     public List<string> Images { get; set; } = [];
     public string Description { get; set; } = string.Empty;
     public string? Menu { get; set; }
@@ -48,6 +48,8 @@ public class ProductVariantDTO
 public class ProductFilterDTO
 {
     public string? Category { get; set; }
+    public string? Subcategory { get; set; }
+    public string? AgeGroup { get; set; }
     public string? Gender { get; set; }
     public string? Search { get; set; }
     public decimal? MinPrice { get; set; }
