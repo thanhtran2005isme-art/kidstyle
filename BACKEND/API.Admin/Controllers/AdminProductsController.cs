@@ -43,6 +43,8 @@ public class AdminProductsController(AdminDbContext db) : ControllerBase
     {
         if (sp.GioiTinh != "Tre em")
             return BadRequest(new { message = "KidStyle chỉ kinh doanh sản phẩm trẻ em." });
+        var validation = await ValidateCatalogAsync(sp, null);
+        if (validation is not null) return validation;
         sp.Menu = "treem";
         sp.NgayTao = DateTime.UtcNow;
         db.SanPham.Add(sp);
@@ -59,11 +61,13 @@ public class AdminProductsController(AdminDbContext db) : ControllerBase
 
         if (dto.GioiTinh != "Tre em" && (dto.TrangThai == "active" || dto.GioiTinh != sp.GioiTinh))
             return BadRequest(new { message = "Không thể mở bán sản phẩm ngoài danh mục trẻ em." });
+        var validation = await ValidateCatalogAsync(dto, id);
+        if (validation is not null) return validation;
         sp.NhomTuoi = dto.NhomTuoi;
         sp.Menu = dto.GioiTinh == "Tre em" ? "treem" : sp.Menu;
         sp.TenSanPham = dto.TenSanPham; sp.DanhMucId = dto.DanhMucId; sp.DanhMuc = dto.DanhMuc;
         sp.DanhMucPhu = dto.DanhMucPhu; sp.PhongCach = dto.PhongCach; sp.GioiTinh = dto.GioiTinh;
-        sp.Gia = dto.Gia; sp.GiaCu = dto.GiaCu; sp.TonKho = dto.TonKho; sp.TrangThai = dto.TrangThai;
+        sp.Gia = dto.Gia; sp.GiaCu = dto.GiaCu; sp.TrangThai = dto.TrangThai;
         sp.HinhAnh = dto.HinhAnh; sp.DanhSachAnh = dto.DanhSachAnh; sp.MoTaNgan = dto.MoTaNgan;
         sp.MoTaChiTiet = dto.MoTaChiTiet; sp.MaSanPham = dto.MaSanPham; sp.Slug = dto.Slug;
         sp.LaSanPhamMoi = dto.LaSanPhamMoi; sp.DangGiamGia = dto.DangGiamGia;
@@ -75,6 +79,23 @@ public class AdminProductsController(AdminDbContext db) : ControllerBase
 
         await db.SaveChangesAsync();
         return Ok(sp);
+    }
+
+    private async Task<IActionResult?> ValidateCatalogAsync(SanPham product, int? existingId)
+    {
+        product.TenSanPham = product.TenSanPham.Trim();
+        product.MaSanPham = product.MaSanPham.Trim().ToUpperInvariant();
+        if (string.IsNullOrWhiteSpace(product.TenSanPham) || string.IsNullOrWhiteSpace(product.MaSanPham))
+            return BadRequest(new { message = "Tên sản phẩm và SKU không được để trống." });
+        if (product.Gia < 0 || (product.TrangThai != "draft" && product.Gia <= 0))
+            return BadRequest(new { message = "Giá gốc phải lớn hơn 0 khi mở bán." });
+        if (product.GiaCu.HasValue && product.GiaCu.Value <= product.Gia)
+            return BadRequest(new { message = "Giá sale phải nhỏ hơn giá gốc." });
+        if (await db.SanPham.AnyAsync(p => (!existingId.HasValue || p.Id != existingId.Value) && p.MaSanPham == product.MaSanPham))
+            return Conflict(new { message = "SKU đã tồn tại. Vui lòng đổi SKU khác." });
+        if (!string.IsNullOrWhiteSpace(product.Slug) && await db.SanPham.AnyAsync(p => (!existingId.HasValue || p.Id != existingId.Value) && p.Slug == product.Slug))
+            return Conflict(new { message = "Slug đã tồn tại. Vui lòng đổi slug khác." });
+        return null;
     }
 
     [HttpDelete("{id}")]
