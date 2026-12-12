@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAdminUi } from '../components/admin/AdminUiProvider';
-import { productService } from '../services/productService';
 import { adminProductsApi } from '../services/api';
 import { attributeApi, type AttributeDTO } from '../services/api/attributeApi';
 import { categoryApi, type CategoryDTO } from '../services/api/categoryApi';
@@ -347,7 +346,7 @@ export default function AdminProductAdd() {
             shortDesc: p.shortDescription || '',
             description: p.description || '',
             specs: p.specs || '',
-            price: p.price || 0,
+            price: p.oldPrice && p.price < p.oldPrice ? p.oldPrice : (p.price || 0),
             salePrice: p.oldPrice && p.price < p.oldPrice ? p.price : 0,
             menu: menuKey,
             // Dropdown danh mục dùng tên backend (subcategory). DB lưu category=canonical (Ao) còn subcategory=tên thật ("Áo khoác").
@@ -701,31 +700,6 @@ export default function AdminProductAdd() {
       }
     }
 
-    const allProducts = productService.getAll();
-    const duplicateSku = allProducts.find(
-      (product) => product.id !== editId && (product.sku || '').trim().toUpperCase() === resolvedSku
-    );
-
-    if (duplicateSku) {
-      notify({
-        tone: 'error',
-        message: `SKU ${resolvedSku} đã tồn tại o sản phẩm "${duplicateSku.name}". Vui lòng đổi SKU khác.`,
-      });
-      return;
-    }
-
-    const duplicateSlug = allProducts.find(
-      (product) => product.id !== editId && (product.slug || '').trim() === resolvedSlug
-    );
-
-    if (duplicateSlug) {
-      notify({
-        tone: 'error',
-        message: `Slug ${resolvedSlug} đã tồn tại o sản phẩm "${duplicateSlug.name}". Vui lòng đổi slug khác.`,
-      });
-      return;
-    }
-
     const canonicalCategory = form.category ? toCanonicalCategory(form.category) || 'Ao' : 'Ao';
     const gender = MENU_TO_GENDER.treem;
     const descriptionParts = [form.shortDesc.trim(), form.description.trim()].filter(Boolean);
@@ -792,13 +766,7 @@ export default function AdminProductAdd() {
         });
         navigate('/admin/products');
       } else {
-        // Fallback to local
-        productService.create(newProduct);
-        notify({
-          tone: 'success',
-          message: 'Đã tạo sản phẩm (local fallback).',
-        });
-        navigate('/admin/products');
+        notify({ tone: 'error', message: result.error || 'Không thể tạo sản phẩm.' });
       }
     }
   };
