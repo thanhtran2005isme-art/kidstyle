@@ -429,8 +429,6 @@ export default function Cart() {
                 <span>Mã {applied.code}</span>
                 <span>−{formatCurrency(applied.discount)}</span>
               </div>
-            )}</span>
-              </div>
             )}
             <div className="ivy-summary-row ivy-summary-bold" style={{ marginTop: 8 }}>
               <span>Thành tiền</span>
