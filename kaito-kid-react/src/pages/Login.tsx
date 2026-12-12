@@ -120,7 +120,7 @@ export default function Login({ initialTab = 'login' }: { initialTab?: Tab }) {
   const otpTimerRef = useRef<number | null>(null);
 
   // ---- Google client id ----
-  const googleClientId = undefined;
+  const googleClientId: string | undefined = undefined;
   const googleBtnRef = useRef<HTMLDivElement | null>(null);
 
   // ---- Restore last identifier ----
@@ -402,8 +402,8 @@ export default function Login({ initialTab = 'login' }: { initialTab?: Tab }) {
           <h1>Chào mừng đến với KidStyle</h1>
           <p>Thời trang trẻ em thoải mái, đáng yêu cho bé.</p>
           <div className="brand-features">
-            <div className="feature-item"><i className="fa fa-truck" /><span>Freeship đơn từ 499K</span></div>
-            <div className="feature-item"><i className="fa fa-sync" /><span>Đổi trả trong 7 ngày</span></div>
+            <div className="feature-item"><i className="fa fa-truck" /><span>Giao hàng tận nơi</span></div>
+            <div className="feature-item"><i className="fa fa-sync" /><span>Hỗ trợ đổi trả</span></div>
             <div className="feature-item"><i className="fa fa-shield-alt" /><span>Bảo hành chất lượng</span></div>
           </div>
         </div>
