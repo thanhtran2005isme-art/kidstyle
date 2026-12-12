@@ -109,9 +109,9 @@ function createDefaultBankAccount(): BankAccountConfig {
   return {
     id: Date.now(),
     bankName: 'Vietcombank',
-    accountNumber: '1234567890',
-    accountHolder: 'KAITO KID SHOP',
-    branch: 'Chi nhanh TP.HCM',
+    accountNumber: '',
+    accountHolder: '',
+    branch: '',
   };
 }
 
@@ -127,20 +127,20 @@ function normalizeBankAccount(rawAccount: Partial<BankAccountConfig>, fallbackId
 }
 
 export const defaultAdminSettings: AdminSettingsConfig = {
-  storeName: 'KAITO KID Fashion',
-  storeSlogan: 'Thoi trang hien dai - Phong cách tre trung',
-  storeEmail: 'contact@kaitokid.com',
-  storePhone: '1900 1234',
-  storeAddress: '123 Duong ABC, Quan XYZ, TP.HCM',
+  storeName: 'KidStyle',
+  storeSlogan: 'Thời trang dành cho bé',
+  storeEmail: '',
+  storePhone: '',
+  storeAddress: '',
   codEnabled: true,
   codFee: 0,
-  bankEnabled: true,
+  bankEnabled: false,
   bankAccounts: [createDefaultBankAccount()],
   smtpHost: 'smtp.gmail.com',
   smtpPort: 587,
-  smtpEmail: 'noreply@kaitokid.com',
+  smtpEmail: '',
   smtpPassword: '',
-  testRecipient: 'owner@kaitokid.com',
+  testRecipient: '',
   emailOrderConfirm: true,
   emailShipping: true,
   emailDelivered: true,
