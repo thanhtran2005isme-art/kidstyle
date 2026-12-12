@@ -30,7 +30,7 @@ try {
     $rng.GetBytes($bytes)
     $password = 'Ks!9a' + [Convert]::ToBase64String($bytes)
 } finally { $rng.Dispose() }
-$hash = $password | & $PhpExe -r 'echo password_hash(trim(stream_get_contents(STDIN)), PASSWORD_BCRYPT, array("cost" => 12));'
+$hash = $password | & $PhpExe -r 'echo password_hash(trim(stream_get_contents(STDIN)), PASSWORD_BCRYPT, array(''cost'' => 12));'
 if ($LASTEXITCODE -ne 0 -or "$hash" -notmatch '^\$2[aby]\$12\$[./A-Za-z0-9]{53}$') { throw 'BCrypt hashing failed; no account created.' }
 
 # Credential file lives outside the repository in the current Windows user profile.
