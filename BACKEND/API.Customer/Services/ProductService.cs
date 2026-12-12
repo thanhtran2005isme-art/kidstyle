@@ -10,13 +10,20 @@ public class ProductService(CustomerDbContext db) : IProductService
 {
     public async Task<PagedResult<ProductDTO>> GetAllAsync(ProductFilterDTO filter)
     {
-        var query = db.Products.Where(p => p.Status == "active").AsQueryable();
+        var query = db.Products.Where(p => p.Status == "active" && p.Gender == "Tre em").AsQueryable();
 
         if (!string.IsNullOrEmpty(filter.Category))
-            query = query.Where(p => p.Category == filter.Category);
+            query = query.Where(p => p.Category == filter.Category || p.Subcategory == filter.Category);
 
-        if (!string.IsNullOrEmpty(filter.Gender))
-            query = query.Where(p => p.Gender == filter.Gender);
+        if (!string.IsNullOrWhiteSpace(filter.Gender) &&
+            filter.Gender.Trim().ToLowerInvariant() is not ("tre em" or "trẻ em" or "treem" or "kids"))
+            query = query.Where(p => false);
+
+        if (!string.IsNullOrWhiteSpace(filter.Subcategory))
+            query = query.Where(p => p.Subcategory == filter.Subcategory);
+
+        if (!string.IsNullOrWhiteSpace(filter.AgeGroup))
+            query = query.Where(p => p.AgeGroup == filter.AgeGroup);
 
         if (!string.IsNullOrEmpty(filter.Search))
             query = query.Where(p => p.Name.Contains(filter.Search) || p.Description.Contains(filter.Search));
@@ -66,7 +73,7 @@ public class ProductService(CustomerDbContext db) : IProductService
     {
         var product = await db.Products
             .Include(p => p.Reviews.Where(r => r.Status == "approved"))
-            .FirstOrDefaultAsync(p => p.Id == id && p.Status == "active");
+            .FirstOrDefaultAsync(p => p.Id == id && p.Status == "active" && p.Gender == "Tre em");
 
         return product is null ? null : MapToDetailDTO(product);
     }
@@ -75,7 +82,7 @@ public class ProductService(CustomerDbContext db) : IProductService
     {
         var product = await db.Products
             .Include(p => p.Reviews.Where(r => r.Status == "approved"))
-            .FirstOrDefaultAsync(p => p.Slug == slug && p.Status == "active");
+            .FirstOrDefaultAsync(p => p.Slug == slug && p.Status == "active" && p.Gender == "Tre em");
 
         return product is null ? null : MapToDetailDTO(product);
     }
@@ -83,7 +90,7 @@ public class ProductService(CustomerDbContext db) : IProductService
     public async Task<List<ProductDTO>> GetNewArrivalsAsync(int count = 8)
     {
         return await db.Products
-            .Where(p => p.Status == "active" && p.IsNew)
+            .Where(p => p.Status == "active" && p.Gender == "Tre em" && p.IsNew)
             .OrderByDescending(p => p.CreatedAt)
             .Take(count)
             .Select(p => MapToDTO(p))
@@ -93,7 +100,7 @@ public class ProductService(CustomerDbContext db) : IProductService
     public async Task<List<ProductDTO>> GetBestSellersAsync(int count = 8)
     {
         return await db.Products
-            .Where(p => p.Status == "active" && p.IsBestSeller)
+            .Where(p => p.Status == "active" && p.Gender == "Tre em" && p.IsBestSeller)
             .OrderByDescending(p => p.SoldCount)
             .Take(count)
             .Select(p => MapToDTO(p))
@@ -103,7 +110,7 @@ public class ProductService(CustomerDbContext db) : IProductService
     public async Task<List<ProductDTO>> GetSaleProductsAsync(int count = 8)
     {
         return await db.Products
-            .Where(p => p.Status == "active" && p.IsSale)
+            .Where(p => p.Status == "active" && p.Gender == "Tre em" && p.IsSale)
             .OrderByDescending(p => p.OldPrice - p.Price)
             .Take(count)
             .Select(p => MapToDTO(p))
@@ -112,11 +119,11 @@ public class ProductService(CustomerDbContext db) : IProductService
 
     public async Task<List<ProductDTO>> GetRelatedAsync(int productId, int count = 4)
     {
-        var product = await db.Products.FindAsync(productId);
+        var product = await db.Products.FirstOrDefaultAsync(p => p.Id == productId && p.Status == "active" && p.Gender == "Tre em");
         if (product is null) return [];
 
         return await db.Products
-            .Where(p => p.Status == "active" && p.Id != productId && p.Category == product.Category)
+            .Where(p => p.Status == "active" && p.Gender == "Tre em" && p.Id != productId && p.Category == product.Category)
             .OrderByDescending(p => p.SoldCount)
             .Take(count)
             .Select(p => MapToDTO(p))
@@ -129,6 +136,7 @@ public class ProductService(CustomerDbContext db) : IProductService
         Name = p.Name,
         Category = p.Category,
         Subcategory = p.Subcategory,
+        AgeGroup = p.AgeGroup,
         Gender = p.Gender,
         Price = p.Price,
         OldPrice = p.OldPrice,
