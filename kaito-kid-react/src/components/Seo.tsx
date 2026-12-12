@@ -18,7 +18,7 @@ interface SeoProps {
   children?: ReactNode;
 }
 
-const SITE_NAME = 'KAITO KID';
+const SITE_NAME = 'KidStyle';
 
 function abs(url?: string): string | undefined {
   if (!url) return undefined;
