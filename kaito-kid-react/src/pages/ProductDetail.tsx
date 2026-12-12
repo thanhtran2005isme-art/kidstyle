@@ -233,13 +233,18 @@ export default function ProductDetail() {
       navigate('/login');
       return;
     }
-    await addItem(product, selectedSize, selectedColor, quantity);
-    toast.success(`Đã thêm ${quantity} sản phẩm vào giỏ`);
+    try {
+      await addItem(product, selectedSize, selectedColor, quantity);
+      toast.success(`Đã thêm ${quantity} sản phẩm vào giỏ`);
+      return true;
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Không thể thêm vào giỏ hàng');
+      return false;
+    }
   }, [product, selectedSize, selectedColor, quantity, addItem, user, navigate]);
 
   const handleBuyNow = useCallback(async () => {
-    await handleAddToCart();
-    setTimeout(() => navigate('/cart'), 500);
+    if (await handleAddToCart()) navigate('/cart');
   }, [handleAddToCart, navigate]);
 
   const handleToggleFav = useCallback(async () => {
