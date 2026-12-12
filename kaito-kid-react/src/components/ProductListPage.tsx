@@ -69,7 +69,8 @@ export default function ProductListPage({
     const fromQuery = Number(params.get('pageSize'));
     return (PAGE_SIZE_OPTIONS as readonly number[]).includes(fromQuery) ? (fromQuery as PageSize) : 24;
   });
-  const [sort, setSort] = useState<SortKey>(() => (params.get('sort') as SortKey) || 'newest');
+  const sortParam = params.get('sort') as SortKey | null;
+  const sort: SortKey = sortParam && SORT_OPTIONS.some(x => x.key === sortParam) ? sortParam : 'newest';
   const [viewMode, setViewMode] = useState<ViewMode>(() => (params.get('view') as ViewMode) || 'grid-4');
 
   // Filter states
@@ -105,8 +106,6 @@ export default function ProductListPage({
   }, []);
 
   useEffect(() => {
-    const requested = params.get('sort') as SortKey | null;
-    if (requested && SORT_OPTIONS.some(option => option.key === requested)) setSort(requested);
     setPage(1);
     // Reset pagination when navigation changes the catalog query.
   }, [params.get('category'), params.get('search'), params.get('isNew'), params.get('isSale'), params.get('ageGroup'), params.get('sort')]);
@@ -166,12 +165,11 @@ export default function ProductListPage({
   // Sync URL
   useEffect(() => {
     const next = new URLSearchParams(params);
-    next.set('sort', sort);
     next.set('view', viewMode);
     if (page > 1) next.set('page', String(page)); else next.delete('page');
     setParams(next, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sort, viewMode, page, pageSize]);
+  }, [viewMode, page, pageSize]);
 
   const toggleSet = (set: Set<string>, value: string, setter: (s: Set<string>) => void) => {
     const next = new Set(set);
@@ -276,7 +274,7 @@ export default function ProductListPage({
             <PiSortAscendingBold style={{ color: '#64748b' }} />
             <select
               value={sort}
-              onChange={(e) => { setSort(e.target.value as SortKey); setPage(1); }}
+              onChange={(e) => { setParams(prev => { const next = new URLSearchParams(prev); next.set('sort', e.target.value); next.delete('page'); return next; }); setPage(1); }}
               style={{
                 padding: '6px 28px 6px 10px', border: '1px solid #e5e7eb',
                 borderRadius: 6, fontSize: 13, background: '#fff', cursor: 'pointer',
