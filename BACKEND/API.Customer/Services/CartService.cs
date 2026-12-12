@@ -57,6 +57,8 @@ public class CartService(CustomerDbContext db) : ICartService
             v.ProductId == dto.ProductId && v.Size == dto.Size && v.Color == dto.Color);
         var product = await db.Products.FindAsync(dto.ProductId)
             ?? throw new InvalidOperationException("Sản phẩm không tồn tại");
+        if (product.Gender != "Tre em" || product.Status != "active")
+            throw new InvalidOperationException("Sản phẩm không còn được kinh doanh tại KidStyle.");
 
         var availableStock = variant != null
             ? variant.Stock - variant.Reserved
@@ -131,6 +133,8 @@ public class CartService(CustomerDbContext db) : ICartService
             .FirstOrDefaultAsync(c => c.Id == cartItemId && c.UserId == userId);
         if (item is null) return null;
         if (quantity < 1) return null;
+        if (item.Product.Gender != "Tre em" || item.Product.Status != "active")
+            throw new InvalidOperationException("Sản phẩm không còn được kinh doanh tại KidStyle.");
 
         var variant = await db.VariantStocks.FirstOrDefaultAsync(v =>
             v.ProductId == item.ProductId && v.Size == item.Size && v.Color == item.Color);
@@ -235,7 +239,7 @@ public class CartService(CustomerDbContext db) : ICartService
         var inCart = cartItems.Select(c => c.ProductId).ToHashSet();
 
         var related = await db.Products
-            .Where(p => p.Status == "active" && p.Category == firstCategory && !inCart.Contains(p.Id))
+            .Where(p => p.Status == "active" && p.Gender == "Tre em" && p.Category == firstCategory && !inCart.Contains(p.Id))
             .OrderByDescending(p => p.SoldCount)
             .Take(limit)
             .ToListAsync();
@@ -267,7 +271,7 @@ public class CartService(CustomerDbContext db) : ICartService
         {
             // Sản phẩm có thể đã bị disable / xoá → skip
             var product = await db.Products.FindAsync(item.ProductId);
-            if (product is null || product.Status != "active")
+            if (product is null || product.Status != "active" || product.Gender != "Tre em")
             {
                 result.Skipped++;
                 result.SkippedNames.Add(item.ProductName);
