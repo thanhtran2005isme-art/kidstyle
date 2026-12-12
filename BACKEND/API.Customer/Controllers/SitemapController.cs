@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace API.Customer.Controllers;
 
 /// <summary>
-/// Sitemap động cho SEO - liệt kê toàn bộ sản phẩm + collection còn active.
+/// Sitemap động cho SEO - liệt kê sản phẩm trẻ em còn active.
 /// Truy cập tại GET /sitemap.xml. Cache 1 giờ.
 /// </summary>
 [ApiController]
@@ -23,11 +23,6 @@ public class SitemapController(CustomerDbContext db) : ControllerBase
             .Select(p => new { p.Id, p.Slug, p.UpdatedAt, p.CreatedAt })
             .ToListAsync();
 
-        var collections = await db.Collections
-            .Where(c => c.IsActive)
-            .Select(c => new { c.Slug, c.Name, c.CreatedAt })
-            .ToListAsync();
-
         var sb = new StringBuilder();
         sb.AppendLine("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
         sb.AppendLine("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">");
@@ -37,12 +32,6 @@ public class SitemapController(CustomerDbContext db) : ControllerBase
         {
             ("/", 1.0, "daily"),
             ("/products", 0.9, "daily"),
-            ("/kids", 0.9, "daily"),
-            ("/new-in", 0.8, "daily"),
-            ("/sale", 0.8, "daily"),
-            ("/bestseller", 0.8, "daily"),
-            ("/collections", 0.7, "weekly"),
-            ("/lookbook", 0.7, "weekly"),
         };
         foreach (var (path, prio, freq) in staticUrls)
         {
@@ -60,15 +49,6 @@ public class SitemapController(CustomerDbContext db) : ControllerBase
             sb.Append("<url><loc>").Append(loc).Append("</loc>")
               .Append("<lastmod>").Append(lastmod).Append("</lastmod>")
               .Append("<changefreq>weekly</changefreq><priority>0.6</priority>")
-              .AppendLine("</url>");
-        }
-
-        // Collections
-        foreach (var c in collections)
-        {
-            var slug = string.IsNullOrEmpty(c.Slug) ? c.Name : c.Slug;
-            sb.Append("<url><loc>").Append(baseUrl).Append("/products?collection=").Append(Uri.EscapeDataString(slug)).Append("</loc>")
-              .Append("<changefreq>weekly</changefreq><priority>0.5</priority>")
               .AppendLine("</url>");
         }
 
