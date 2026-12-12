@@ -52,6 +52,9 @@ public class ProductFilterDTO
     public string? AgeGroup { get; set; }
     public string? Gender { get; set; }
     public string? Search { get; set; }
+    public string? Sizes { get; set; }
+    public string? Colors { get; set; }
+    public double? MinRating { get; set; }
     public decimal? MinPrice { get; set; }
     public decimal? MaxPrice { get; set; }
     public string? SortBy { get; set; } // price-asc, price-desc, newest, bestseller, rating
