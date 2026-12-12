@@ -394,10 +394,10 @@ export default function Login() {
         </div>
         <div className="branding-content">
           <div className="brand-logo">
-            <img src="/images/logokaitokid.png" alt="KAITO KID"  loading="lazy" decoding="async" />
+            <span style={{ fontSize: 36, fontWeight: 800, letterSpacing: "-1px" }}>KidStyle</span>
           </div>
-          <h1>Chào mừng đến với KAITO KID</h1>
-          <p>Thời trang hiện đại, phong cách riêng biệt cho cả gia đình.</p>
+          <h1>Chào mừng đến với KidStyle</h1>
+          <p>Thời trang trẻ em thoải mái, đáng yêu cho bé.</p>
           <div className="brand-features">
             <div className="feature-item"><i className="fa fa-truck" /><span>Freeship đơn từ 499K</span></div>
             <div className="feature-item"><i className="fa fa-sync" /><span>Đổi trả trong 7 ngày</span></div>
