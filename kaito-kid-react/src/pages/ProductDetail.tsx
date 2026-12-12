@@ -80,6 +80,7 @@ export default function ProductDetail() {
   // "X người đang xem" — số thật từ session-based tracking (heartbeat 30s)
   const [watchersCount, setWatchersCount] = useState(0);
   const [variantStocks, setVariantStocks] = useState<VariantStockItem[]>([]);
+  const [stockLoadedFor, setStockLoadedFor] = useState<number | null>(null);
   const [sizeChart, setSizeChart] = useState<SizeChartResponse | null>(null);
   const [qaList, setQaList] = useState<QAItem[]>([]);
   const [qaInput, setQaInput] = useState('');
@@ -102,21 +103,25 @@ export default function ProductDetail() {
   // Variants stock thật từ API
   useEffect(() => {
     if (!product) return;
+    let cancelled = false;
+    setStockLoadedFor(null);
+    setVariantStocks([]);
     void productExtrasApi.getVariants(product.id).then((r) => {
-      if (r.success && r.data) setVariantStocks(r.data);
+      if (!cancelled && r.success && r.data) { setVariantStocks(r.data); setStockLoadedFor(product.id); }
     });
+    return () => { cancelled = true; };
   }, [product]);
 
   // Bảng size theo loại sản phẩm
   useEffect(() => {
     if (!product) return;
     // Detect loại từ category — đơn giản theo keyword
-    const cat = product.category.toLowerCase();
+    const cat = `${product.category} ${product.subcategory || ''}`.toLowerCase();
     let type: 'top' | 'bottom' | 'dress' | 'shoes' | 'kids' = 'top';
     if (cat.includes('quần') || cat.includes('quan')) type = 'bottom';
     else if (cat.includes('đầm') || cat.includes('váy') || cat.includes('dam') || cat.includes('vay')) type = 'dress';
     else if (cat.includes('giày') || cat.includes('giay')) type = 'shoes';
-    if (product.gender === 'Tre em' || product.ageGroup) type = 'kids';
+    if (type !== 'shoes' && (product.gender === 'Tre em' || product.ageGroup)) type = 'kids';
     void productExtrasApi.getSizeChart(type).then((r) => {
       if (r.success && r.data) setSizeChart(r.data);
     });
@@ -198,7 +203,7 @@ export default function ProductDetail() {
     if (!product) return m;
 
     // Ưu tiên variantStocks (API thật). Nếu user chọn màu, chỉ tính tồn kho cùng màu.
-    if (variantStocks.length > 0) {
+    if (stockLoadedFor === product.id && variantStocks.length > 0) {
       const list = selectedColor
         ? variantStocks.filter((v) => v.color === selectedColor)
         : variantStocks;
@@ -209,14 +214,14 @@ export default function ProductDetail() {
       return m;
     }
 
-    // Fallback khi chưa có variantStocks: chia đều product.stock cho các size.
-    if (product.sizes?.length) {
-      product.sizes.forEach((s) =>
-        m.set(s, Math.max(0, Math.floor((product.stock || 0) / product.sizes!.length)))
-      );
-    }
+    // Never invent availability by dividing aggregate stock.
     return m;
-  }, [product, variantStocks, selectedColor]);
+  }, [product, variantStocks, selectedColor, stockLoadedFor]);
+
+  useEffect(() => {
+    if (selectedSize && (stockBySize.get(selectedSize) || 0) === 0) setSelectedSize('');
+    setQuantity(1);
+  }, [selectedColor, stockBySize, selectedSize]);
 
   const handleAddToCart = useCallback(async () => {
     if (!product) return;
@@ -227,6 +232,10 @@ export default function ProductDetail() {
     if (product.colors?.length && !selectedColor) {
       toast.error('Vui lòng chọn màu sắc');
       return;
+    }
+    if (stockLoadedFor !== product.id || !Number.isInteger(quantity) || quantity < 1 || quantity > (variantStocks.length ? variantStocks.filter(v => (!selectedSize || v.size === selectedSize) && (!selectedColor || v.color === selectedColor)).reduce((sum, v) => sum + v.stock, 0) : product.sizes?.length || product.colors?.length ? 0 : product.stock)) {
+      toast.error('Số lượng hoặc biến thể không còn khả dụng');
+      return false;
     }
     if (!user) {
       toast.error('Vui lòng đăng nhập để mua hàng');
@@ -241,7 +250,7 @@ export default function ProductDetail() {
       toast.error(e instanceof Error ? e.message : 'Không thể thêm vào giỏ hàng');
       return false;
     }
-  }, [product, selectedSize, selectedColor, quantity, addItem, user, navigate]);
+  }, [product, selectedSize, selectedColor, quantity, addItem, user, navigate, stockLoadedFor, variantStocks]);
 
   const handleBuyNow = useCallback(async () => {
     if (await handleAddToCart()) navigate('/cart');
@@ -335,7 +344,7 @@ export default function ProductDetail() {
     <div className="pd-page">
       <Seo
         title={product.name}
-        description={product.shortDescription || product.description?.slice(0, 160) || (product.name + ' chính hãng tại KAITO KID')}
+        description={product.shortDescription || product.description?.slice(0, 160) || (product.name + ' tại KidStyle')}
         image={product.image}
         canonical={'/product/' + product.id}
         type="product"
@@ -478,7 +487,7 @@ export default function ProductDetail() {
                   <button
                     key={c}
                     className={`pd-color-swatch ${selectedColor === c ? 'active' : ''}`}
-                    onClick={() => setSelectedColor(c)}
+                    onClick={() => { setSelectedColor(c); setSelectedSize(''); setQuantity(1); }}
                   >
                     <span className="pd-color-dot" style={{ background: COLOR_MAP[c] || '#cbd5e1' }} />
                     {c}
@@ -522,30 +531,14 @@ export default function ProductDetail() {
             </div>
           )}
 
-          {/* Model info */}
-          <div className="pd-model-info">
-            {(() => {
-              const g = (product.gender || '').toLowerCase();
-              if (g.includes('nam') || g === 'men' || g === 'male') {
-                return <><strong>Người mẫu nam</strong> cao 1m75, nặng 65kg, mặc size <strong>L</strong>.</>;
-              }
-              if (g.includes('tre') || g === 'kids' || g === 'kid') {
-                return <><strong>Người mẫu nhí</strong> cao 1m20, nặng 24kg, mặc size <strong>M</strong> (8-9 tuổi).</>;
-              }
-              if (g.includes('unisex')) {
-                return <><strong>Người mẫu</strong> cao 1m70, mặc size <strong>L</strong>. Sản phẩm unisex phù hợp cả nam và nữ.</>;
-              }
-              return <><strong>Người mẫu nữ</strong> cao 1m65, nặng 50kg, mặc size <strong>M</strong>.</>;
-            })()}{' '}
-            Tham khảo bảng size để chọn vừa nhất với bạn.
-          </div>
+          {product.sizes?.length > 0 && <p className="pd-model-info">Chọn kích cỡ theo số đo của bé; bảng size chỉ mang tính tham khảo.</p>}
 
           {/* Quantity + Buy */}
           <div className="pd-actions">
             <div className="pd-qty">
               <button onClick={() => setQuantity(Math.max(1, quantity - 1))}>−</button>
-              <input value={quantity} onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))} />
-              <button onClick={() => setQuantity(quantity + 1)}>+</button>
+              <input type="number" min={1} max={Math.max(1, stockSelected)} aria-label="Số lượng" value={quantity} onChange={(e) => setQuantity(Math.min(Math.max(1, stockSelected), Math.max(1, Math.floor(Number(e.target.value) || 1))))} />
+              <button disabled={quantity >= stockSelected} onClick={() => setQuantity(Math.min(stockSelected, quantity + 1))}>+</button>
             </div>
             <button className="pd-add-cart" onClick={handleAddToCart} disabled={product.stock === 0}>
               <PiShoppingCartSimpleFill style={{ marginRight: 8, verticalAlign: -2 }} />
@@ -591,36 +584,11 @@ export default function ProductDetail() {
             <div style={{ flex: 1 }}></div>
           </div>
 
-          {/* Trust badges */}
+          {/* Store information */}
           <div className="pd-trust">
-            <div className="pd-trust-item">
-              <PiTruck />
-              <div>
-                <strong>Freeship 499k+</strong>
-                Toàn quốc, giao 1-3 ngày
-              </div>
-            </div>
-            <div className="pd-trust-item">
-              <PiArrowsClockwise />
-              <div>
-                <strong>Đổi trả 7 ngày</strong>
-                Miễn phí nếu lỗi từ shop
-              </div>
-            </div>
-            <div className="pd-trust-item">
-              <PiShieldCheckFill />
-              <div>
-                <strong>Hàng chính hãng</strong>
-                100% nhập khẩu/sản xuất
-              </div>
-            </div>
-            <div className="pd-trust-item">
-              <PiHeadphones />
-              <div>
-                <strong>Hỗ trợ 24/7</strong>
-                Hotline 0987 654 321
-              </div>
-            </div>
+            <div className="pd-trust-item"><PiTruck /><div><strong>Giao hàng tiêu chuẩn</strong>Phí giao hàng xác nhận khi thanh toán.</div></div>
+            <div className="pd-trust-item"><PiArrowsClockwise /><div><Link to="/pages/returns">Thông tin đổi trả</Link></div></div>
+            <div className="pd-trust-item"><PiHeadphones /><div><Link to="/pages/contact">Liên hệ và hỗ trợ</Link></div></div>
           </div>
         </div>
       </div>
@@ -712,28 +680,9 @@ export default function ProductDetail() {
 
           {activeTab === 'shipping' && (
             <div className="pd-prose">
-              <h4 style={{ marginTop: 0 }}><PiTruck style={{ verticalAlign: -2 }} /> Chính sách vận chuyển</h4>
-              <ul>
-                <li>Freeship đơn hàng từ 499.000đ toàn quốc</li>
-                <li>Hỗ trợ giao hàng nhanh trong nội thành (Hà Nội, TP.HCM, Đà Nẵng, Hải Phòng, Cần Thơ)</li>
-                <li>Đối tác vận chuyển: Giao Hàng Nhanh (GHN), Giao Hàng Tiết Kiệm (GHTK)</li>
-                <li>Thời gian giao: 1-3 ngày nội thành, 3-7 ngày các tỉnh khác</li>
-              </ul>
-
-              <h4><PiArrowsClockwise style={{ verticalAlign: -2 }} /> Chính sách đổi trả</h4>
-              <ul>
-                <li>Đổi trả miễn phí trong 7 ngày kể từ khi nhận hàng</li>
-                <li>Sản phẩm còn nguyên tem, mác, chưa qua sử dụng</li>
-                <li>Lỗi từ shop: hoàn tiền 100% + freeship hai chiều</li>
-                <li>Đổi size do khách: phí ship 1 chiều</li>
-              </ul>
-
-              <h4><PiShieldCheckFill style={{ verticalAlign: -2 }} /> Cam kết chất lượng</h4>
-              <ul>
-                <li>Chất liệu, màu sắc giống 95-100% với hình ảnh</li>
-                <li>Sản phẩm được kiểm hàng kỹ trước khi giao</li>
-                <li>Hỗ trợ tư vấn 24/7 qua hotline và Zalo</li>
-              </ul>
+              <h4>Giao hàng và đổi trả</h4>
+              <p>Phí giao hàng được tính tại bước thanh toán. Đây là môi trường kiểm thử, không giao hàng thật.</p>
+              <p><Link to="/pages/shipping">Thông tin giao nhận</Link> · <Link to="/pages/returns">Thông tin đổi trả và bảo hành</Link></p>
             </div>
           )}
         </div>
