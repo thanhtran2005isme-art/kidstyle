@@ -30,9 +30,6 @@ interface PasswordFormState {
 const tabs: Array<{ id: TabType; icon: string; label: string; hint: string; eyebrow: string }> = [
   { id: 'general', icon: 'fa-store', label: 'Thông tin cửa hàng', hint: 'Dữ liệu thương hiệu và liên hệ xuất hiện toàn hệ thống.', eyebrow: 'Brand core' },
   { id: 'payment', icon: 'fa-credit-card', label: 'Thanh toán', hint: 'Điều khiển COD, chuyển khoản và trạng thái checkout.', eyebrow: 'Checkout finance' },
-  { id: 'email', icon: 'fa-envelope', label: 'Email', hint: 'SMTP, email tự động và lịch sử kiểm tra cấu hình.', eyebrow: 'Messaging hub' },
-  { id: 'notifications', icon: 'fa-bell', label: 'Thông báo', hint: 'Bật tắt các cảnh báo dashboard theo nghiệp vụ.', eyebrow: 'Ops alerts' },
-  { id: 'security', icon: 'fa-shield-alt', label: 'Bảo mật', hint: 'Mật khẩu admin, audit log và chính sách xác thực.', eyebrow: 'Access control' },
 ];
 
 const emptyPasswordForm: PasswordFormState = {
@@ -203,7 +200,7 @@ export default function AdminSettings() {
 
     // Convert settings to key-value pairs for backend
     const payload: UpsertSettingDTO[] = Object.entries(nextSettings)
-      .filter(([key]) => key !== 'updatedAt')
+      .filter(([key]) => getSettingGroup(key) === 'general' || getSettingGroup(key) === 'payment')
       .map(([key, value]) => ({
         maCauHinh: key,
         giaTri: typeof value === 'object' ? JSON.stringify(value) : String(value),
@@ -354,7 +351,7 @@ export default function AdminSettings() {
     pushSecurityActivity({
       type: 'password-change',
       title: 'Mật khẩu admin đã được cập nhật',
-      detail: 'Thay đổi được thực hiện trực tiếp từ trang Admin Settings.',
+      detail: 'Thay đổi được thực hiện trực tiếp từ trang Cài đặt cửa hàng.',
     });
 
     setPasswordForm(emptyPasswordForm);
@@ -430,7 +427,7 @@ export default function AdminSettings() {
           <div className="settings-brand-block">
             <span className="settings-overline">Settings atelier</span>
             <h1>Admin Settings</h1>
-            <p>Trạm cấu hình trung tâm cho checkout, email, vận hành và bảo mật với một bố cục mới hoàn toàn.</p>
+            <p>Quản lý thông tin cửa hàng và phương thức thanh toán cơ bản.</p>
           </div>
 
           <div className="settings-rail-progress">
