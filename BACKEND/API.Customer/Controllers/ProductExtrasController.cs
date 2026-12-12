@@ -18,17 +18,27 @@ public class AskQuestionDTO
 [Route("api/products")]
 public class ProductExtrasController(CustomerDbContext db) : ControllerBase
 {
+    [HttpGet("filter-options")]
+    public async Task<IActionResult> GetFilterOptions()
+    {
+        var available = db.VariantStocks.Where(v => v.Stock > v.Reserved &&
+            db.Products.Any(p => p.Id == v.ProductId && p.Status == "active" && p.Gender == "Tre em"));
+        var sizes = await available.Where(v => v.Size != "").Select(v => v.Size).Distinct().ToListAsync();
+        var colors = await available.Where(v => v.Color != "").Select(v => v.Color).Distinct().ToListAsync();
+        return Ok(new { sizes, colors });
+    }
+
     /// <summary>Tồn kho theo từng (size, color) — dùng cho UI chọn variant.</summary>
     [HttpGet("{id:int}/variants")]
     public async Task<IActionResult> GetVariants(int id)
     {
         var list = await db.VariantStocks
-            .Where(v => v.ProductId == id && v.Stock > 0)
+            .Where(v => v.ProductId == id && db.Products.Any(p => p.Id == id && p.Status == "active" && p.Gender == "Tre em"))
             .Select(v => new
             {
                 size = v.Size,
                 color = v.Color,
-                stock = v.Stock,
+                stock = v.Stock > v.Reserved ? v.Stock - v.Reserved : 0,
                 soldCount = v.SoldCount,
             })
             .ToListAsync();
