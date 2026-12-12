@@ -405,12 +405,8 @@ export default function AdminProducts() {
     <div className="products-admin-page">
       <div className="page-header products-page-header">
         <div className="products-page-copy">
-          <span className="products-page-eyebrow">Catalog command center</span>
           <h1>Quản lý sản phẩm</h1>
-          <p>
-            Theo dõi sức khỏe catalog, tồn kho, trạng thái hiển thị và các cờ marketing trong một màn hình quản trị
-            rõ ràng hơn để thao tác nhanh mà vẫn nhìn sản phẩm đẹp mắt.
-          </p>
+          <p>Tìm kiếm, thêm và cập nhật sản phẩm.</p>
         </div>
 
         <div className="page-actions products-page-actions">
@@ -442,99 +438,6 @@ export default function AdminProducts() {
           </Link>
         </div>
       </div>
-
-      <section className="products-hero">
-        <div className="products-hero-main">
-          <span className="products-hero-badge">
-            <AdminIcon name="fa-bolt" />
-            Catalog snapshot
-          </span>
-          <h2>
-            {sortedProducts.length > 0
-              ? `${sortedProducts.length} sản phẩm đang hiển thị với tổng giá trị tồn kho ${formatShortCurrency(
-                  totalInventoryValue
-                )}.`
-              : 'Chưa có sản phẩm nào khớp với bộ lọc hiện tại.'}
-          </h2>
-          <p>
-            {outOfStockCount > 0 || lowStockCount > 0
-              ? `Hiện có ${outOfStockCount} sản phẩm hết hàng và ${lowStockCount} sản phẩm tồn thấp. Đây là nhóm nên ưu tiên xử lý để tránh hụt nhịp bán.`
-              : 'Catalog đang ở trạng thái khá sạch. Đây là lúc phù hợp để tối ưu sale, best seller và nội dung hiển thị của sản phẩm.'}
-          </p>
-
-          <div className="products-hero-metrics">
-            <div className="products-hero-metric-card">
-              <span>Giá trị tồn kho</span>
-              <strong>{formatCurrency(totalInventoryValue)}</strong>
-              <p>Tổng giá trị sản phẩm đang được giữ trong kho</p>
-            </div>
-            <div className="products-hero-metric-card">
-              <span>Sản phẩm đang xem</span>
-              <strong>{sortedProducts.length}</strong>
-              <p>Kết quả sau khi áp dụng bộ lọc và sắp xếp hiện tại</p>
-            </div>
-            <div className="products-hero-metric-card">
-              <span>Số lượng tồn kho</span>
-              <strong>{totalStockUnits}</strong>
-              <p>Tổng đơn vị sản phẩm đang có trong hệ thống</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="products-hero-side">
-          <div
-            className={`products-spotlight-card ${
-              outOfStockCount > 0 ? 'tone-danger' : lowStockCount > 0 ? 'tone-warning' : 'tone-success'
-            }`}
-          >
-            <div className="products-card-kicker">Cần chú ý</div>
-            <div className="products-spotlight-icon">
-              <AdminIcon
-                name={outOfStockCount > 0 ? 'fa-box-open' : lowStockCount > 0 ? 'fa-triangle-exclamation' : 'fa-check-circle'}
-              />
-            </div>
-            <h3>
-              {outOfStockCount > 0
-                ? `${outOfStockCount} sản phẩm đã hết hàng`
-                : lowStockCount > 0
-                  ? `${lowStockCount} sản phẩm tồn kho thấp`
-                  : 'Catalog đang ở trạng thái tốt'}
-            </h3>
-            <p>
-              {outOfStockCount > 0
-                ? 'Ưu tiên kiểm tra các SKU hết hàng để tránh mất cơ hội bán hàng ở các sản phẩm đang có nhu cầu.'
-                : lowStockCount > 0
-                  ? 'Nên rà lại nhóm sản phẩm gần chạm ngưỡng an toàn để chủ động nhập thêm hàng.'
-                  : 'Không có cảnh báo lớn về tình trạng catalog. Bạn có thể tập trung vào sale và trưng bày.'}
-            </p>
-          </div>
-
-          <div className="products-spotlight-grid">
-            <div className="products-side-card">
-              <span>Đang bán</span>
-              <strong>{activeCount}</strong>
-              <p>Sản phẩm active sẵn sàng hiển thị ngoài storefront</p>
-            </div>
-            <div className="products-side-card">
-              <span>Nháp</span>
-              <strong>{draftCount}</strong>
-              <p>Sản phẩm chưa hoàn thiện hoặc chưa cho hiển thị</p>
-            </div>
-            <div className="products-side-card">
-              <span>Sale / New</span>
-              <strong>
-                {saleCount} / {newCount}
-              </strong>
-              <p>Các cờ marketing đang được dùng trên catalog</p>
-            </div>
-            <div className="products-side-card">
-              <span>Bán ra</span>
-              <strong>{totalSoldUnits}</strong>
-              <p>Tổng số sản phẩm đã được bán theo dữ liệu hiện tại</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <div className="products-overview-grid">
         <button
@@ -743,7 +646,6 @@ export default function AdminProducts() {
       <section className="products-list-shell">
         <div className="products-list-toolbar">
           <div className="products-list-copy">
-            <span className="products-list-eyebrow">Catalog view</span>
             <h2>Hiển thị {sortedProducts.length} / {products.length} sản phẩm</h2>
             <p>
               {activeFilters.length > 0
@@ -1004,7 +906,6 @@ export default function AdminProducts() {
             <div className="modal-content">
               <div className="modal-header products-modal-header">
                 <div className="products-modal-header-copy">
-                  <span className="products-modal-kicker">Quick edit workspace</span>
                   <h3>{form.name?.trim() || 'Chỉnh sửa sản phẩm'}</h3>
                   <p>
                     Tập trung vào giá, tồn kho, hiển thị và các cờ marketing mà không cần rời khỏi danh sách sản phẩm.
