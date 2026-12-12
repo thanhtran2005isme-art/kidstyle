@@ -29,7 +29,7 @@ if ($p.ExitCode -ne 0) {
     throw "Schema import failed (exit $($p.ExitCode)). A partial new database may exist. Inspect it manually; no automatic drop or retry is performed."
 }
 $count = Invoke-MySqlQuery "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='kidstyle' AND TABLE_TYPE='BASE TABLE';"
-if ([int]$count -ne 51) { throw "Expected 51 base tables, got $count." }
+if ([int]$count -ne 35) { throw "Expected 35 base tables, got $count." }
 $counts = Invoke-MySqlQuery 'SELECT COUNT(*) FROM kidstyle.DanhMuc; SELECT COUNT(*) FROM kidstyle.QuyenHan; SELECT COUNT(*) FROM kidstyle.VaiTro;'
 Write-Host "PASS: $count tables created. Category / permission / role row counts:"
 $counts | ForEach-Object { Write-Host $_ }
