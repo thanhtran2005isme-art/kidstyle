@@ -1241,7 +1241,7 @@ export default function AdminProductAdd() {
               ) : (
                 <div className="builder-variant-empty">
                   <AdminIcon name="fa-info-circle" />
-                  <span>Nếu bỏ trống, hệ thống dùng size M và màu Trắng mặc định.</span>
+                  <span>Chọn size và màu phù hợp trước khi mở bán.</span>
                 </div>
               )}
             </div>
@@ -1359,22 +1359,6 @@ export default function AdminProductAdd() {
               </div>
             )}
 
-            <div className="builder-field-group">
-              <label className="builder-label">Collection</label>
-              <select
-                className="builder-select"
-                value={form.collection}
-                onChange={(event) => setForm((currentForm) => ({ ...currentForm, collection: event.target.value }))}
-              >
-                <option value="">Không có</option>
-                {collectionOptions.map((collection) => (
-                  <option key={collection.id} value={collection.slug}>
-                    {collection.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
             <div className="builder-taxonomy-summary">
               <span>
                 <strong>Menu:</strong> {selectedMenuLabel}
@@ -1395,9 +1379,6 @@ export default function AdminProductAdd() {
                   <strong>Độ tuổi:</strong> {selectedAgeLabel}
                 </span>
               )}
-              <span>
-                <strong>Collection:</strong> {selectedCollectionLabel}
-              </span>
             </div>
           </section>
 
