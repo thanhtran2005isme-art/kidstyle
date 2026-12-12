@@ -10,7 +10,7 @@ namespace API.Customer.Services.Shipping;
 public class MockShippingProvider(IShippingConfigService configService) : IShippingProvider
 {
     public string Code => "mock";
-    public string DisplayName => "KaitoKid (Tự giao)";
+    public string DisplayName => "KidStyle (Giao nội bộ)";
     public bool Enabled
     {
         get
