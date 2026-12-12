@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { PiX, PiMinus, PiPlus } from 'react-icons/pi';
 import type { Product } from '../../types';
 import { formatCurrency } from '../../utils/format';
+import toast from 'react-hot-toast';
 
 interface Props {
   product: Product;
@@ -53,8 +54,11 @@ export default function ProductVariantModal({ product, open, onClose, onConfirm 
     if (colors.length > 0 && !color) return;
     setSubmitting(true);
     try {
-      await onConfirm(size || 'M', color || '', quantity);
+      await onConfirm(size || '', color || '', quantity);
+      toast.success('Đã thêm vào giỏ hàng');
       onClose();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Không thể thêm vào giỏ hàng');
     } finally {
       setSubmitting(false);
     }
