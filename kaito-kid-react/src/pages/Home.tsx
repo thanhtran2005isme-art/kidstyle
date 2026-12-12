@@ -6,8 +6,8 @@ import { productApi, publicBannerApi, type PublicBannerDTO } from '../services/a
 import type { Product } from '../types';
 
 const categoryLinks = [
-  ['Bé trai', 'Áo bé trai'], ['Bé gái', 'Áo bé gái'],
-  ['Sơ sinh', 'Đồ sơ sinh'], ['Giày dép', 'Giày thể thao'],
+  ['Áo bé trai', 'Áo bé trai'], ['Áo bé gái', 'Áo bé gái'],
+  ['Đồ sơ sinh', 'Đồ sơ sinh'], ['Giày thể thao', 'Giày thể thao'],
 ];
 function safeCatalogLink(link?: string) {
   if (!link || !/^\/(products(?:\?|$)|product\/\d+$|kids(?:\?|$)|sale$|new-in$|bestseller$)/.test(link)) return '/products';
@@ -21,7 +21,7 @@ export default function Home() {
   const [error, setError] = useState(false);
   useEffect(() => {
     let active = true;
-    void Promise.all([productApi.getAll({ pageSize: 8, sortBy: 'newest' }), productApi.getAll({ pageSize: 8, isSale: true }), publicBannerApi.getActive('homepage')]).then(([p, s, b]) => {
+    void Promise.all([productApi.getAll({ pageSize: 8, sortBy: 'newest', isNew: true }), productApi.getAll({ pageSize: 8, isSale: true }), publicBannerApi.getActive('homepage')]).then(([p, s, b]) => {
       if (!active) return;
       setItems(p.success && p.data ? p.data.products : []);
       setSales(s.success && s.data ? s.data.products : []);
@@ -42,7 +42,7 @@ export default function Home() {
         {categoryLinks.map(([label, category]) => <Link key={label} to={'/products?category=' + encodeURIComponent(category)} style={{ padding: '24px 16px', background: '#f8eee8', borderRadius: 10, textAlign: 'center', fontWeight: 600, color: '#713f33' }}>{label}</Link>)}
       </div>
     </section>
-    {([{ label: 'Sản phẩm mới', products: items, to: '/products' }, { label: 'Sản phẩm giảm giá', products: sales, to: '/products?isSale=true' }]).map(section => <section key={section.label} className="products-section" style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 20px' }}>
+    {([{ label: 'Sản phẩm mới', products: items, to: '/products?isNew=true' }, { label: 'Sản phẩm giảm giá', products: sales, to: '/products?isSale=true' }]).map(section => <section key={section.label} className="products-section" style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 20px' }}>
       <div className="section-header"><h2>{section.label}</h2></div>
       {loading ? <p>Đang tải sản phẩm...</p> : error ? <p>Chưa tải được danh sách sản phẩm. Vui lòng thử lại.</p> : section.products.length ? <div className="products-grid">{section.products.map(product => <ProductCard key={product.id} product={product} />)}</div> : <p style={{ textAlign: 'center', padding: 24 }}>Chưa có sản phẩm trong danh mục này.</p>}
       <div style={{ textAlign: 'center', padding: 20 }}><Link className="btn-view-all" to={section.to}>Xem tất cả</Link></div>
