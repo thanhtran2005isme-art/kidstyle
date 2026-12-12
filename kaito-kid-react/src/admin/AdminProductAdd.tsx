@@ -392,8 +392,7 @@ export default function AdminProductAdd() {
     const filteredRoots = form.menu
       ? roots.filter((root) => {
           const gender = (root as any).gioiTinh || 'all';
-          if (gender === 'all') return true;
-          return gender === form.menu;
+          return gender === 'treem';
         })
       : roots;
 
@@ -677,6 +676,11 @@ export default function AdminProductAdd() {
           tone: 'error',
           message: 'Cần chọn menu và danh mục trước khi tạo sản phẩm.',
         });
+        return;
+      }
+
+      if (!selectedCategoryOption || !form.ageGroup || selectedSizes.length === 0) {
+        notify({ tone: 'error', message: 'Chọn danh mục trẻ em, nhóm tuổi và ít nhất một kích thước trước khi mở bán.' });
         return;
       }
 
