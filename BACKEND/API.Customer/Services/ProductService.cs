@@ -43,6 +43,20 @@ public class ProductService(CustomerDbContext db) : IProductService
         if (filter.IsBestSeller == true)
             query = query.Where(p => p.IsBestSeller);
 
+        var sizes = ParseFilterValues(filter.Sizes);
+        var colors = ParseFilterValues(filter.Colors);
+        if (sizes.Length > 0 || colors.Length > 0)
+        {
+            // OR within one filter, AND across filters on the same available variant.
+            query = query.Where(p => db.VariantStocks.Any(v => v.ProductId == p.Id &&
+                v.Stock > v.Reserved &&
+                (sizes.Length == 0 || sizes.Contains(v.Size)) &&
+                (colors.Length == 0 || colors.Contains(v.Color))));
+        }
+
+        if (filter.MinRating.HasValue)
+            query = query.Where(p => p.Rating >= filter.MinRating.Value);
+
         query = filter.SortBy switch
         {
             "price-asc" => query.OrderBy(p => p.Price),
@@ -53,6 +67,7 @@ public class ProductService(CustomerDbContext db) : IProductService
             _ => query.OrderByDescending(p => p.Id)
         };
 
+        query = ((IOrderedQueryable<Product>)query).ThenBy(p => p.Id);
         var totalCount = await query.CountAsync();
         var items = await query
             .Skip((filter.Page - 1) * filter.PageSize)
@@ -196,6 +211,10 @@ public class ProductService(CustomerDbContext db) : IProductService
         }).ToList(),
         CreatedAt = p.CreatedAt
     };
+
+    private static string[] ParseFilterValues(string? value) =>
+        (value ?? string.Empty).Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+            .Distinct().ToArray();
 
     private static T? Deserialize<T>(string? json)
     {
