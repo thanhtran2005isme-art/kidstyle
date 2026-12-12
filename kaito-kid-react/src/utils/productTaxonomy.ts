@@ -26,6 +26,8 @@ const CATEGORY_ALIASES: Record<string, string> = {
 };
 
 const CATEGORY_RULES = [
+  { canonical: 'Do bo', keywords: ['do bo', 'bodysuit', 'do lien than', 'do so sinh', 'do ngu'] },
+  { canonical: 'Phu kien', keywords: ['sandal', 'dep', 'balo', 'tat', 'phu kien toc'] },
   { canonical: 'Dam', keywords: ['dam', 'dress'] },
   { canonical: 'Vay', keywords: ['vay', 'skirt'] },
   { canonical: 'Quan', keywords: ['quan', 'jean', 'jeans', 'short', 'legging', 'jogger', 'kaki', 'tay'] },
@@ -98,6 +100,8 @@ export const PRODUCT_MENU_TAXONOMY: Record<ProductMenuKey, ProductMenuTaxonomy> 
     groups: [
       { label: 'Bé gái', kind: 'category', children: ['Áo bé gái', 'Quần bé gái', 'Váy đầm', 'Đồ bộ bé gái', 'Áo khoác bé gái'] },
       { label: 'Bé trai', kind: 'category', children: ['Áo bé trai', 'Quần bé trai', 'Đồ bộ bé trai', 'Áo khoác bé trai', 'Đồ thể thao'] },
+      { label: 'Sơ sinh', kind: 'category', children: ['Bodysuit', 'Đồ liền thân', 'Đồ sơ sinh', 'Đồ ngủ'] },
+      { label: 'Giày dép & phụ kiện', kind: 'category', children: ['Giày thể thao', 'Sandal', 'Dép', 'Mũ nón', 'Tất', 'Balo', 'Phụ kiện tóc'] },
       { label: 'Theo độ tuổi', kind: 'age', children: ['0-2 tuổi', '3-5 tuổi', '6-8 tuổi', '9-12 tuổi', '13-16 tuổi'] },
     ],
   },
