@@ -20,6 +20,7 @@ public class FlashSalesController(AdminDbContext db) : ControllerBase
         var flashSale = await db.FlashSale
             .Include(f => f.ChiTiet)
             .Where(f => f.TrangThai && f.NgayBatDau <= now && f.NgayKetThuc >= now)
+            .Where(f => f.ChiTiet.Any(c => db.SanPham.Any(p => p.Id == c.SanPhamId && p.GioiTinh == "Tre em" && p.TrangThai == "active")))
             .OrderBy(f => f.NgayKetThuc) // Lấy cái sắp hết hạn nhất
             .FirstOrDefaultAsync();
 
@@ -31,10 +32,10 @@ public class FlashSalesController(AdminDbContext db) : ControllerBase
         // Build response với thông tin sản phẩm
         var productIds = flashSale.ChiTiet.Select(c => c.SanPhamId).ToList();
         var products = await db.SanPham
-            .Where(p => productIds.Contains(p.Id))
+            .Where(p => productIds.Contains(p.Id) && p.GioiTinh == "Tre em" && p.TrangThai == "active")
             .ToListAsync();
 
-        var items = flashSale.ChiTiet.Select(c =>
+        var items = flashSale.ChiTiet.Where(c => products.Any(p => p.Id == c.SanPhamId)).Select(c =>
         {
             var p = products.FirstOrDefault(x => x.Id == c.SanPhamId);
             return new
@@ -51,6 +52,8 @@ public class FlashSalesController(AdminDbContext db) : ControllerBase
                 gender = p?.GioiTinh ?? string.Empty,
             };
         }).ToList();
+
+        if (items.Count == 0) return Ok(new { active = false });
 
         return Ok(new
         {
