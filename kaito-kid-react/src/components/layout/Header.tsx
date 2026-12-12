@@ -75,7 +75,7 @@ const handleLogout = () => {
                     <p>Đăng nhập để trải nghiệm mua sắm tốt nhất</p>
                     <div className="account-actions">
                       <Link to="/login" className="btn-account-primary" onClick={() => setShowDropdown(false)}>Đăng nhập</Link>
-                      <Link to="/login" className="btn-account-secondary" onClick={() => setShowDropdown(false)}>Đăng ký</Link>
+                      <Link to="/register" className="btn-account-secondary" onClick={() => setShowDropdown(false)}>Đăng ký</Link>
                     </div>
                   </div>
                 )}
@@ -147,7 +147,7 @@ const handleLogout = () => {
           <li><Link to="/new-in">HÀNG MỚI</Link></li>
           <li><Link to="/sale">KHUYẾN MÃI</Link></li>
           <li><Link to="/collections">BỘ SƯU TẬP</Link></li>
-          <li><Link to="/lookbook">LOOKBOOK</Link></li>
+          <li><Link to="/lookbook">PHỐI ĐỒ</Link></li>
         </ul>
       </nav>
       {/* Mobile drawer */}
@@ -183,7 +183,7 @@ const handleLogout = () => {
           <Link to="/sale" onClick={() => setMobileOpen(false)}>Khuyến mãi</Link>
           <Link to="/bestseller" onClick={() => setMobileOpen(false)}>Bán chạy</Link>
           <Link to="/collections" onClick={() => setMobileOpen(false)}>Bộ sưu tập</Link>
-          <Link to="/lookbook" onClick={() => setMobileOpen(false)}>Lookbook</Link>
+          <Link to="/lookbook" onClick={() => setMobileOpen(false)}>Phối đồ</Link>
           <hr />
           {user ? (
             <>
@@ -200,7 +200,7 @@ const handleLogout = () => {
           ) : (
             <>
               <Link to="/login" onClick={() => setMobileOpen(false)}>Đăng nhập</Link>
-              <Link to="/login?tab=register" onClick={() => setMobileOpen(false)}>Đăng ký</Link>
+              <Link to="/register" onClick={() => setMobileOpen(false)}>Đăng ký</Link>
             </>
           )}
           {isAdmin && (
