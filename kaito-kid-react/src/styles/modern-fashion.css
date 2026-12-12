@@ -3408,3 +3408,16 @@ body {
     gap: 12px;
   }
 }
+
+/* KidStyle small-screen layout: shrink grid tracks and stack newsletter controls. */
+@media (max-width: 480px) {
+  .home-page .newsletter-social-section { padding: 40px 16px; }
+  .home-page .newsletter-social-container { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .home-page .newsletter-box, .home-page .social-gallery { min-width: 0; }
+  .home-page .newsletter-form { flex-direction: column; }
+  .home-page .newsletter-form input { min-width: 0; width: 100%; box-sizing: border-box; }
+  .home-page .newsletter-form button { width: 100%; }
+  .home-page .filter-tabs { flex-wrap: wrap; gap: 8px; }
+  .home-page .brand-container { grid-template-columns: minmax(0, 1fr); }
+  .home-page .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
