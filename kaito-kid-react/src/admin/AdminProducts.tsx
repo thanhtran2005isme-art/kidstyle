@@ -15,7 +15,7 @@ import {
 } from '../utils/productTaxonomy';
 
 const CATEGORY_OPTIONS = ['Ao', 'Quan', 'Vay', 'Dam', 'Phu kien'];
-const GENDER_OPTIONS = ['Nam', 'Nu', 'Tre em', 'Unisex'];
+const GENDER_OPTIONS = ['Tre em'];
 const STATUS_OPTIONS: Product['status'][] = ['active', 'draft', 'out-of-stock'];
 const PAGE_SIZE_OPTIONS = [8, 12, 20];
 
@@ -64,7 +64,7 @@ type ViewMode = 'table' | 'grid';
 const defaultProduct = (): Partial<Product> => ({
   name: '',
   category: 'Ao',
-  gender: 'Nam',
+  gender: 'Tre em',
   price: 0,
   oldPrice: null,
   stock: 100,
@@ -341,7 +341,7 @@ export default function AdminProducts() {
 
     const trimmedName = form.name?.trim() || '';
     const normalizedCategory = toCanonicalCategory(form.category) || 'Ao';
-    const normalizedGender = toCanonicalGender(form.gender) || 'Nam';
+    const normalizedGender = toCanonicalGender(form.gender) || 'Tre em';
     const nextPrice = Number(form.price || 0);
 
     if (!trimmedName) {
