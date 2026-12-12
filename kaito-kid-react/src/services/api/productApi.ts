@@ -150,6 +150,14 @@ function mapProductDetailDTOToProduct(dto: ProductDetailDTO): Product {
 }
 
 export const productApi = {
+  async getFilterOptions(): Promise<ApiResponse<{sizes: string[]; colors: string[]}>> {
+    try {
+      const response = await apiClient.get<{sizes: string[]; colors: string[]}>('/api/products/filter-options');
+      return { success: true, data: response.data };
+    } catch (error) {
+      return { success: false, error: getErrorMessage(error) };
+    }
+  },
   /**
    * Get products with filters and pagination
    */
