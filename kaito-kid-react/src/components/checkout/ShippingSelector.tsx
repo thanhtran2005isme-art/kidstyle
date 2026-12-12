@@ -21,18 +21,7 @@ export default function ShippingSelector({
     <div className="ivy-checkout-section">
       <h3 className="ivy-section-title">Đơn vị vận chuyển</h3>
       <div className="ivy-payment-box">
-        <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
-          {(['all', 'mock', 'ghn', 'ghtk'] as const).map((p) => (
-            <button
-              key={p}
-              type="button"
-              onClick={() => onProviderChange(p)}
-              className={`ivy-shipping-tab${provider === p ? ' active' : ''}`}
-            >
-              {p === 'all' ? 'Tất cả' : p === 'mock' ? 'KaitoKid Mock' : p === 'ghn' ? 'GHN' : 'GHTK'}
-            </button>
-          ))}
-        </div>
+        <p className="ivy-payment-note">Giao hàng nội bộ (môi trường kiểm thử)</p>
 
         {!hasAddress ? (
           <p className="ivy-payment-note">Vui lòng chọn tỉnh/quận để tính phí vận chuyển.</p>
@@ -56,7 +45,7 @@ export default function ShippingSelector({
                 <small>
                   {opt.provider === 'ghn' ? 'Giao Hàng Nhanh (giá thật)'
                     : opt.provider === 'ghtk' ? 'Giao Hàng Tiết Kiệm (giá thật)'
-                    : opt.provider === 'mock' ? 'Mô phỏng nội bộ'
+                    : opt.provider === 'mock' ? 'Giao hàng nội bộ'
                     : opt.provider}
                   {' · '}Dự kiến {opt.leadTimeHours}h
                 </small>
