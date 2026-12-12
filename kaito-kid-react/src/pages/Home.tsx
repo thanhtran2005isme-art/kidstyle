@@ -45,39 +45,21 @@ interface HomeReview {
 
 const defaultHeroSlides: HeroSlide[] = [
   {
-    image: '/slide_1.jpg',
-    alt: 'Spring Summer 2025',
-    tagline: 'SPRING / SUMMER 2025',
-    title: 'Everyday Essentials',
-    subtitle: 'Những thiết kế tối giản, dễ phối cho mọi ngày của bạn',
-    primaryAction: { label: 'Xem bộ sưu tập', to: '/collections' },
-    secondaryAction: { label: 'Mua ngay', to: '/products' },
-  },
-  {
-    image: '/slide_2.jpg',
-    alt: 'New Collection',
-    tagline: 'NEW ARRIVALS',
-    title: 'Fresh & Trendy',
-    subtitle: 'Khám phá những xu hướng thời trang mới nhất',
-    primaryAction: { label: 'Sản phẩm mới', to: '/new-in' },
-    secondaryAction: { label: 'Mua ngay', to: '/products' },
-  },
-  {
-    image: '/slide_3.jpg',
-    alt: 'Sale Collection',
-    tagline: 'SALE UP TO 50%',
-    title: 'Summer Sale',
-    subtitle: 'Giảm giá lên đến 50% cho toàn bộ bộ sưu tập hè',
-    primaryAction: { label: 'Mua ngay', to: '/sale' },
-    secondaryAction: { label: 'Xem thêm', to: '/collections' },
+    image: '/kidstyle-catalog.svg',
+    alt: 'KidStyle - Thời trang cho bé',
+    tagline: 'KIDSTYLE',
+    title: 'Thời trang cho bé',
+    subtitle: 'Khám phá trang phục và phụ kiện trẻ em',
+    primaryAction: { label: 'Mua sắm', to: '/kids' },
+    secondaryAction: { label: 'Bộ sưu tập', to: '/collections' },
   },
 ];
 
 const defaultCategoryTiles = [
-  { image: '/london.png', alt: 'Women', title: 'WOMEN', to: '/women' },
-  { image: '/Nhat.png', alt: 'Men', title: 'MEN', to: '/men' },
-  { image: '/images/d53c7593-3c1b-437a-98bc-f71b44050b40.png', alt: 'New In', title: 'NEW IN', to: '/new-in' },
-  { image: '/ChatGPT Image 22_35_00 22 thg 4, 2025.png', alt: 'Sale', title: 'SALE', to: '/sale' },
+  { image: '/kidstyle-catalog.svg', alt: 'Thời trang trẻ em', title: 'CHO BÉ', to: '/kids' },
+  { image: '/kidstyle-catalog.svg', alt: 'Sơ sinh', title: 'SƠ SINH', to: '/products?ageGroup=0-2%20tu%E1%BB%95i' },
+  { image: '/kidstyle-catalog.svg', alt: 'Hàng mới', title: 'HÀNG MỚI', to: '/new-in' },
+  { image: '/kidstyle-catalog.svg', alt: 'Khuyến mãi', title: 'KHUYẾN MÃI', to: '/sale' },
 ] as const;
 
 const defaultBrandValuesText = [
@@ -86,39 +68,13 @@ const defaultBrandValuesText = [
   'Cam kết đổi trả trong 7 ngày nếu bạn không hài lòng',
 ] as const;
 
-const defaultReviews: HomeReview[] = [
-  {
-    name: 'Thảo N.',
-    meta: 'Hà Nội',
-    text: '"Vải rất mát, form chuẩn, giao hàng nhanh. Sẽ ủng hộ thêm!"',
-    rating: 5,
-  },
-  {
-    name: 'Minh H.',
-    meta: 'TP.HCM',
-    text: '"Chất lượng tốt, giá hợp lý. Đóng gói cẩn thận!"',
-    rating: 5,
-  },
-  {
-    name: 'Linh P.',
-    meta: 'Đà Nẵng',
-    text: '"Thiết kế đẹp, mặc rất thoải mái. Sẽ quay lại mua tiếp!"',
-    rating: 5,
-  },
-];
+const defaultReviews: HomeReview[] = [];
 
-const defaultSocialImages = [
-  '/london.png',
-  '/Nhat.png',
-  '/images/d53c7593-3c1b-437a-98bc-f71b44050b40.png',
-  '/ChatGPT Image 22_35_00 22 thg 4, 2025.png',
-] as const;
+const defaultSocialImages: string[] = [];
 
 const newArrivalsFilters = [
   { label: 'Tất cả', value: 'all' },
-  { label: 'Nữ', value: 'Nu' },
-  { label: 'Nam', value: 'Nam' },
-  { label: 'Unisex', value: 'Unisex' },
+  { label: 'Trẻ em', value: 'Tre em' },
 ] as const;
 
 const bestSellerFilters = [
@@ -313,7 +269,7 @@ export default function Home() {
             }).slice(0, 8);
             if (filtered.length > 0) {
               setRecommendations(filtered);
-              setRecommendReason(`Sản phẩm dành cho ${interestedGender === 'Nu' ? 'nữ' : interestedGender === 'Nam' ? 'nam' : 'bạn'}`);
+              setRecommendReason('Sản phẩm dành cho bé');
               return;
             }
           }
@@ -411,8 +367,8 @@ export default function Home() {
   return (
     <div className="home-page">
       <Seo
-        title="KAITO KID - Thời trang hiện đại"
-        description="Mua sắm thời trang nam, nữ, trẻ em chính hãng tại KAITO KID. Freeship đơn 499K, đổi trả 7 ngày, bảo hành chất lượng."
+        title="KidStyle - Thời trang trẻ em"
+        description="Khám phá quần áo, giày dép và phụ kiện trẻ em tại KidStyle."
         canonical="/"
       />
       <section className="hero-banner">
@@ -709,11 +665,11 @@ export default function Home() {
       <section className="brand-values-section">
         <div className="brand-container">
           <div className="brand-image">
-            <img src="/london.png" alt="Về KAITO KID"  loading="lazy" decoding="async" />
+            <img src="/kidstyle-catalog.svg" alt="Về KidStyle"  loading="lazy" decoding="async" />
           </div>
 
           <div className="brand-content">
-            <h2>Chúng tôi là KAITO KID</h2>
+            <h2>Chúng tôi là KidStyle</h2>
 
             <ul className="brand-values">
               {(brandValuesAPI.length > 0 ? brandValuesAPI.map((b) => ({ key: 'api-' + b.id, text: b.title || '' })) : defaultBrandValuesText.map((v, i) => ({ key: 'def-' + i, text: v }))).map((item) => (
@@ -799,7 +755,7 @@ export default function Home() {
         <section className="reviews-section testimonials-section" style={{ padding: '60px 20px', background: '#fafafa' }}>
           <div style={{ maxWidth: 1280, margin: '0 auto' }}>
             <div className="section-header" style={{ textAlign: 'center', marginBottom: 32 }}>
-              <h2>Khách hàng nói gì về KAITO KID</h2>
+              <h2>Khách hàng nói gì về KidStyle</h2>
               <p style={{ color: '#6b7280', fontSize: 14, marginTop: 6 }}>
                 Cảm nhận thực tế từ những người đã mua sắm tại đây
               </p>
@@ -876,7 +832,7 @@ export default function Home() {
           </div>
 
           <LazySection minHeight={400}><div className="social-gallery">
-            <h3>#kaitokidlook</h3>
+            <h3>#kidstylelook</h3>
 
             <div className="social-grid">
               {(socialImagesAPI.length > 0 ? socialImagesAPI.map((b) => ({ key: 'api-' + b.id, src: b.image || '', link: b.link })) : defaultSocialImages.map((s, i) => ({ key: 'def-' + i, src: s, link: undefined as string | undefined }))).map((image) => (
