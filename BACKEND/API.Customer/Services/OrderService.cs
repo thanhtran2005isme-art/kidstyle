@@ -25,6 +25,9 @@ public class OrderService(
         if (cartItems.Count == 0)
             throw new InvalidOperationException("Giỏ hàng trống");
 
+        if (cartItems.Any(c => c.Product.Gender != "Tre em" || c.Product.Status != "active"))
+            throw new InvalidOperationException("Giỏ hàng chứa sản phẩm không còn kinh doanh. Vui lòng xóa sản phẩm đó trước khi đặt hàng.");
+
         var subtotal = cartItems.Sum(c => c.Product.Price * c.Quantity);
         decimal discount = 0;
 
