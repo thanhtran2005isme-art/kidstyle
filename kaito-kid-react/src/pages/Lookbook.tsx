@@ -77,7 +77,7 @@ export default function Lookbook() {
     <div className="lookbook-page">
       <div className="lookbook-hero">
         <h1>LOOKBOOK</h1>
-        <p>Cảm hứng phối đồ từ KAITO KID — chạm vào điểm 🎯 trên ảnh để xem sản phẩm</p>
+        <p>Cảm hứng phối đồ cho bé từ KidStyle — chạm vào điểm 🎯 trên ảnh để xem sản phẩm</p>
       </div>
 
       {/* Filters */}
