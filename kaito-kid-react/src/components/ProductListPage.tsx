@@ -104,6 +104,13 @@ export default function ProductListPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    const requested = params.get('sort') as SortKey | null;
+    if (requested && SORT_OPTIONS.some(option => option.key === requested)) setSort(requested);
+    setPage(1);
+    // Reset pagination when navigation changes the catalog query.
+  }, [params.get('category'), params.get('search'), params.get('isNew'), params.get('isSale'), params.get('ageGroup'), params.get('sort')]);
+
   // Fetch products khi filter/sort/page đổi
   useEffect(() => {
     let cancelled = false;
@@ -127,6 +134,8 @@ export default function ProductListPage({
       ageGroup: fixedFilters?.ageGroup || urlAgeGroup,
       collection: fixedFilters?.collection || urlCollection,
       search: fixedFilters?.search || urlSearch,
+      isNew: params.get('isNew') === 'true' || fixedFilters?.isNew,
+      isSale: params.get('isSale') === 'true' || fixedFilters?.isSale,
       sortBy: sort,
       page,
       pageSize: pageSize,
@@ -174,7 +183,7 @@ export default function ProductListPage({
   const resetFilters = useCallback(() => {
     setParams(previous => {
       const next = new URLSearchParams(previous);
-      for (const key of ['category', 'subcategory', 'ageGroup', 'gender', 'style', 'collection', 'search', 'page']) next.delete(key);
+      for (const key of ['category', 'subcategory', 'ageGroup', 'gender', 'style', 'collection', 'search', 'isNew', 'isSale', 'page']) next.delete(key);
       return next;
     }, { replace: true });
     setActivePriceIdx(null);
@@ -184,7 +193,7 @@ export default function ProductListPage({
     setPage(1);
   }, [setParams]);
 
-  const filterCount = (activeCategory ? 1 : 0)
+  const filterCount = (params.has('isNew') ? 1 : 0) + (params.has('isSale') ? 1 : 0) + (params.has('search') ? 1 : 0) + (params.has('ageGroup') ? 1 : 0) + (activeCategory ? 1 : 0)
     + (activePriceIdx !== null ? 1 : 0)
     + activeSizes.size
     + activeColors.size
@@ -212,6 +221,9 @@ export default function ProductListPage({
         {!bannerImage && (
           <h1 style={{ fontSize: 28, fontWeight: 600, color: '#0f172a', margin: '0 0 8px' }}>{title}</h1>
         )}
+        {params.get('search') && <p>Kết quả tìm kiếm: {params.get('search')}</p>}
+        {params.get('isNew') === 'true' && <p>Hàng mới</p>}
+        {params.get('isSale') === 'true' && <p>Sản phẩm giảm giá</p>}
         {subtitle && <p style={{ color: '#64748b', fontSize: 14, margin: 0 }}>{subtitle}</p>}
       </div>
 
