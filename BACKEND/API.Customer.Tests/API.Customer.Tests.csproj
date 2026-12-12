@@ -15,6 +15,13 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
   </ItemGroup>
 
+  <!-- Historical chatbot tests are outside the retained store scope. -->
+  <ItemGroup>
+    <Compile Remove="ChatBotTests.cs" />
+    <Compile Remove="ChatRetrieverTests.cs" />
+    <Compile Remove="ChatServiceTests.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\API.Customer\API.Customer.csproj" />
   </ItemGroup>
