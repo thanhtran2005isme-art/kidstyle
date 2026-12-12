@@ -63,7 +63,7 @@ public class ImageSearchService(
         // Load SP active theo Id (1 query), rồi sắp lại theo thứ tự similarity.
         var products = await db.Products
             .AsNoTracking()
-            .Where(p => ids.Contains(p.Id) && p.Status == "active")
+            .Where(p => ids.Contains(p.Id) && p.Status == "active" && p.Gender == "Tre em")
             .ToListAsync(ct);
         var byId = products.ToDictionary(p => p.Id);
 
