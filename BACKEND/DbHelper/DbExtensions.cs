@@ -10,10 +10,10 @@ namespace DbHelper;
 public static class DbExtensions
 {
     /// <summary>
-    /// Dang ky DbContext voi SQL Server + AuditInterceptor
-    /// Usage: builder.Services.AddSqlServerDb&lt;MyDbContext&gt;(config);
+    /// Dang ky DbContext voi MySQL/MariaDB + AuditInterceptor
+    /// Usage: builder.Services.AddMySqlDb&lt;MyDbContext&gt;(config);
     /// </summary>
-    public static IServiceCollection AddSqlServerDb<TContext>(
+    public static IServiceCollection AddMySqlDb<TContext>(
         this IServiceCollection services,
         IConfiguration config,
         string connectionStringName = "DefaultConnection")
@@ -22,9 +22,15 @@ public static class DbExtensions
         var connectionString = config.GetConnectionString(connectionStringName)
             ?? throw new InvalidOperationException($"Connection string '{connectionStringName}' not found");
 
+        // XAMPP normally ships MariaDB. An explicit version permits offline builds.
+        var version = Version.Parse(config["Database:ServerVersion"] ?? "10.4.32");
+        ServerVersion serverVersion = string.Equals(config["Database:Engine"], "mysql", StringComparison.OrdinalIgnoreCase)
+            ? new MySqlServerVersion(version)
+            : new MariaDbServerVersion(version);
+
         services.AddDbContext<TContext>(options =>
         {
-            options.UseSqlServer(connectionString);
+            options.UseMySql(connectionString, serverVersion);
             options.AddInterceptors(new AuditInterceptor());
         });
 
