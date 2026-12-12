@@ -181,8 +181,7 @@ export default function AdminReports() {
       <section className="reports-hero">
         <div className="reports-hero-top">
           <div className="reports-hero-copy">
-            <span className="reports-overline">Business reporting</span>
-            <h1>Báo cáo vận hành</h1>
+            <h1>Báo cáo thống kê</h1>
             <p>{activePeriod.description}</p>
           </div>
           <div className="reports-hero-actions">
@@ -200,7 +199,6 @@ export default function AdminReports() {
 
         <div className="reports-hero-grid">
           <article className="reports-focus-card">
-            <span className="reports-overline">Focus period</span>
             <h2>{activePeriod.label}</h2>
             <div className="reports-focus-stats">
               <div><span>Sản phẩm đã bán</span><strong>{snapshot.itemsSold}</strong></div>
@@ -227,23 +225,7 @@ export default function AdminReports() {
         </div>
       </section>
 
-      <section className="reports-glance-grid">
-        <article className="reports-glance-card">
-          <span className="reports-overline">Top performer</span>
-          <strong>{topProduct?.name || 'Chưa có sản phẩm nổi bật'}</strong>
-          <p>{topProduct ? `${topProduct.quantity} sản phẩm | ${formatCurrency(topProduct.revenue)} | ${topProduct.share}% doanh thu nhóm top` : 'Cần thêm dữ liệu bán hàng để xác định sản phẩm dẫn đầu.'}</p>
-        </article>
-        <article className="reports-glance-card">
-          <span className="reports-overline">Category leader</span>
-          <strong>{topCategory?.category || 'Chưa có danh mục nổi bật'}</strong>
-          <p>{topCategory ? `${topCategory.quantity} sản phẩm | ${formatCurrency(topCategory.revenue)} | ${topCategory.share}% tỷ trọng` : 'Chưa có dữ liệu danh mục trong giai đoạn này.'}</p>
-        </article>
-        <article className="reports-glance-card">
-          <span className="reports-overline">Order status</span>
-          <strong>{leadStatus?.name || 'Chưa có trạng thái áp đảo'}</strong>
-          <p>{leadStatus ? `${leadStatus.value} đơn đang tập trung vào trạng thái này.` : 'Chưa có đơn hàng đủ dữ liệu để phân tích trạng thái.'}</p>
-        </article>
-      </section>
+      
 
       <section className="reports-visual-grid">
         <article className={`reports-panel reports-panel-wide ${!hasRevenueData ? 'is-empty' : ''}`}>
