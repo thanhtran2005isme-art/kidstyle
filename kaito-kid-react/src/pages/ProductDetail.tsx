@@ -531,7 +531,7 @@ export default function ProductDetail() {
             </div>
           )}
 
-          {product.sizes?.length > 0 && <p className="pd-model-info">Chọn kích cỡ theo số đo của bé; bảng size chỉ mang tính tham khảo.</p>}
+          {(product.sizes?.length ?? 0) > 0 && <p className="pd-model-info">Chọn kích cỡ theo số đo của bé; bảng size chỉ mang tính tham khảo.</p>}
 
           {/* Quantity + Buy */}
           <div className="pd-actions">
