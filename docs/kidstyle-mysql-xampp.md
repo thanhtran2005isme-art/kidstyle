@@ -22,8 +22,10 @@ Ngày: 2026-12-12
 ## Nghiệm thu
 - GitHub: đã thay đổi provider, cấu hình kết nối, csproj, schema SQL, script bootstrap, README.
 - Static review: đếm bảng/index, kiểm tra thứ tự khóa ngoại và các từ khóa SQL Server còn sót trong schema mới.
-- Windows: chưa pull/build/test/import. Chưa xác minh XAMPP, phiên bản server, kết nối EF thực tế hoặc kiểm thử API/UI. Cần thực hiện trước khi xác nhận PASS.
+- Windows (commit 3973e09): pull fast-forward 17 file thành công; dotnet build PASS, 0 error/46 warning, 37.35s; dotnet test PASS 29/29 (SQLite in-memory, chưa phải MariaDB integration test).
+- XAMPP: bootstrap PASS, server 10.4.32-MariaDB, 51 bảng, 10 danh mục, 41 quyền, 4 vai trò; không import tài khoản hoặc dữ liệu cũ. Exit code 0.
+- Chưa kiểm thử kết nối EF trên MariaDB, API/UI hoặc CRUD thực tế. Chưa nghiệm thu website hoàn chỉnh.
 - Dữ liệu SQL Server cũ: chưa đọc, sửa hoặc xóa. Không có chuyển dữ liệu lịch sử trong đợt này.
 
 ## Tiếp theo
-Pull --ff-only origin main, build Backend, chạy xUnit, kiểm tra XAMPP, khởi tạo schema mới, kiểm tra CRUD thực tế của cả ba service; tạo tài khoản quản trị an toàn và dữ liệu sản phẩm trẻ em. Kiểm tra các dependency cảnh báo bảo mật và hồi quy giao diện trong giai đoạn tiếp theo.
+Kiểm tra CRUD thực tế của cả ba service trên database kidstyle; tạo tài khoản quản trị an toàn và dữ liệu sản phẩm trẻ em. Kiểm tra các dependency cảnh báo bảo mật và hồi quy giao diện trong giai đoạn tiếp theo.
