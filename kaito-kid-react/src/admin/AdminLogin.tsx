@@ -48,12 +48,7 @@ export default function AdminLogin() {
         boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
       }}>
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <img
-            src="/images/logokaitokid.png"
-            alt="KAITO KID"
-            style={{ height: 48, marginBottom: 12 }}
-            onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-          />
+          <div style={{ fontSize: 32, fontWeight: 800, color: "#b4533c", marginBottom: 12 }}>KidStyle</div>
           <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700, color: '#0f172a' }}>
             Đăng nhập quản trị
           </h1>
@@ -138,7 +133,7 @@ export default function AdminLogin() {
         </form>
 
         <p style={{ textAlign: 'center', marginTop: 24, fontSize: 12, color: '#94a3b8' }}>
-          © 2026 KAITO KID Shop · Hệ thống quản trị nội bộ
+          © 2026 KidStyle · Hệ thống quản trị nội bộ
         </p>
       </div>
     </div>
