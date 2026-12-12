@@ -50,7 +50,7 @@ export default function Checkout() {
   const [bankAccounts, setBankAccounts] = useState<BankAccount[]>([]);
 
   // Shipping
-  const [shippingProvider, setShippingProvider] = useState<'mock' | 'ghn' | 'ghtk' | 'all'>('all');
+  const [shippingProvider, setShippingProvider] = useState<'mock' | 'ghn' | 'ghtk' | 'all'>('mock');
   const [shippingOptions, setShippingOptions] = useState<ShippingQuoteOption[]>([]);
   const [selectedShipping, setSelectedShipping] = useState<ShippingQuoteOption | null>(null);
   const [shippingLoading, setShippingLoading] = useState(false);
