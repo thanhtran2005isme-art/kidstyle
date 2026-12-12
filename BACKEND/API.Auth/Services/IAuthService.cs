@@ -19,10 +19,6 @@ public interface IAuthService
     Task SendEmailVerifyAsync(int userId);
     Task VerifyEmailAsync(string token);
 
-    // Social
-    Task<TokenDTO> LoginWithGoogleAsync(string idToken);
-    Task<TokenDTO> LoginWithFacebookAsync(string accessToken);
-
     // 2FA
     Task<TwoFactorSetupDTO> Setup2FaAsync(int userId);
     Task<bool> Enable2FaAsync(int userId, string code);
