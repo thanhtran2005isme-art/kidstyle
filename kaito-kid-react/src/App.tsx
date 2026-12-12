@@ -1,7 +1,7 @@
 // App.tsx - Router chính
 // Gom tất cả 20+ file HTML thành routes
 
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useSearchParams } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
@@ -23,23 +23,14 @@ import Login from './pages/Login';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import VerifyEmail from './pages/VerifyEmail';
-import Compare from './pages/Compare';
 import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import OrderTracking from './pages/OrderTracking';
 import Wishlist from './pages/Wishlist';
-import WishlistShare from './pages/WishlistShare';
 import Account from './pages/Account';
 import Address from './pages/Address';
-import Search from './pages/Search';
-import Collections from './pages/Collections';
-import Lookbook from './pages/Lookbook';
-import BestSeller from './pages/BestSeller';
-import NewIn from './pages/NewIn';
-import Sale from './pages/Sale';
-import KidsProducts from './pages/KidsProducts';
 
 // Admin Pages
 import Dashboard from './admin/Dashboard';
@@ -48,8 +39,6 @@ import AdminProductAdd from './admin/AdminProductAdd';
 import AdminOrders from './admin/AdminOrders';
 import AdminCustomers from './admin/AdminCustomers';
 import AdminCategories from './admin/AdminCategories';
-import AdminCollections from './admin/AdminCollections';
-import AdminAttributes from './admin/AdminAttributes';
 import AdminInventory from './admin/AdminInventory';
 import AdminInventoryHistory from './admin/AdminInventoryHistory';
 import AdminInventoryAlerts from './admin/AdminInventoryAlerts';
@@ -58,25 +47,25 @@ import AdminStockReceipts from './admin/AdminStockReceipts';
 import AdminStockReceiptNew from './admin/AdminStockReceiptNew';
 import AdminStockReceiptDetail from './admin/AdminStockReceiptDetail';
 import AdminCoupons from './admin/AdminCoupons';
-import AdminFlashSales from './admin/AdminFlashSales';
-import AdminPromotions from './admin/AdminPromotions';
 import AdminReviews from './admin/AdminReviews';
 import AdminReports from './admin/AdminReports';
-import AdminHomepage from './admin/AdminHomepage';
 import AdminBanners from './admin/AdminBanners';
-import AdminPages from './admin/AdminPages';
-import AdminMenus from './admin/AdminMenus';
-import AdminLookbook from './admin/AdminLookbook';
 import AdminProfile from './admin/AdminProfile';
 import AdminSettings from './admin/AdminSettings';
 import AdminLogin from './admin/AdminLogin';
-import AdminShipping from './admin/AdminShipping';
-import AdminChat from './admin/AdminChat';
 import AdminStaff from './admin/AdminStaff';
 import AdminRoles from './admin/AdminRoles';
 
 import './App.css';
 import './styles/admin-staff.css';
+
+function CatalogSearchRedirect() {
+  const [params] = useSearchParams();
+  const next = new URLSearchParams();
+  const keyword = params.get('q') || params.get('search');
+  if (keyword) next.set('search', keyword);
+  return <Navigate to={'/products' + (next.size ? '?' + next.toString() : '')} replace />;
+}
 
 function App() {
   return (
@@ -98,20 +87,16 @@ function App() {
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/verify-email" element={<VerifyEmail />} />
-              <Route path="/compare" element={<Compare />} />
               <Route path="/products" element={<Products />} />
               <Route path="/product/:id" element={<ProductDetail />} />
               <Route path="/cart" element={<Cart />} />
-              <Route path="/search" element={<Search />} />
-              <Route path="/collections" element={<Collections />} />
-              <Route path="/lookbook" element={<Lookbook />} />
-              <Route path="/bestseller" element={<BestSeller />} />
-              <Route path="/new-in" element={<NewIn />} />
-              <Route path="/sale" element={<Sale />} />
+              <Route path="/search" element={<CatalogSearchRedirect />} />
+              <Route path="/bestseller" element={<Navigate to="/products?sort=bestseller" replace />} />
+              <Route path="/new-in" element={<Navigate to="/products?isNew=true" replace />} />
+              <Route path="/sale" element={<Navigate to="/products?isSale=true" replace />} />
               <Route path="/women" element={<Navigate to="/kids" replace />} />
               <Route path="/men" element={<Navigate to="/kids" replace />} />
-              <Route path="/kids" element={<KidsProducts />} />
-              <Route path="/wishlist/share" element={<WishlistShare />} />
+              <Route path="/kids" element={<Navigate to="/products" replace />} />
 
               {/* Trang cần đăng nhập */}
               <Route element={<ProtectedRoute />}>
@@ -136,10 +121,7 @@ function App() {
                 <Route path="products/edit/:id" element={<AdminProductAdd />} />
                 <Route path="orders" element={<AdminOrders />} />
                 <Route path="customers" element={<AdminCustomers />} />
-                <Route path="chat" element={<AdminChat />} />
                 <Route path="categories" element={<AdminCategories />} />
-                <Route path="collections" element={<AdminCollections />} />
-                <Route path="attributes" element={<AdminAttributes />} />
                 <Route path="inventory" element={<AdminInventory />} />
                 <Route path="inventory/history" element={<AdminInventoryHistory />} />
                 <Route path="inventory/alerts" element={<AdminInventoryAlerts />} />
@@ -148,17 +130,10 @@ function App() {
                 <Route path="stock-receipts/new" element={<AdminStockReceiptNew />} />
                 <Route path="stock-receipts/:id" element={<AdminStockReceiptDetail />} />
                 <Route path="coupons" element={<AdminCoupons />} />
-                <Route path="promotions" element={<AdminPromotions />} />
-                <Route path="flash-sales" element={<AdminFlashSales />} />
                 <Route path="reviews" element={<AdminReviews />} />
                 <Route path="reports" element={<AdminReports />} />
-                <Route path="homepage" element={<AdminHomepage />} />
                 <Route path="banners" element={<AdminBanners />} />
-                <Route path="pages" element={<AdminPages />} />
-                <Route path="menus" element={<AdminMenus />} />
-                <Route path="lookbook" element={<AdminLookbook />} />
                 <Route path="profile" element={<AdminProfile />} />
-                <Route path="shipping" element={<AdminShipping />} />
                 {/* Nhân sự & phân quyền — gate theo quyền cụ thể */}
                 <Route element={<AdminProtectedRoute permission="staff.view" />}>
                   <Route path="staff" element={<AdminStaff />} />
@@ -167,6 +142,7 @@ function App() {
                   <Route path="roles" element={<AdminRoles />} />
                 </Route>
                 <Route path="settings" element={<AdminSettings />} />
+                <Route path="*" element={<NotFound />} />
               </Route>
             </Route>
           </Routes>
