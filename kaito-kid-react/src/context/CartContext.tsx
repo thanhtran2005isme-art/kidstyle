@@ -65,8 +65,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const addItem = async (product: Product, size: string, color: string, qty = 1) => {
     if (!user) {
-      // Chưa login - không thể thêm vào cart backend
-      return;
+      throw new Error('Vui lòng đăng nhập để mua hàng');
     }
     const result = await cartApi.addToCart({
       productId: product.id,
@@ -74,9 +73,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       color,
       quantity: qty,
     });
-    if (result.success) {
-      await refreshCart();
-    }
+    if (!result.success) throw new Error(result.error || 'Không thể thêm vào giỏ hàng');
+    await refreshCart();
   };
 
   const updateQuantity = async (cartItemId: number, qty: number) => {
