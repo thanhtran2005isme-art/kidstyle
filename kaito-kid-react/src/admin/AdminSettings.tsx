@@ -33,7 +33,6 @@ const tabs: Array<{ id: TabType; icon: string; label: string; hint: string; eyeb
   { id: 'email', icon: 'fa-envelope', label: 'Email', hint: 'SMTP, email tự động và lịch sử kiểm tra cấu hình.', eyebrow: 'Messaging hub' },
   { id: 'notifications', icon: 'fa-bell', label: 'Thông báo', hint: 'Bật tắt các cảnh báo dashboard theo nghiệp vụ.', eyebrow: 'Ops alerts' },
   { id: 'security', icon: 'fa-shield-alt', label: 'Bảo mật', hint: 'Mật khẩu admin, audit log và chính sách xác thực.', eyebrow: 'Access control' },
-  { id: 'chatbot', icon: 'fa-robot', label: 'Chatbot AI', hint: 'Cấu hình API key, model LLM cho trợ lý chat.', eyebrow: 'AI assistant' },
 ];
 
 const emptyPasswordForm: PasswordFormState = {
