@@ -51,7 +51,7 @@ const PRICE_RANGES = [
   { label: 'Trên 2tr', min: 2_000_000, max: 999_999_999 },
 ];
 
-const ALL_SIZES_FALLBACK = ['S', 'M', 'L', 'XL', 'XXL'];
+const ALL_SIZES_FALLBACK = ['56', '62', '68', '74', '80', '90', '100', '110', '120', '130', '140', '150', '160'];
 const ALL_COLORS_FALLBACK = ['Đen', 'Trắng', 'Xám', 'Hồng', 'Đỏ', 'Xanh navy', 'Be', 'Nâu'];
 
 export default function Search() {
@@ -292,9 +292,10 @@ export default function Search() {
             onChange={(e) => setKeyword(e.target.value)}
             onFocus={() => setShowSuggestions(true)}
             onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
-            placeholder="Tìm áo sơ mi, quần jeans, váy..."
+            aria-label="Từ khóa tìm kiếm"
+            placeholder="Tìm áo bé trai, váy bé gái..."
             style={{
-              width: '100%', padding: '14px 128px 14px 44px',
+              width: '100%', boxSizing: 'border-box', padding: '14px 128px 14px 44px',
               border: '2px solid #e5e7eb', borderRadius: 12,
               fontSize: 15, outline: 'none',
               transition: 'border-color 0.2s',
@@ -313,6 +314,7 @@ export default function Search() {
           />
           {keyword && (
             <button
+              aria-label="Xóa từ khóa"
               onClick={() => { setKeyword(''); inputRef.current?.focus(); }}
               style={{
                 position: 'absolute',
@@ -435,10 +437,11 @@ export default function Search() {
         </div>
       </div>
 
+      <style>{`@media (max-width: 768px) { .kidstyle-search-layout { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; } .kidstyle-search-sidebar { position: static !important; } }`}</style>
       {/* RESULTS LAYOUT */}
-      <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: 28 }}>
+      <div className="kidstyle-search-layout" style={{ display: 'grid', gridTemplateColumns: '260px minmax(0, 1fr)', gap: 28 }}>
         {/* SIDEBAR */}
-        <aside style={{ position: 'sticky', top: 20, alignSelf: 'flex-start' }}>
+        <aside className="kidstyle-search-sidebar" style={{ position: 'sticky', top: 20, alignSelf: 'flex-start', minWidth: 0 }}>
           <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 12, padding: 20 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
               <h3 style={{ margin: 0, fontSize: 14, color: '#0f172a' }}>
@@ -549,7 +552,7 @@ export default function Search() {
         </aside>
 
         {/* MAIN RESULTS */}
-        <main>
+        <main style={{ minWidth: 0 }}>
           {/* ===== KẾT QUẢ TÌM BẰNG HÌNH ẢNH ===== */}
           {image.hasSearched && (
             <div style={{
@@ -597,13 +600,13 @@ export default function Search() {
               </div>
 
               {image.loading ? (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: 16 }}>
                   {Array.from({ length: 8 }).map((_, i) => (
                     <div key={i} style={{ aspectRatio: '4/5', background: '#f1f5f9', borderRadius: 8 }} />
                   ))}
                 </div>
               ) : image.results.length > 0 ? (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: 16 }}>
                   {image.results.map(({ product, similarity }) => (
                     <div key={product.id} style={{ position: 'relative' }}>
                       <span style={{
@@ -669,13 +672,13 @@ export default function Search() {
 
           {/* Results grid */}
           {loading ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: 16 }}>
               {Array.from({ length: 8 }).map((_, i) => (
                 <div key={i} style={{ aspectRatio: '4/5', background: '#f1f5f9', borderRadius: 8 }} />
               ))}
             </div>
           ) : results.length > 0 ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: 16 }}>
               {results.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
@@ -688,7 +691,7 @@ export default function Search() {
               {trending.length > 0 && (
                 <>
                   <div style={{ fontSize: 12, color: '#64748b', marginBottom: 12, textTransform: 'uppercase', letterSpacing: 1 }}>Có thể bạn quan tâm</div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 12, maxWidth: 800, margin: '0 auto' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(180px, 100%), 1fr))', gap: 12, maxWidth: 800, margin: '0 auto' }}>
                     {trending.slice(0, 4).map((p) => (
                       <Link key={p.id} to={`/product/${p.id}`} style={{
                         textDecoration: 'none', color: '#0f172a',
