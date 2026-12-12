@@ -68,4 +68,35 @@ public sealed class KidStyleCatalogTests
         Assert.Equal(child.Id, item.Id);
         Assert.Equal("3-5 tuổi", item.AgeGroup);
     }
+
+    [Fact]
+    public async Task Catalog_FiltersExactAvailableVariantBeforePaging()
+    {
+        using var test = new TestDb();
+        var a = NewProduct("Tre em", "match");
+        var b = NewProduct("Tre em", "different-pair");
+        var c = NewProduct("Tre em", "reserved");
+        var d = NewProduct("Nam", "adult");
+        var e = NewProduct("Tre em", "shoe", category: "Giày dép");
+        test.Context.Products.AddRange(a,b,c,d,e);
+        await test.Context.SaveChangesAsync();
+        test.Context.VariantStocks.AddRange(
+            new VariantStock { ProductId=a.Id, Size="56", Color="Đen", Stock=4 },
+            new VariantStock { ProductId=b.Id, Size="56", Color="Trắng", Stock=4 },
+            new VariantStock { ProductId=b.Id, Size="156", Color="Đen", Stock=4 },
+            new VariantStock { ProductId=c.Id, Size="56", Color="Đen", Stock=4, Reserved=4 },
+            new VariantStock { ProductId=d.Id, Size="56", Color="Đen", Stock=4 },
+            new VariantStock { ProductId=e.Id, Size="29", Color="Đen", Stock=1 });
+        await test.Context.SaveChangesAsync();
+        var service = new ProductService(test.Context);
+        var result = await service.GetAllAsync(new ProductFilterDTO { Sizes="56", Colors="Đen", PageSize=1 });
+        Assert.Equal(1, result.TotalCount);
+        Assert.Equal(a.Id, Assert.Single(result.Items).Id);
+        Assert.Equal(2, (await service.GetAllAsync(new ProductFilterDTO { Sizes="56" })).TotalCount);
+        Assert.Equal(3, (await service.GetAllAsync(new ProductFilterDTO { Colors="Đen" })).TotalCount);
+        Assert.Equal(3, (await service.GetAllAsync(new ProductFilterDTO { Sizes="56,29" })).TotalCount);
+        Assert.Equal(e.Id, Assert.Single((await service.GetAllAsync(new ProductFilterDTO { Sizes="29" })).Items).Id);
+        Assert.Empty((await service.GetAllAsync(new ProductFilterDTO { Sizes="999" })).Items);
+        Assert.Empty((await service.GetAllAsync(new ProductFilterDTO { MinRating=4 })).Items);
+    }
 }
