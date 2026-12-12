@@ -449,12 +449,8 @@ export default function AdminOrders() {
     <div className="orders-admin-page">
       <div className="page-header orders-page-header">
         <div className="orders-page-copy">
-          <span className="orders-page-eyebrow">Order operations</span>
           <h1>Quản lý đơn hàng</h1>
-          <p>
-            Theo dõi nhịp xử lý, doanh thu và từng trạng thái đơn hàng trong một màn hình rõ ràng hơn để thao tác
-            nhanh, ít sót việc hơn.
-          </p>
+          <p>Xác nhận, theo dõi giao hàng và xử lý đơn.</p>
         </div>
 
         <div className="page-actions orders-page-actions">
@@ -472,93 +468,6 @@ export default function AdminOrders() {
           </button>
         </div>
       </div>
-
-      <section className="orders-hero">
-        <div className="orders-hero-main">
-          <span className="orders-hero-badge">
-            <AdminIcon name="fa-bolt" />
-            Live order snapshot
-          </span>
-          <h2>
-            {filteredOrders.length > 0
-              ? `${filteredOrders.length} đơn hàng đang hiển thị với tổng giá trị ${formatCurrency(filteredRevenue)}.`
-              : 'Chưa có đơn hàng nào khớp với bộ lọc hiện tại.'}
-          </h2>
-          <p>
-            {processingCount > 0
-              ? `Hiện còn ${processingCount} đơn trong luồng xử lý. Hãy ưu tiên các đơn chờ xác nhận và theo dõi sát nhóm đang giao để giữ trải nghiệm mua hàng mượt hơn.`
-              : 'Luồng xử lý hiện khá gọn. Đây là thời điểm phù hợp để rà lại đơn hoàn tất, đơn bị hủy và tối ưu quy trình bán hàng.'}
-          </p>
-
-          <div className="orders-hero-metrics">
-            <div className="orders-hero-metric-card">
-              <span>GMV hiển thị</span>
-              <strong>{formatCurrency(filteredRevenue)}</strong>
-              <p>Doanh thu của các đơn không bị hủy trong vùng đang xem</p>
-            </div>
-            <div className="orders-hero-metric-card">
-              <span>Sản phẩm bán ra</span>
-              <strong>{filteredItemCount}</strong>
-              <p>Tổng số lượng sản phẩm xuất hiện trong danh sách đang lọc</p>
-            </div>
-            <div className="orders-hero-metric-card">
-              <span>Giá trị trung bình</span>
-              <strong>{formatCurrency(filteredAverageOrderValue)}</strong>
-              <p>Giá trị trung bình trên mỗi đơn hợp lệ</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="orders-hero-side">
-          <div
-            className={`orders-spotlight-card ${
-              stats.pending > 0 ? 'tone-warning' : stats.cancelled > 0 ? 'tone-danger' : 'tone-success'
-            }`}
-          >
-            <div className="orders-card-kicker">Cần chú ý</div>
-            <div className="orders-spotlight-icon">
-              <AdminIcon name={stats.pending > 0 ? 'fa-clock' : stats.cancelled > 0 ? 'fa-ban' : 'fa-check-circle'} />
-            </div>
-            <h3>
-              {stats.pending > 0
-                ? `${stats.pending} đơn đang chờ xác nhận`
-                : stats.cancelled > 0
-                  ? `${stats.cancelled} đơn đã bị hủy`
-                  : 'Luồng đơn hàng đang ổn định'}
-            </h3>
-            <p>
-              {stats.pending > 0
-                ? 'Ưu tiên xác nhận các đơn mới để không làm gián đoạn hành trình mua sắm của khách hàng.'
-                : stats.cancelled > 0
-                  ? 'Kiểm tra nhóm đơn hủy để tìm nguyên nhân và tối ưu quy trình xử lý.'
-                  : 'Không có điểm nghẽn lớn ở thời điểm hiện tại. Bạn có thể tập trung vào tối ưu vận hành.'}
-            </p>
-          </div>
-
-          <div className="orders-spotlight-grid">
-            <div className="orders-side-card">
-              <span>Đơn hôm nay</span>
-              <strong>{todayOrders.length}</strong>
-              <p>{formatCurrency(todayRevenue)} doanh thu hôm nay</p>
-            </div>
-            <div className="orders-side-card">
-              <span>Tỷ lệ hoàn tất</span>
-              <strong>{completionRate}%</strong>
-              <p>Dựa trên toàn bộ đơn hiện có</p>
-            </div>
-            <div className="orders-side-card">
-              <span>Đơn mới nhất</span>
-              <strong>{latestOrder ? `#${latestOrder.id}` : 'Chưa có'}</strong>
-              <p>{latestOrder ? formatRelativeTime(latestOrder.createdAt) : 'Chưa phát sinh đơn hàng'}</p>
-            </div>
-            <div className="orders-side-card">
-              <span>Đang xử lý</span>
-              <strong>{processingCount}</strong>
-              <p>Chờ xác nhận, đã xác nhận và đang giao</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <div className="orders-overview-grid">
         {overviewCards.map((card) => (
@@ -653,7 +562,6 @@ export default function AdminOrders() {
       <div className="table-card orders-table-card">
         <div className="table-toolbar orders-table-toolbar">
           <div className="orders-table-toolbar-copy">
-            <span className="orders-table-toolbar-eyebrow">Order list</span>
             <h2>Hiển thị {filteredOrders.length} / {orders.length} đơn hàng</h2>
             <p>{statusFilter !== 'all' ? `Đang lọc theo ${getFilterLabel(statusFilter)}.` : 'Đang xem toàn bộ đơn hàng.'}</p>
           </div>
@@ -815,7 +723,6 @@ export default function AdminOrders() {
             <div className="modal-content orders-modal-content">
               <div className="modal-header orders-modal-header">
                 <div className="orders-modal-heading">
-                  <span className="orders-modal-kicker">Order workspace</span>
                   <h3>Đơn hàng #{selected.id}</h3>
                   <p>
                     {formatDate(selected.createdAt)} • {formatRelativeTime(selected.createdAt)} •{' '}
