@@ -18,6 +18,7 @@ import AdminProtectedRoute from './components/admin/AdminProtectedRoute';
 
 // Customer Pages
 import Home from './pages/Home';
+import InfoPage, { NotFound } from './pages/InfoPage';
 import Login from './pages/Login';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
@@ -92,6 +93,8 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Login initialTab="register" />} />
+              <Route path="/pages/:slug" element={<InfoPage />} />
+              <Route path="*" element={<NotFound />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/verify-email" element={<VerifyEmail />} />
