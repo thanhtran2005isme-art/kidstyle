@@ -76,7 +76,7 @@ export default function Lookbook() {
   return (
     <div className="lookbook-page">
       <div className="lookbook-hero">
-        <h1>LOOKBOOK</h1>
+        <h1>PHỐI ĐỒ CHO BÉ</h1>
         <p>Cảm hứng phối đồ cho bé từ KidStyle — chạm vào điểm 🎯 trên ảnh để xem sản phẩm</p>
       </div>
 
