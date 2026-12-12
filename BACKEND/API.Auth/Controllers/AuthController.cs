@@ -135,21 +135,6 @@ public class AuthController(
             : BadRequest(new { message = "Mã OTP không đúng hoặc đã hết hạn." });
     }
 
-    // ============ SOCIAL ============
-    [HttpPost("google")]
-    public async Task<ActionResult<TokenDTO>> GoogleLogin([FromBody] GoogleLoginDTO dto)
-    {
-        try { return Ok(await authService.LoginWithGoogleAsync(dto.IdToken)); }
-        catch (UnauthorizedAccessException ex) { return Unauthorized(new { message = ex.Message }); }
-    }
-
-    [HttpPost("facebook")]
-    public async Task<ActionResult<TokenDTO>> FacebookLogin([FromBody] FacebookLoginDTO dto)
-    {
-        try { return Ok(await authService.LoginWithFacebookAsync(dto.AccessToken)); }
-        catch (UnauthorizedAccessException ex) { return Unauthorized(new { message = ex.Message }); }
-    }
-
     // ============ 2FA ============
     [HttpPost("2fa/setup")]
     [Authorize]
