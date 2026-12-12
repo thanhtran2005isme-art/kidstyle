@@ -5,7 +5,7 @@
 import axios, { type AxiosInstance, type AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { tokenStorage } from './tokenStorage';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5053';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5155';
 
 // Khóa lưu token nhân viên (khớp với StaffAuthContext). Để hằng số ở đây tránh circular import.
 const STAFF_ACCESS_TOKEN_KEY = 'staff_access_token';
