@@ -49,8 +49,6 @@ const PRICE_BUCKETS = [
   { label: 'Trên 2tr', min: 2_000_000, max: 999_999_999 },
 ];
 
-const SIZES = ['56', '62', '68', '74', '80', '90', '100', '110', '120', '130', '140', '150', '160'];
-const COLORS = ['Đen', 'Trắng', 'Xám', 'Be', 'Nâu', 'Đỏ', 'Hồng', 'Xanh navy', 'Xanh lá', 'Vàng'];
 
 const PAGE_SIZE_OPTIONS = [12, 24, 48, 96] as const;
 type PageSize = (typeof PAGE_SIZE_OPTIONS)[number];
@@ -91,6 +89,17 @@ export default function ProductListPage({
 
   // Categories từ DB (load 1 lần)
   const [categories, setCategories] = useState<string[]>([]);
+  const [options, setOptions] = useState<{sizes: string[]; colors: string[]}>({sizes: [], colors: []});
+  const [optionsError, setOptionsError] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    void productApi.getFilterOptions().then(r => {
+      if (cancelled) return;
+      if (r.success && r.data) setOptions({ sizes: [...r.data.sizes].sort((a,b) => a.localeCompare(b, 'vi', {numeric:true})), colors: [...r.data.colors].sort((a,b) => a.localeCompare(b, 'vi')) });
+      else setOptionsError(true);
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -343,7 +352,8 @@ export default function ProductListPage({
 
             <FilterGroup title="Kích cỡ">
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {SIZES.map((s) => (
+                {optionsError && <p>Không tải được kích cỡ.</p>}
+                {options.sizes.map((s) => (
                   <button
                     key={s}
                     onClick={() => toggleSet(activeSizes, s, setActiveSizes)}
@@ -361,7 +371,8 @@ export default function ProductListPage({
 
             <FilterGroup title="Màu sắc">
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {COLORS.map((c) => (
+                {optionsError && <p>Không tải được màu sắc.</p>}
+                {options.colors.map((c) => (
                   <button
                     key={c}
                     onClick={() => toggleSet(activeColors, c, setActiveColors)}
