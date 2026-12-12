@@ -1,116 +1,84 @@
-// Footer - IVY moda style: 5 columns, clean, minimal
-
 import { useState } from 'react';
-import {
-  PiFacebookLogoFill,
-  PiInstagramLogoFill,
-  PiMessengerLogoFill,
-  PiTiktokLogoFill,
-  PiYoutubeLogoFill,
-} from 'react-icons/pi';
 import { Link } from 'react-router-dom';
+import { newsletterApi } from '../../services/api/newsletterApi';
+
+const helpLinks = [
+  ['Điều khoản sử dụng', '/pages/terms'], ['Chính sách bảo mật', '/pages/privacy'],
+  ['Hướng dẫn mua hàng', '/pages/shopping'], ['Thông tin thanh toán', '/pages/payment'],
+  ['Đổi trả và bảo hành', '/pages/returns'], ['Giao nhận', '/pages/shipping'],
+  ['Thông tin thành viên', '/pages/membership'], ['Câu hỏi thường gặp', '/pages/faq'],
+];
 
 export default function Footer() {
   const [email, setEmail] = useState('');
-
-  const handleSubscribe = (e: React.FormEvent) => {
+  const [consent, setConsent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
-      alert('Đăng ký thành công! Cảm ơn bạn.');
-      setEmail('');
-    }
+    if (busy || !consent || !email.trim()) return;
+    setBusy(true);
+    setMessage('');
+    try {
+      const result = await newsletterApi.subscribe(email.trim().toLowerCase(), 'footer');
+      if (result.success && result.data) {
+        setMessage(result.data.message || 'Đã đăng ký nhận tin.');
+        setEmail('');
+        setConsent(false);
+      } else setMessage(result.error || 'Chưa đăng ký được. Vui lòng thử lại.');
+    } catch {
+      setMessage('Không thể kết nối. Vui lòng thử lại.');
+    } finally { setBusy(false); }
   };
 
   return (
     <footer className="ivy-footer">
       <div className="ivy-footer-main">
-        {/* Col 1: Logo + Social + Hotline */}
         <div className="ivy-footer-col ivy-footer-brand">
           <div className="ivy-footer-logo">
-            <Link to="/" style={{ fontSize: 26, fontWeight: 800, color: "#b4533c" }}>KidStyle</Link>
+            <Link to="/" style={{ fontSize: 26, fontWeight: 800, color: '#b4533c' }}>KidStyle</Link>
           </div>
-          <div className="ivy-footer-socials">
-            <a href="#" aria-label="Facebook"><PiFacebookLogoFill aria-hidden="true" /></a>
-            <a href="#" aria-label="Messenger"><PiMessengerLogoFill aria-hidden="true" /></a>
-            <a href="#" aria-label="Instagram"><PiInstagramLogoFill aria-hidden="true" /></a>
-            <a href="#" aria-label="TikTok"><PiTiktokLogoFill aria-hidden="true" /></a>
-            <a href="#" aria-label="YouTube"><PiYoutubeLogoFill aria-hidden="true" /></a>
-          </div>
-          <div className="ivy-footer-hotline">
-            HOTLINE: 0246 662 3434
-          </div>
+          <p>Thời trang dành cho bé</p>
+          <p><Link to="/pages/contact">Kênh liên hệ và hỗ trợ</Link></p>
         </div>
-
-        {/* Col 2: Giới thiệu */}
         <div className="ivy-footer-col">
           <h4>Giới thiệu</h4>
           <ul>
-            <li><Link to="/lookbook">Về KidStyle</Link></li>
-            <li><a href="#">Tuyển dụng</a></li>
-            <li><a href="#">Hệ thống cửa hàng</a></li>
+            <li><Link to="/pages/about">Về KidStyle</Link></li>
+            <li><Link to="/kids">Thời trang trẻ em</Link></li>
+            <li><Link to="/collections">Bộ sưu tập</Link></li>
           </ul>
         </div>
-
-        {/* Col 3: Dịch vụ khách hàng */}
         <div className="ivy-footer-col">
           <h4>Dịch vụ khách hàng</h4>
-          <ul>
-            <li><a href="#">Chính sách điều khoản</a></li>
-            <li><a href="#">Hướng dẫn mua hàng</a></li>
-            <li><a href="#">Chính sách thanh toán</a></li>
-            <li><a href="#">Chính sách đổi trả</a></li>
-            <li><a href="#">Chính sách bảo hành</a></li>
-            <li><a href="#">Chính sách giao nhận vận chuyển</a></li>
-            <li><a href="#">Chính sách thẻ thành viên</a></li>
-            <li><a href="#">Q&A</a></li>
-          </ul>
+          <ul>{helpLinks.map(([label, to]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul>
         </div>
-
-        {/* Col 4: Liên hệ */}
         <div className="ivy-footer-col">
           <h4>Liên hệ</h4>
           <ul>
-            <li><a href="#">Hotline</a></li>
-            <li><a href="#">Email</a></li>
-            <li><a href="#">Live Chat</a></li>
-            <li><a href="#">Messenger</a></li>
-            <li><a href="#">Liên hệ</a></li>
+            <li><Link to="/pages/contact">Liên hệ và hỗ trợ</Link></li>
+            <li><Link to="/pages/contact">Hỗ trợ trực tuyến</Link></li>
+            <li><Link to="/orders">Đơn hàng của tôi</Link></li>
           </ul>
         </div>
-
-        {/* Col 5: Newsletter + Download */}
         <div className="ivy-footer-col ivy-footer-newsletter">
           <div className="ivy-newsletter-box">
-            <p className="ivy-newsletter-title">Nhận thông tin các chương trình của KidStyle</p>
-            <form className="ivy-newsletter-form" onSubmit={handleSubscribe}>
-              <input
-                type="email"
-                placeholder="Nhập địa chỉ email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                required
-              />
-              <button type="submit">Đăng ký</button>
+            <p className="ivy-newsletter-title">Nhận thông tin từ KidStyle</p>
+            <form onSubmit={handleSubscribe}>
+              <div className="ivy-newsletter-form">
+                <input type="email" aria-label="Email nhận tin" placeholder="Nhập địa chỉ email" value={email} onChange={e => setEmail(e.target.value)} required disabled={busy} />
+                <button type="submit" disabled={busy}>{busy ? 'Đang gửi...' : 'Đăng ký'}</button>
+              </div>
+              <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginTop: 12, fontSize: 12 }}>
+                <input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)} disabled={busy} />
+                <span>Tôi đồng ý với <Link to="/pages/privacy">chính sách bảo mật</Link>.</span>
+              </label>
+              {message && <p role="status" style={{ marginTop: 8, overflowWrap: 'anywhere' }}>{message}</p>}
             </form>
-          </div>
-          <div className="ivy-download-app">
-            <p>Download App</p>
-            <div className="ivy-app-badges">
-              <a href="#" aria-label="App Store">
-                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store"  loading="lazy" decoding="async" />
-              </a>
-              <a href="#" aria-label="Google Play">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"  loading="lazy" decoding="async" />
-              </a>
-            </div>
           </div>
         </div>
       </div>
-
-      {/* Bottom */}
-      <div className="ivy-footer-bottom">
-        <p>©KidStyle All rights reserved</p>
-      </div>
+      <div className="ivy-footer-bottom"><p>© KidStyle. Bảo lưu mọi quyền.</p></div>
     </footer>
   );
 }
