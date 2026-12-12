@@ -120,7 +120,7 @@ export default function Login({ initialTab = 'login' }: { initialTab?: Tab }) {
   const otpTimerRef = useRef<number | null>(null);
 
   // ---- Google client id ----
-  const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined;
+  const googleClientId = undefined;
   const googleBtnRef = useRef<HTMLDivElement | null>(null);
 
   // ---- Restore last identifier ----
@@ -425,30 +425,6 @@ export default function Login({ initialTab = 'login' }: { initialTab?: Tab }) {
               onClick={() => setTab('register')}
             >Đăng ký</button>
           </div>
-
-          {/* Google sign-in (đặt trên cùng để giảm friction) */}
-          {googleClientId ? (
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 16 }}>
-              <div ref={googleBtnRef} />
-            </div>
-          ) : (
-            <button
-              type="button"
-              className="btn-google-fallback"
-              onClick={() => toast('Google OAuth chưa được cấu hình.', { icon: '⚙️' })}
-              style={{
-                width: '100%', padding: 12, marginBottom: 16,
-                background: '#fff', border: '1.5px solid #e5e7eb',
-                borderRadius: 10, cursor: 'pointer', fontSize: 14, fontWeight: 500,
-                color: '#0f172a', display: 'flex', alignItems: 'center',
-                justifyContent: 'center', gap: 10,
-              }}
-            >
-              <GoogleIcon /> Tiếp tục với Google
-            </button>
-          )}
-
-          <div className="divider"><span>HOẶC</span></div>
 
           {/* ===== LOGIN FORM ===== */}
           {tab === 'login' ? (
