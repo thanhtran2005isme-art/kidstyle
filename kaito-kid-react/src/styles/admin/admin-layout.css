@@ -1026,7 +1026,7 @@
   transition: transform 0.3s ease;
 }
 
-.admin-dropdown:hover .admin-btn i.fa-chevron-down {
+.admin-dropdown.is-open .admin-btn i.fa-chevron-down {
   transform: rotate(180deg);
 }
 
@@ -1047,7 +1047,7 @@
   overflow: hidden;
 }
 
-.admin-dropdown:hover .admin-dropdown-menu {
+.admin-dropdown.is-open .admin-dropdown-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
