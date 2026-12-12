@@ -22,15 +22,29 @@ public class CartController(ICartService cartService, IComboDiscountService comb
     [HttpPost]
     public async Task<ActionResult<CartItemDTO>> AddToCart([FromBody] AddToCartDTO dto)
     {
-        var item = await cartService.AddToCartAsync(UserId, dto);
-        return Ok(item);
+        try
+        {
+            var item = await cartService.AddToCartAsync(UserId, dto);
+            return Ok(item);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 
     [HttpPut("{id:int}")]
     public async Task<ActionResult<CartItemDTO>> UpdateQuantity(int id, [FromBody] UpdateCartDTO dto)
     {
-        var item = await cartService.UpdateQuantityAsync(UserId, id, dto.Quantity);
-        return item is null ? NotFound() : Ok(item);
+        try
+        {
+            var item = await cartService.UpdateQuantityAsync(UserId, id, dto.Quantity);
+            return item is null ? NotFound() : Ok(item);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 
     [HttpDelete("{id:int}")]
