@@ -141,13 +141,11 @@ const handleLogout = () => {
       <nav className="mega-menu">
         <ul className="menu-list">
           <li className="has-mega-dropdown">
-            <Link to="/kids">THỜI TRANG TRẺ EM</Link>
+            <Link to="/products">THỜI TRANG TRẺ EM</Link>
             <KidsCatalogDropdown />
           </li>
-          <li><Link to="/new-in">HÀNG MỚI</Link></li>
-          <li><Link to="/sale">KHUYẾN MÃI</Link></li>
-          <li><Link to="/collections">BỘ SƯU TẬP</Link></li>
-          <li><Link to="/lookbook">PHỐI ĐỒ</Link></li>
+          <li><Link to="/products?isNew=true">HÀNG MỚI</Link></li>
+          <li><Link to="/products?isSale=true">KHUYẾN MÃI</Link></li>
         </ul>
       </nav>
       {/* Mobile drawer */}
@@ -172,18 +170,16 @@ const handleLogout = () => {
           >×</button>
         </div>
         <nav className="mobile-drawer-nav">
-          <Link to="/kids" onClick={() => setMobileOpen(false)}>Tất cả thời trang trẻ em</Link>
+          <Link to="/products" onClick={() => setMobileOpen(false)}>Tất cả thời trang trẻ em</Link>
           {PRODUCT_MENU_TAXONOMY.treem.groups.map((group) => (
             <details key={group.label}>
               <summary>{group.label}</summary>
               {group.children.map((name) => <Link key={name} to={kidCategoryLink(group.kind, name)} onClick={() => setMobileOpen(false)}>{name}</Link>)}
             </details>
           ))}
-          <Link to="/new-in" onClick={() => setMobileOpen(false)}>Hàng mới</Link>
-          <Link to="/sale" onClick={() => setMobileOpen(false)}>Khuyến mãi</Link>
-          <Link to="/bestseller" onClick={() => setMobileOpen(false)}>Bán chạy</Link>
-          <Link to="/collections" onClick={() => setMobileOpen(false)}>Bộ sưu tập</Link>
-          <Link to="/lookbook" onClick={() => setMobileOpen(false)}>Phối đồ</Link>
+          <Link to="/products?isNew=true" onClick={() => setMobileOpen(false)}>Hàng mới</Link>
+          <Link to="/products?isSale=true" onClick={() => setMobileOpen(false)}>Khuyến mãi</Link>
+          <Link to="/products?sort=bestseller" onClick={() => setMobileOpen(false)}>Bán chạy</Link>
           <hr />
           {user ? (
             <>
