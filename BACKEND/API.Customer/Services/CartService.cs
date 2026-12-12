@@ -52,6 +52,7 @@ public class CartService(CustomerDbContext db) : ICartService
 
     public async Task<CartItemDTO> AddToCartAsync(int userId, AddToCartDTO dto)
     {
+        if (dto.Quantity <= 0) throw new InvalidOperationException("Số lượng phải lớn hơn 0.");
         // Tìm variant để check stock
         var variant = await db.VariantStocks.FirstOrDefaultAsync(v =>
             v.ProductId == dto.ProductId && v.Size == dto.Size && v.Color == dto.Color);
@@ -59,6 +60,9 @@ public class CartService(CustomerDbContext db) : ICartService
             ?? throw new InvalidOperationException("Sản phẩm không tồn tại");
         if (product.Gender != "Tre em" || product.Status != "active")
             throw new InvalidOperationException("Sản phẩm không còn được kinh doanh tại KidStyle.");
+
+        if (variant is null && await db.VariantStocks.AnyAsync(v => v.ProductId == dto.ProductId))
+            throw new InvalidOperationException("Size hoặc màu sắc không hợp lệ.");
 
         var availableStock = variant != null
             ? variant.Stock - variant.Reserved
@@ -70,6 +74,9 @@ public class CartService(CustomerDbContext db) : ICartService
         var existing = await db.CartItems.FirstOrDefaultAsync(c =>
             c.UserId == userId && c.ProductId == dto.ProductId &&
             c.Size == dto.Size && c.Color == dto.Color);
+
+        if (variant is null && (long)(existing?.Quantity ?? 0) + dto.Quantity > product.Stock)
+            throw new InvalidOperationException("Số lượng vượt tồn kho.");
 
         // dto.Quantity là số lượng cần cộng vào cart (cũng chính là số cần reserve thêm).
         var quantityDelta = dto.Quantity;
@@ -132,12 +139,17 @@ public class CartService(CustomerDbContext db) : ICartService
         var item = await db.CartItems.Include(c => c.Product)
             .FirstOrDefaultAsync(c => c.Id == cartItemId && c.UserId == userId);
         if (item is null) return null;
-        if (quantity < 1) return null;
+        if (quantity < 1) throw new InvalidOperationException("Số lượng phải lớn hơn 0.");
         if (item.Product.Gender != "Tre em" || item.Product.Status != "active")
             throw new InvalidOperationException("Sản phẩm không còn được kinh doanh tại KidStyle.");
 
         var variant = await db.VariantStocks.FirstOrDefaultAsync(v =>
             v.ProductId == item.ProductId && v.Size == item.Size && v.Color == item.Color);
+
+        if (variant is null && await db.VariantStocks.AnyAsync(v => v.ProductId == item.ProductId))
+            throw new InvalidOperationException("Size hoặc màu sắc không hợp lệ.");
+        if (variant is null && quantity > item.Product.Stock)
+            throw new InvalidOperationException("Số lượng vượt tồn kho.");
 
         var oldQty = item.Quantity;
         var delta = quantity - oldQty;
