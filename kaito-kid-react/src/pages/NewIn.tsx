@@ -3,8 +3,8 @@ import ProductListPage from '../components/ProductListPage';
 export default function NewIn() {
   return (
     <ProductListPage
-      title="New Arrivals"
-      subtitle="Sản phẩm mới nhất vừa cập bến tại KaitoKid"
+      title="Hàng mới"
+      subtitle="Trang phục trẻ em mới nhất tại KidStyle"
       fixedFilters={{ isNew: true }}
     />
   );
