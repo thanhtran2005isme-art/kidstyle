@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
 import { useStaffAuth } from '../../context/StaffAuthContext';
 import { useAdminUi } from './AdminUiProvider';
 import type { Order, Product } from '../../types';
@@ -10,7 +9,6 @@ import { inventoryService, INVENTORY_UPDATED_EVENT } from '../../services/invent
 import { orderService } from '../../services/orderService';
 import { productService } from '../../services/productService';
 import { readAdminSettings } from '../../utils/adminSettingsConfig';
-import { readAdminProfile } from '../../utils/adminProfileConfig';
 import { readStoredReviews, type ReviewRecord } from '../../utils/reviewConfig';
 import AdminIcon from './AdminIcon';
 
@@ -50,73 +48,24 @@ interface AdminNotificationItem {
 }
 
 const menuItems: MenuItem[] = [
-  { path: '/admin/dashboard', icon: 'fa-chart-line', label: 'Dashboard' },
-  {
-    icon: 'fa-shopping-cart',
-    label: 'Đơn hàng',
-    submenu: [
-      { path: '/admin/orders', label: 'Tất cả đơn hàng' },
-      { path: '/admin/orders?status=pending', label: 'Chờ xác nhận' },
-      { path: '/admin/orders?status=shipping', label: 'Đang giao' },
-      { path: '/admin/orders?status=completed', label: 'Hoàn thành' },
-      { path: '/admin/orders?status=cancelled', label: 'Đã huỷ' },
-    ],
-  },
-  {
-    icon: 'fa-box',
-    label: 'Sản phẩm',
-    submenu: [
-      { path: '/admin/products', label: 'Danh sách sản phẩm' },
-      { path: '/admin/products/add', label: 'Thêm sản phẩm' },
-      { path: '/admin/categories', label: 'Danh mục' },
-      { path: '/admin/collections', label: 'Bộ sưu tập' },
-      { path: '/admin/attributes', label: 'Thuộc tính' },
-    ],
-  },
-  {
-    icon: 'fa-warehouse',
-    label: 'Kho hàng',
-    submenu: [
-      { path: '/admin/inventory', label: 'Tồn kho' },
-      { path: '/admin/inventory/history', label: 'Lịch sử nhập/xuất' },
-      { path: '/admin/inventory/alerts', label: 'Cảnh báo hết hàng' },
-      { path: '/admin/stock-receipts', label: 'Phiếu nhập kho' },
-      { path: '/admin/suppliers', label: 'Nhà cung cấp' },
-    ],
-  },
+  { path: '/admin/dashboard', icon: 'fa-chart-line', label: 'Tổng quan' },
+  { path: '/admin/products', icon: 'fa-box', label: 'Sản phẩm' },
+  { path: '/admin/categories', icon: 'fa-tags', label: 'Danh mục' },
+  { path: '/admin/inventory', icon: 'fa-warehouse', label: 'Tồn kho' },
+  { path: '/admin/suppliers', icon: 'fa-truck', label: 'Nhà cung cấp' },
+  { path: '/admin/stock-receipts', icon: 'fa-clipboard-list', label: 'Phiếu nhập hàng' },
+  { path: '/admin/orders', icon: 'fa-shopping-cart', label: 'Đơn hàng' },
   { path: '/admin/customers', icon: 'fa-users', label: 'Khách hàng' },
-  { path: '/admin/chat', icon: 'fa-comments', label: 'Hỗ trợ chat' },
-  { path: '/admin/shipping', icon: 'fa-truck', label: 'Vận chuyển' },
-  {
-    icon: 'fa-tags',
-    label: 'Khuyến mãi',
-    submenu: [
-      { path: '/admin/coupons', label: 'Mã giảm giá' },
-      { path: '/admin/promotions', label: 'Chương trình KM' },
-      { path: '/admin/flash-sales', label: 'Flash Sale' },
-    ],
-  },
-  {
-    icon: 'fa-palette',
-    label: 'Giao diện',
-    submenu: [
-      { path: '/admin/homepage', label: 'Trang chủ' },
-      { path: '/admin/banners', label: 'Banner & Slider' },
-      { path: '/admin/lookbook', label: 'Lookbook' },
-      { path: '/admin/pages', label: 'Trang nội dung' },
-      { path: '/admin/menus', label: 'Menu & Footer' },
-    ],
-  },
+  { path: '/admin/coupons', icon: 'fa-ticket', label: 'Mã giảm giá' },
   { path: '/admin/reviews', icon: 'fa-star', label: 'Đánh giá' },
+  { path: '/admin/banners', icon: 'fa-image', label: 'Banner' },
   { path: '/admin/reports', icon: 'fa-chart-bar', label: 'Báo cáo' },
   { path: '/admin/settings', icon: 'fa-cog', label: 'Cài đặt' },
 ];
 
 export default function AdminLayout() {
-  const { user, logout } = useAuth();
-  const { hasPermission } = useStaffAuth();
+  const { staff, logout, hasPermission } = useStaffAuth();
   const { confirm } = useAdminUi();
-  const adminProfile = readAdminProfile();
   const location = useLocation();
   const navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(false);
@@ -131,9 +80,9 @@ export default function AdminLayout() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement | null>(null);
   const notificationRef = useRef<HTMLDivElement | null>(null);
-  const adminName = user?.name || adminProfile.basic.displayName || adminProfile.basic.fullName || 'Admin';
-  const adminRole = adminProfile.work.position || 'Owner';
-  const adminAvatar = user?.avatar || adminProfile.basic.avatar;
+  const adminName = staff?.hoTen || 'Quản trị viên';
+  const adminRole = staff?.tenVaiTro || 'Nhân viên';
+  const adminAvatar = staff?.anhDaiDien;
   const adminInitial = adminName.charAt(0).toUpperCase();
 
   const isMobileViewport = () => typeof window !== 'undefined' && window.innerWidth <= 768;
@@ -146,7 +95,7 @@ export default function AdminLayout() {
 
     if (hrSubmenu.length === 0) return menuItems;
 
-    const hrMenu: MenuItem = { icon: 'fa-user-shield', label: 'Nhân sự', submenu: hrSubmenu };
+    const hrMenu: MenuItem = { icon: 'fa-user-shield', label: 'Nhân viên', submenu: hrSubmenu };
     const items = [...menuItems];
     const settingsIdx = items.findIndex((i) => i.path === '/admin/settings');
     items.splice(settingsIdx === -1 ? items.length : settingsIdx, 0, hrMenu);
@@ -225,7 +174,7 @@ export default function AdminLayout() {
 
     setMobileMenuOpen(false);
     logout();
-    navigate('/login');
+    navigate('/admin/login');
   };
 
   const toggleSidebar = () => {
@@ -295,7 +244,7 @@ export default function AdminLayout() {
             || item.path === '/admin/orders'
             || item.path === '/admin/products'
             || item.path === '/admin/inventory'
-            || item.path === '/admin/homepage'
+            || item.path === '/admin/categories'
             || item.path === '/admin/reports';
         }
 
@@ -523,8 +472,7 @@ export default function AdminLayout() {
       <aside className={`sidebar ${collapsed ? 'collapsed' : ''} ${mobileMenuOpen ? 'active' : ''}`} id="sidebar">
         <div className="sidebar-header">
           <div className="sidebar-logo">
-            <img src="/images/logokaitokid.png" alt="KAITO KID" />
-            <span className="sidebar-title">KAITO KID</span>
+            <span className="sidebar-title">KidStyle</span>
           </div>
           <button className="sidebar-toggle" onClick={toggleSidebar}>
             <AdminIcon name="fa fa-bars" />
