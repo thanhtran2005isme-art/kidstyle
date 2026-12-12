@@ -69,7 +69,7 @@ public class AdminProductsController(AdminDbContext db) : ControllerBase
         sp.LaSanPhamMoi = dto.LaSanPhamMoi; sp.DangGiamGia = dto.DangGiamGia;
         sp.BanChayNhat = dto.BanChayNhat; sp.DanhSachMau = dto.DanhSachMau;
         sp.DanhSachSize = dto.DanhSachSize; sp.BienThe = dto.BienThe;
-        sp.ThongSoKyThuat = dto.ThongSoKyThuat; sp.BoSuuTapId = dto.BoSuuTapId;
+        sp.ThongSoKyThuat = dto.ThongSoKyThuat;
         sp.MetaTitle = dto.MetaTitle; sp.MetaDescription = dto.MetaDescription;
         sp.NgayCapNhat = DateTime.UtcNow;
 
