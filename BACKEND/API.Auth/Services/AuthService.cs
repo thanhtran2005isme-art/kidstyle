@@ -14,8 +14,6 @@ public class AuthService(
     IRecaptchaService recaptcha,
     IOtpService otp,
     IEmailService email,
-    IGoogleAuthService google,
-    IFacebookAuthService facebook,
     ITwoFactorService twoFactor,
     ILoginActivityService activity) : IAuthService
 {
@@ -109,7 +107,7 @@ public class AuthService(
         if (string.IsNullOrEmpty(user.PasswordHash))
         {
             await activity.LogAsync(user.Id, user.Email, "local", false, "Account social — không có password");
-            throw new UnauthorizedAccessException("Tài khoản này được tạo qua Google/Facebook. Hãy đăng nhập qua nút tương ứng.");
+            throw new UnauthorizedAccessException("Tài khoản chưa có mật khẩu. Vui lòng sử dụng chức năng quên mật khẩu.");
         }
 
         if (!BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
@@ -297,31 +295,6 @@ public class AuthService(
         user.EmailVerified = true;
         record.VerifiedAt = DateTime.UtcNow;
         await db.SaveChangesAsync();
-    }
-
-    // ============ GOOGLE LOGIN ============
-    public async Task<TokenDTO> LoginWithGoogleAsync(string idToken)
-    {
-        var info = await google.VerifyIdTokenAsync(idToken)
-            ?? throw new UnauthorizedAccessException("Token Google không hợp lệ");
-        if (!info.EmailVerified) throw new UnauthorizedAccessException("Email Google chưa xác thực");
-
-        var user = await UpsertSocialUser(info.Email, info.Name, info.Picture, "google", info.Subject);
-        await activity.LogAsync(user.Id, user.Email, "google", true);
-        return GenerateTokenResponse(user);
-    }
-
-    // ============ FACEBOOK LOGIN ============
-    public async Task<TokenDTO> LoginWithFacebookAsync(string accessToken)
-    {
-        var info = await facebook.VerifyAccessTokenAsync(accessToken)
-            ?? throw new UnauthorizedAccessException("Token Facebook không hợp lệ");
-        if (string.IsNullOrEmpty(info.Email))
-            throw new UnauthorizedAccessException("Vui lòng cấp quyền email cho Facebook để đăng nhập.");
-
-        var user = await UpsertSocialUser(info.Email, info.Name, info.Picture, "facebook", info.Id);
-        await activity.LogAsync(user.Id, user.Email, "facebook", true);
-        return GenerateTokenResponse(user);
     }
 
     // ============ 2FA ============
