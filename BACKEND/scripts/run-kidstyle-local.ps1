@@ -29,6 +29,7 @@ foreach ($port in $ports) {
 }
 $logDir = Join-Path ([System.IO.Path]::GetTempPath()) ('KidStyle-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $logDir | Out-Null
+Write-Host "Logs: $logDir"
 Push-Location $root
 try {
     & dotnet build BACKEND/BACKEND.slnx
@@ -74,6 +75,7 @@ try {
     } while ((Get-Date) -lt $deadline)
     if (!(Test-LocalPort 5173)) { throw "Frontend did not start. Inspect $logDir." }
     foreach ($url in @('http://localhost:5155/health','http://localhost:5155/api/products','http://localhost:5173/')) {
+        Write-Host "Checking $url"
         $resp = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 30
         Write-Host "HTTP $($resp.StatusCode) $url"
     }
