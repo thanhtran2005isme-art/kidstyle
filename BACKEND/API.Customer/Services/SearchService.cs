@@ -31,7 +31,7 @@ public class SearchService(CustomerDbContext db) : ISearchService
         var colors = ParseCsv(req.Colors);
 
         // 1. Base query — chỉ active + match query nếu có
-        var baseQ = db.Products.Where(p => p.Status == "active");
+        var baseQ = db.Products.Where(p => p.Status == "active" && p.Gender == "Tre em");
         if (!string.IsNullOrEmpty(query))
         {
             // Tách query thành từng từ: mỗi từ phải xuất hiện (AND) ở tên/mô tả/SKU.
@@ -141,7 +141,7 @@ public class SearchService(CustomerDbContext db) : ISearchService
             .Distinct()
             .ToList();
 
-        var pq = db.Products.Where(p => p.Status == "active");
+        var pq = db.Products.Where(p => p.Status == "active" && p.Gender == "Tre em");
         foreach (var token in tokens)
         {
             var t = token;
@@ -246,7 +246,7 @@ public class SearchService(CustomerDbContext db) : ISearchService
         var q = query.ToLowerInvariant();
         // Lấy tên các SP active làm corpus — giới hạn 500 để không quét toàn bảng
         var names = await db.Products
-            .Where(p => p.Status == "active")
+            .Where(p => p.Status == "active" && p.Gender == "Tre em")
             .OrderByDescending(p => p.SoldCount)
             .Take(500)
             .Select(p => p.Name)
@@ -291,6 +291,7 @@ public class SearchService(CustomerDbContext db) : ISearchService
         Category = p.Category,
         Subcategory = p.Subcategory,
         Gender = p.Gender,
+        AgeGroup = p.AgeGroup,
         Price = p.Price,
         OldPrice = p.OldPrice,
         Stock = p.Stock,
