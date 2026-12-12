@@ -24,6 +24,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\API.Customer\API.Customer.csproj" />
+    <ProjectReference Include="..\API.Admin\API.Admin.csproj" />
+    <ProjectReference Include="..\API.Auth\API.Auth.csproj" />
   </ItemGroup>
 
 </Project>
