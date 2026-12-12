@@ -64,7 +64,7 @@ try {
         if (!(Test-LocalPort $svc.Port)) { throw "$($svc.Name) did not listen on port $($svc.Port). Inspect $logDir." }
         Write-Host "LISTENING $($svc.Name) localhost:$($svc.Port)"
     }
-    $p = Start-Process -FilePath $nodeExe -ArgumentList @('node_modules/vite/bin/vite.js','--host','localhost','--port','5173','--strictPort') -WorkingDirectory $frontend -RedirectStandardOutput (Join-Path $logDir 'frontend.out.log') -RedirectStandardError (Join-Path $logDir 'frontend.err.log') -NoNewWindow -PassThru
+    $p = Start-Process -FilePath $nodeExe -ArgumentList @('node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','5173','--strictPort') -WorkingDirectory $frontend -RedirectStandardOutput (Join-Path $logDir 'frontend.out.log') -RedirectStandardError (Join-Path $logDir 'frontend.err.log') -NoNewWindow -PassThru
     $owned += $p
     $deadline = (Get-Date).AddSeconds(45)
     do {
