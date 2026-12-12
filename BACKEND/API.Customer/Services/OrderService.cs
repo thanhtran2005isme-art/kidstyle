@@ -10,13 +10,21 @@ namespace API.Customer.Services;
 public class OrderService(
     CustomerDbContext db,
     ICouponService couponService,
-    IComboDiscountService comboService,
     IShippingService shippingService,
     IEmailService emailService,
     IConfiguration config) : IOrderService
 {
     public async Task<OrderDTO> CreateOrderAsync(int userId, CreateOrderDTO dto)
     {
+        if (string.IsNullOrWhiteSpace(dto.CustomerName) || string.IsNullOrWhiteSpace(dto.CustomerPhone) || string.IsNullOrWhiteSpace(dto.CustomerAddress) || string.IsNullOrWhiteSpace(dto.CustomerEmail))
+            throw new InvalidOperationException("Thiếu thông tin giao hàng.");
+        var payment = dto.PaymentMethod?.Trim().ToUpperInvariant();
+        if (payment is not ("COD" or "ATM")) throw new InvalidOperationException("Phương thức thanh toán không hợp lệ.");
+        if (!string.IsNullOrEmpty(dto.ShippingProvider) && dto.ShippingProvider != "mock")
+            throw new InvalidOperationException("Chỉ hỗ trợ giao hàng nội bộ.");
+        if (!string.IsNullOrEmpty(dto.ShippingServiceCode) && dto.ShippingServiceCode != "standard")
+            throw new InvalidOperationException("Dịch vụ giao hàng không hợp lệ.");
+        await using var tx = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         var cartItems = await db.CartItems
             .Include(c => c.Product)
             .Where(c => c.UserId == userId)
@@ -28,6 +36,9 @@ public class OrderService(
         if (cartItems.Any(c => c.Product.Gender != "Tre em" || c.Product.Status != "active"))
             throw new InvalidOperationException("Giỏ hàng chứa sản phẩm không còn kinh doanh. Vui lòng xóa sản phẩm đó trước khi đặt hàng.");
 
+        if (cartItems.Any(c => c.Quantity <= 0)) throw new InvalidOperationException("Số lượng trong giỏ không hợp lệ.");
+        if (cartItems.GroupBy(c => c.ProductId).Any(g => g.Sum(c => (long)c.Quantity) > g.First().Product.Stock))
+            throw new InvalidOperationException("Số lượng sản phẩm vượt tồn kho.");
         var subtotal = cartItems.Sum(c => c.Product.Price * c.Quantity);
         decimal discount = 0;
 
@@ -38,20 +49,16 @@ public class OrderService(
                 Code = dto.CouponCode,
                 OrderAmount = subtotal
             });
-            if (couponResult.IsValid)
-                discount = couponResult.DiscountAmount;
+            if (!couponResult.IsValid) throw new InvalidOperationException(couponResult.Message ?? "Mã giảm giá không hợp lệ.");
+            discount = Math.Clamp(Math.Round(couponResult.DiscountAmount, 0), 0m, subtotal);
         }
 
-        // Combo discount: 10% nếu giỏ có ≥2 SP khác nhau cùng category
-        var combo = await comboService.EvaluateForItemsAsync(cartItems);
-        var comboDiscount = combo.Eligible ? combo.Discount : 0m;
-
-        var totalDiscount = discount + comboDiscount;
-        var shippingFee = dto.ShippingFee < 0 ? 0 : dto.ShippingFee;
+        var totalDiscount = discount;
+        var shippingFee = MockShippingProvider.FlatFee;
         var total = subtotal - totalDiscount + shippingFee;
         if (total < 0) total = 0;
 
-        var orderCode = $"KK-{DateTime.UtcNow:yyyyMMdd}-{Guid.NewGuid().ToString()[..6].ToUpper()}";
+        var orderCode = $"KS-{DateTime.UtcNow:yyyyMMdd}-{Guid.NewGuid().ToString()[..6].ToUpper()}";
 
         var order = new Order
         {
@@ -66,16 +73,16 @@ public class OrderService(
             Discount = totalDiscount,
             Total = total,
             CouponCode = dto.CouponCode,
-            PaymentMethod = dto.PaymentMethod,
+            PaymentMethod = payment!,
             Note = dto.Note,
-            ShippingProvider = string.IsNullOrWhiteSpace(dto.ShippingProvider) ? "mock" : dto.ShippingProvider,
+            ShippingProvider = "mock",
             // Đơn ATM/VietQR: 15 phút để khách chuyển khoản, hết giờ tự hủy.
             // Đơn COD: PaymentExpiresAt = null (không cần thanh toán trước).
             PaymentExpiresAt = string.Equals(dto.PaymentMethod, "ATM", StringComparison.OrdinalIgnoreCase)
                 ? DateTime.UtcNow.AddMinutes(15)
                 : null,
-            ShippingServiceCode = dto.ShippingServiceCode,
-            LeadTimeHours = dto.LeadTimeHours,
+            ShippingServiceCode = "standard",
+            LeadTimeHours = MockShippingProvider.StandardLeadTimeHours,
             Items = cartItems.Select(c => new OrderItem
             {
                 ProductId = c.ProductId,
@@ -99,6 +106,14 @@ public class OrderService(
         var variants = await db.VariantStocks
             .Where(v => productIdsForVariant.Contains(v.ProductId))
             .ToListAsync();
+
+        foreach (var group in cartItems.GroupBy(c => new { c.ProductId, c.Size, c.Color }))
+        {
+            var variant = variants.FirstOrDefault(v => v.ProductId == group.Key.ProductId && v.Size == group.Key.Size && v.Color == group.Key.Color);
+            if ((variant is null && variants.Any(v => v.ProductId == group.Key.ProductId)) ||
+                (variant is not null && group.Sum(c => (long)c.Quantity) > variant.Stock))
+                throw new InvalidOperationException("Size, màu hoặc tồn kho không còn hợp lệ.");
+        }
 
         foreach (var item in cartItems)
         {
@@ -128,10 +143,11 @@ public class OrderService(
         }
 
         await db.SaveChangesAsync();
+        await tx.CommitAsync();
 
         // Lưu lịch sử "đã đặt hàng"
         await shippingService.AppendHistoryAsync(order.Id, "order_placed",
-            $"Đơn hàng {order.OrderCode} đã được tạo", "Hệ thống KaitoKid");
+            $"Đơn hàng {order.OrderCode} đã được tạo", "Hệ thống KidStyle");
 
         // COD → tạo vận đơn ngay; ATM/online → đợi xác nhận thanh toán
         if (string.Equals(order.PaymentMethod, "COD", StringComparison.OrdinalIgnoreCase))
@@ -153,7 +169,7 @@ public class OrderService(
         var frontendUrl = (config["Frontend:BaseUrl"] ?? "http://localhost:5173").TrimEnd('/');
         var trackingUrl = $"{frontendUrl}/orders";
         _ = emailService.SendAsync(order.CustomerEmail,
-            $"[KaitoKid] Xác nhận đơn hàng {order.OrderCode}",
+            $"[KidStyle] Xác nhận đơn hàng {order.OrderCode}",
             EmailMessageBuilder.OrderConfirmation(
                 order.CustomerName,
                 order.OrderCode,
