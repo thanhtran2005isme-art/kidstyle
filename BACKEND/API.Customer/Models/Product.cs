@@ -23,7 +23,7 @@ public class Product
     [Column("MaSanPham")] public string Sku { get; set; } = string.Empty;
     [Column("Slug")] public string? Slug { get; set; }
     [Column("Menu")] public string? Menu { get; set; }
-    [Column("BoSuuTapId")] public int? CollectionId { get; set; }
+
     [Column("MetaTitle")] public string? MetaTitle { get; set; }
     [Column("MetaDescription")] public string? MetaDescription { get; set; }
     [Column("LaSanPhamMoi")] public bool IsNew { get; set; }
