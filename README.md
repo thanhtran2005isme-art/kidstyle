@@ -11,7 +11,7 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
-[![SQL Server](https://img.shields.io/badge/SQL_Server-2022-CC2927?logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
+[![MySQL/MariaDB](https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white)](https://www.apachefriends.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 
 <p align="center">
@@ -100,8 +100,8 @@ Dự án mô phỏng đầy đủ các tính năng của một sàn thương m�
                     │
                     ▼
             ┌───────────────┐
-            │  SQL Server   │
-            │   KaitoKid    │
+            │ MySQL/MariaDB │
+            │   kidstyle    │
             └───────────────┘
 ```
 
@@ -156,8 +156,8 @@ kaito-kid-react/
 
 ### Database
 <p align="left">
-  <img src="https://img.shields.io/badge/SQL_Server-2022-CC2927?logo=microsoftsqlserver&logoColor=white" />
-  <img src="https://img.shields.io/badge/Migrations-EF_Core-68217A" />
+  <img src="https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/EF_Core-10-68217A" />
 </p>
 
 ---
@@ -168,7 +168,7 @@ kaito-kid-react/
 
 - **Node.js** 18+ và npm
 - **.NET SDK** 10.0+
-- **SQL Server** 2019+ (LocalDB hoặc full)
+- **XAMPP MySQL/MariaDB** (mặc định MariaDB 10.4.32, cổng 3306)
 - **Git**
 
 ### 1️⃣ Clone repository
@@ -180,19 +180,18 @@ cd kidstyle
 
 ### 2️⃣ Cài đặt Database
 
-```bash
-# Cập nhật connection string trong appsettings.json của các service
+1. Mở XAMPP Control Panel và Start MySQL (Apache chỉ cần cho phpMyAdmin).
+2. Tại thư mục gốc repo, khởi tạo database mới bằng PowerShell:
 
-# Chạy migrations
-cd BACKEND/API.Auth
-dotnet ef database update
-
-cd ../API.Admin
-dotnet ef database update
-
-cd ../API.Customer
-dotnet ef database update
+```powershell
+powershell -NoProfile -File BACKEND/scripts/init-mysql-xampp.ps1
 ```
+
+Hoặc import `BACKEND/Database/kidstyle-mysql.sql` bằng phpMyAdmin khi database `kidstyle` chưa tồn tại. Script tạo database, schema và danh mục trẻ em/RBAC mới, không tự tạo tài khoản hoặc sao chép dữ liệu SQL Server cũ.
+
+Ba service API.Auth, API.Admin, API.Customer dùng chung database `kidstyle` với connection string local mặc định (XAMPP root không mật khẩu). Nếu đã đặt mật khẩu hoặc đổi cổng, cấu hình riêng bằng biến môi trường `ConnectionStrings__DefaultConnection`; không commit bí mật. Cấu hình `Database__Engine` và `Database__ServerVersion` theo phiên bản server thực tế.
+
+Không chạy `dotnet ef database update` với các migration SQL Server cũ. Chi tiết: [Hướng dẫn MySQL/XAMPP](docs/kidstyle-mysql-xampp.md).
 
 ### 3️⃣ Chạy Backend (mở 4 terminal)
 
