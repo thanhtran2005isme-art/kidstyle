@@ -95,7 +95,7 @@ public sealed class ImageEmbeddingIndexer(
 
         var products = await db.Products
             .AsNoTracking()
-            .Where(p => p.Status == "active")
+            .Where(p => p.Status == "active" && p.Gender == "Tre em")
             .Select(p => new { p.Id, p.Image })
             .ToListAsync(ct);
 
