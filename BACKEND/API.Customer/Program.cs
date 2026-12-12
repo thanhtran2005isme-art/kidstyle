@@ -46,7 +46,9 @@ builder.Services.AddSingleton<IShippingConfigService, ShippingConfigService>();
 builder.Services.AddScoped<IShippingProvider, MockShippingProvider>();
 builder.Services.AddScoped<IShippingService, ShippingService>();
 
-builder.Services.AddHostedService<ShippingStatusSimulator>();
+// The core store uses manual order processing. Automatic shipping is an opt-in demo only.
+if (builder.Configuration.GetValue<bool>("Shipping:Simulator:Enabled"))
+    builder.Services.AddHostedService<ShippingStatusSimulator>();
 builder.Services.AddHostedService<API.Customer.Services.PaymentExpirySweeper>();
 builder.Services.AddHostedService<API.Customer.Services.CartReservationSweeper>();
 
