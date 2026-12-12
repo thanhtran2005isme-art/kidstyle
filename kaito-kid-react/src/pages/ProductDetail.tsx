@@ -259,25 +259,6 @@ export default function ProductDetail() {
     setFavLoading(false);
   }, [user, product, isFav]);
 
-    const handleAddCompare = useCallback(() => {
-    if (!product) return;
-    try {
-      const list: number[] = JSON.parse(localStorage.getItem('kk_compare') || '[]');
-      if (list.includes(product.id)) {
-        toast.success('Sản phẩm đã có trong danh sách so sánh');
-        return;
-      }
-      if (list.length >= 4) {
-        toast.error('Chỉ so sánh tối đa 4 sản phẩm. Vui lòng vào /compare để bỏ bớt.');
-        return;
-      }
-      list.push(product.id);
-      localStorage.setItem('kk_compare', JSON.stringify(list));
-      toast.success(`Đã thêm vào so sánh (${list.length}/4)`);
-    } catch {
-      toast.error('Lỗi lưu so sánh');
-    }
-  }, [product]);
 
   const handleShare = useCallback((channel: 'facebook' | 'zalo' | 'copy') => {
     const url = window.location.href;
@@ -578,7 +559,7 @@ export default function ProductDetail() {
             </button>
           </div>
 
-          {/* Share + Compare row */}
+          {/* Share row */}
           <div className="pd-share-row" style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 12, paddingTop: 12, borderTop: '1px solid #e5e7eb' }}>
             <span style={{ fontSize: 13, color: '#64748b', marginRight: 4 }}>Chia sẻ:</span>
             <button
@@ -603,17 +584,6 @@ export default function ProductDetail() {
               <i className="fa fa-link"></i>
             </button>
             <div style={{ flex: 1 }}></div>
-            <button
-              onClick={handleAddCompare}
-              style={{
-                padding: '8px 14px', border: '1.5px solid #6366f1', background: '#fff',
-                color: '#6366f1', borderRadius: 8, cursor: 'pointer', fontWeight: 600, fontSize: 13,
-                display: 'flex', alignItems: 'center', gap: 6,
-              }}
-            >
-              <i className="fa fa-balance-scale-right"></i>
-              Thêm vào so sánh
-            </button>
           </div>
 
           {/* Trust badges */}
