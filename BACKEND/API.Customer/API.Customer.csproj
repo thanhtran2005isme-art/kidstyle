@@ -40,6 +40,9 @@
     <Compile Remove="Services/ImageSearch/**/*.cs" />
     <Compile Remove="Hubs/ChatHub.cs" />
     <Compile Remove="Services/ChatIdleSweeper.cs" />
+    <Compile Remove="Services/Bot/**/*.cs" />
+    <Compile Remove="Services/ChatService.cs" />
+    <Compile Remove="Services/IChatService.cs" />
     <Compile Remove="Services/Shipping/GhnShippingProvider.cs" />
     <Compile Remove="Services/Shipping/GhtkShippingProvider.cs" />
     <Compile Remove="Services/Shipping/GhnMasterDataService.cs" />
