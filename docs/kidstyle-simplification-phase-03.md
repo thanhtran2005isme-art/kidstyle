@@ -15,3 +15,15 @@ BACKEND/scripts/simplify-mysql-schema.ps1 defaults to read-only. It compares the
 
 ## Next verification
 Stop owned local stack, pull, build, run core EF/catalog tests, run dry-run, then apply only after successful preflight and backup. Restart services, verify categories, catalog, admin session and all retained APIs, then conduct actual customer/order CRUD with QA data. No live MySQL or runtime acceptance claimed for this phase yet.
+
+
+## Execution and acceptance evidence — 2026-12-12
+Supersedes the pending status above. User explicitly approved stopping the owned session and running the sequential commands.
+- Owned session c6f6ca0f-6ef7-4cdf-a685-4657e609a585 stopped; termination confirmed.
+- Backend build: PASS, seven projects, 22 warnings, zero errors. Core tests: 6/6 PASS (3 catalog + 3 EF model), zero failures/skips. 26 historical chat tests excluded intentionally, not counted as passing.
+- Read-only preflight: PASS, actual 51 tables and 36 FK column references; all 16 retired tables empty, zero product collection references.
+- Apply: PASS, private mysqldump created and SHA256 checked before DDL; 51 -> 35 tables; all 35 retained table counts unchanged; no FK checks disabled. Admin 1, categories 10, roles 4, permissions 41, role-permission rows 76, staff login logs 4, customer login logs 2; products/customers/orders empty. Backup path and hash are private local evidence, not stored in Git.
+- Restarted approved launcher: session f9a1ad0a-04c9-4e7e-a7a2-6dbb82e07232; all four BE services listening, FE build PASS, gateway health/products and FE root HTTP 200.
+- Direct gateway browser checks: categories/products/banners/shipping providers HTTP 200; retired collections 404; unauthenticated admin products/account/cart 401. 8/8 expected statuses.
+- Fresh browser smoke home/products/cart/login/register PASS; no horizontal overflow at 375/768/1280. Captured console/page/http errors zero; network capture capped, with dropped records. Admin dashboard redirects to staff login after restart. Existing admin row preserved, but authenticated admin and customer workflows not retested; no successful login or CRUD claim.
+- Remaining: 22 build warnings, large FE chunk warning, legacy shipping provider display name, actual authenticated CRUD/order regression, seed QA product/customer data. No backup restoration test performed.
