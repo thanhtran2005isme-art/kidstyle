@@ -30,6 +30,8 @@
   <!-- SQL Server migrations are retained for historical reference only. -->
   <ItemGroup>
     <Compile Remove="Migrations/**/*.cs" />
+    <Compile Remove="Services/GoogleAuthService.cs" />
+    <Compile Remove="Services/FacebookAuthService.cs" />
   </ItemGroup>
 
 </Project>
