@@ -38,8 +38,6 @@ import Lookbook from './pages/Lookbook';
 import BestSeller from './pages/BestSeller';
 import NewIn from './pages/NewIn';
 import Sale from './pages/Sale';
-import WomenProducts from './pages/WomenProducts';
-import MenProducts from './pages/MenProducts';
 import KidsProducts from './pages/KidsProducts';
 
 // Admin Pages
@@ -106,8 +104,8 @@ function App() {
               <Route path="/bestseller" element={<BestSeller />} />
               <Route path="/new-in" element={<NewIn />} />
               <Route path="/sale" element={<Sale />} />
-              <Route path="/women" element={<WomenProducts />} />
-              <Route path="/men" element={<MenProducts />} />
+              <Route path="/women" element={<Navigate to="/kids" replace />} />
+              <Route path="/men" element={<Navigate to="/kids" replace />} />
               <Route path="/kids" element={<KidsProducts />} />
               <Route path="/wishlist/share" element={<WishlistShare />} />
 
