@@ -223,6 +223,7 @@ export default function AdminProducts() {
     setCurrentPage(1);
   }, [search, statusFilter, categoryFilter, genderFilter, highlightFilter, sortBy, pageSize, viewMode]);
 
+  const childCategories = new Set(products.map(product => product.subcategory).filter(Boolean));
   const categoryOptions = Array.from(
     new Set([
       ...CATEGORY_OPTIONS,
@@ -247,7 +248,10 @@ export default function AdminProducts() {
       product.description?.toLowerCase().includes(normalizedSearch);
     const matchesStatus = statusFilter === 'all' || product.status === statusFilter;
     const matchesCategory =
-      categoryFilter === 'all' || product.subcategory === categoryFilter || matchesProductCategory(product.category, categoryFilter);
+      categoryFilter === 'all' ||
+      (childCategories.has(categoryFilter)
+        ? product.subcategory === categoryFilter
+        : matchesProductCategory(product.category, categoryFilter));
     const matchesGender = genderFilter === 'all' || matchesProductGender(product.gender, genderFilter);
 
     return (
