@@ -1,0 +1,16 @@
+# KidStyle — phase 2: Backend scope simplification (2026-12-12)
+
+Code commit: 12c25ca4c16f18e0f6d1d3c5bb409f1343b450ef; fast-forward pulled to Windows.
+- Admin excludes 9 legacy controllers (collections, flash sale public/admin, promotions, homepage/homepage blocks, lookbook, menus, pages) from compilation.
+- Customer excludes 7 legacy controllers (shipping admin, chat, collections, homepage blocks, lookbooks, newsletter, referral), image AI source, chat hub/sweeper and 3 external shipping implementation files. Removed ONNX Runtime/ImageSharp package references. Removed chatbot, SignalR hub, embedding indexer and external carrier DI registrations. Chat services and their historical regression tests remain compiled but are not registered/exposed. Kept text search, core product/catalog/attributes, cart, coupon, address, order, review, wishlist, account, banner, payment, notification, shipping tracking and background inventory/payment safeguards.
+- Removed reward history/redemption/personal/birthday voucher actions; social login actions/interface and external clients removed. Existing password/JWT, 2FA login, password reset, OTP and staff authorization retained. Sitemap no longer advertises retired pages.
+- Removed dedicated obsolete Ocelot routes; broad admin/auth routes retained for core APIs. Direct controller exclusions ensure removed controllers are not discoverable even through catch-all routes.
+- No database tables dropped, no account or data changes. Existing schema/models retained for compatibility. Physical removal of inactive source files is deferred; historical source is retained.
+
+Verification:
+- dotnet build BACKEND/BACKEND.slnx: PASS, 7 projects, 22 warnings, 0 errors (prior full build 46 warnings).
+- dotnet test BACKEND/API.Customer.Tests/API.Customer.Tests.csproj: PASS 29/29, 0 failed/skipped; historical chat tests included. SQLite test DB, not MySQL integration.
+- Previous launcher session expired; restarted previously approved local launcher. Build BE and FE passed, all 4 backend services listened, gateway health/products and frontend HTTP 200.
+- Browser API GET categories returns seeded rows; products returns empty paged result; banners empty array; shipping providers returns only enabled mock internal provider. Eight retired endpoint checks verified HTTP 404: gateway collections, homepage-blocks, lookbooks, flash-sales/active; direct customer search/by-image/status, chat, shipping/ghn/locations; direct admin collections.
+- Public UI smoke home/products/cart/login PASS, no captured console/page/HTTP errors; network audit capped at 100 records and drops records. Authenticated Super Admin dashboard renders core 14 menu groups after restart.
+- Remaining: actual checkout, CRUD, customer auth and DB integration need seeded test data. Existing mock shipping fee calculation is still zone/weight/service based (not fixed fee yet), order shipping fee must be recomputed server-side rather than trusting the client, legacy branding in shipping needs correction, combo pricing and background shipping simulator remain coupled to order flow. Existing RBAC roles/permissions and old tables must not be dropped without dependency audit. No claim of full acceptance.
