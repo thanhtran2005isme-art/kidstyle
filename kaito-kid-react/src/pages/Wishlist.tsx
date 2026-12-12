@@ -76,7 +76,7 @@ export default function Wishlist() {
       setPickerProductId(product.id);
       return;
     }
-    void addItem(product, '', '', 1).then(() => toast.success('Đã thêm vào giỏ hàng'));
+    void addItem(product, '', '', 1).then(() => toast.success('Đã thêm vào giỏ hàng')).catch(e => toast.error(e instanceof Error ? e.message : 'Không thể thêm vào giỏ hàng'));
   };
 
   // Sort + filter (memoized)
