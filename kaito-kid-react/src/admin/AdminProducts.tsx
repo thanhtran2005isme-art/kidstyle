@@ -226,9 +226,7 @@ export default function AdminProducts() {
   const categoryOptions = Array.from(
     new Set([
       ...CATEGORY_OPTIONS,
-      ...products
-        .map((product) => toCanonicalCategory(product.category) || product.category)
-        .filter(Boolean),
+      ...products.flatMap(product => [toCanonicalCategory(product.category) || product.category, product.subcategory || '']).filter(Boolean),
     ])
   );
   const genderOptions = Array.from(
@@ -249,7 +247,7 @@ export default function AdminProducts() {
       product.description?.toLowerCase().includes(normalizedSearch);
     const matchesStatus = statusFilter === 'all' || product.status === statusFilter;
     const matchesCategory =
-      categoryFilter === 'all' || matchesProductCategory(product.category, categoryFilter);
+      categoryFilter === 'all' || product.subcategory === categoryFilter || matchesProductCategory(product.category, categoryFilter);
     const matchesGender = genderFilter === 'all' || matchesProductGender(product.gender, genderFilter);
 
     return (
