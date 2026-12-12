@@ -30,11 +30,14 @@ var app = builder.Build();
 app.UseCors("AllowFrontend");
 
 // Health check endpoint cho Gateway
-app.MapGet("/health", () => Results.Ok(new
+app.Map("/health", health => health.Run(async context =>
 {
-    status = "healthy",
-    service = "API.Gateway",
-    timestamp = DateTime.UtcNow
+    await context.Response.WriteAsJsonAsync(new
+    {
+        status = "healthy",
+        service = "API.Gateway",
+        timestamp = DateTime.UtcNow
+    });
 }));
 
 // Ocelot middleware — điều hướng request đến downstream services
