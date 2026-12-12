@@ -78,6 +78,8 @@ export default function AdminLayout() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [adminMenuOpen, setAdminMenuOpen] = useState(false);
+  const adminMenuRef = useRef<HTMLDivElement | null>(null);
   const searchRef = useRef<HTMLDivElement | null>(null);
   const notificationRef = useRef<HTMLDivElement | null>(null);
   const adminName = staff?.hoTen || 'Quản trị viên';
@@ -113,6 +115,7 @@ export default function AdminLayout() {
     setMobileMenuOpen(false);
     setSearchOpen(false);
     setNotificationsOpen(false);
+    setAdminMenuOpen(false);
     loadAdminSignals();
   }, [location.pathname, location.search]);
 
@@ -126,6 +129,9 @@ export default function AdminLayout() {
         setSearchOpen(false);
       }
 
+      if (adminMenuRef.current && !adminMenuRef.current.contains(target)) {
+        setAdminMenuOpen(false);
+      }
       if (notificationRef.current && !notificationRef.current.contains(target)) {
         setNotificationsOpen(false);
       }
@@ -160,6 +166,7 @@ export default function AdminLayout() {
   }, []);
 
   const handleLogout = async () => {
+    setAdminMenuOpen(false);
     const accepted = await confirm({
       title: 'Đăng xuất khỏi admin',
       message: 'Bạn sẽ kết thúc phiên làm việc hiện tại và quay về trang đăng nhập.',
@@ -671,15 +678,16 @@ export default function AdminLayout() {
               <AdminIcon name="fa fa-external-link-alt" />
               <span>Xem trang chủ</span>
             </a>
-            <div className="admin-dropdown">
-              <button className="admin-btn">
+            <div className={`admin-dropdown ${adminMenuOpen ? 'is-open' : ''}`} ref={adminMenuRef}
+              onKeyDown={event => { if (event.key === 'Escape') { setAdminMenuOpen(false); adminMenuRef.current?.querySelector('button')?.focus(); } }}>
+              <button type="button" className="admin-btn" aria-expanded={adminMenuOpen} aria-controls="staff-account-menu" onClick={() => setAdminMenuOpen(open => !open)}>
                 <div className="admin-avatar-small">
                   {adminAvatar ? <img src={adminAvatar} alt={adminName} /> : <span className="admin-avatar-initial">{adminInitial}</span>}
                 </div>
                 <span>{adminName}</span>
                 <AdminIcon name="fa fa-chevron-down" />
               </button>
-              <div className="admin-dropdown-menu">
+              <div className="admin-dropdown-menu" id="staff-account-menu">
                 <Link to="/admin/profile"><AdminIcon name="fa fa-user" /> Hồ sơ admin</Link>
                 <Link to="/admin/settings"><AdminIcon name="fa fa-cog" /> Cài đặt</Link>
                 <div className="dropdown-divider"></div>
