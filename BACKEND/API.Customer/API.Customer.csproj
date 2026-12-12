@@ -19,9 +19,6 @@
     <PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.14.28" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Build.Utilities.Core" Version="17.14.28" PrivateAssets="all" />
 
-    <!-- Tìm kiếm bằng hình ảnh: ONNX Runtime chạy model CLIP vision + ImageSharp tiền xử lý ảnh -->
-    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.20.1" />
-    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
   </ItemGroup>
 
   <ItemGroup>
@@ -32,6 +29,20 @@
   <!-- SQL Server migrations are retained for historical reference only. -->
   <ItemGroup>
     <Compile Remove="Migrations/**/*.cs" />
+    <!-- Retired modules retained as source for historical reference. -->
+    <Compile Remove="Controllers/AdminShippingController.cs" />
+    <Compile Remove="Controllers/ChatController.cs" />
+    <Compile Remove="Controllers/CollectionsController.cs" />
+    <Compile Remove="Controllers/HomepageBlocksController.cs" />
+    <Compile Remove="Controllers/LookbooksController.cs" />
+    <Compile Remove="Controllers/NewsletterController.cs" />
+    <Compile Remove="Controllers/ReferralController.cs" />
+    <Compile Remove="Services/ImageSearch/**/*.cs" />
+    <Compile Remove="Hubs/ChatHub.cs" />
+    <Compile Remove="Services/ChatIdleSweeper.cs" />
+    <Compile Remove="Services/Shipping/GhnShippingProvider.cs" />
+    <Compile Remove="Services/Shipping/GhtkShippingProvider.cs" />
+    <Compile Remove="Services/Shipping/GhnMasterDataService.cs" />
   </ItemGroup>
 
 </Project>
