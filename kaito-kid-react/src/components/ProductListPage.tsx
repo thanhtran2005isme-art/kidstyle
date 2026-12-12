@@ -238,7 +238,7 @@ export default function ProductListPage({
             {loading ? 'Đang tải...' : <>Tìm thấy <strong style={{ color: '#0f172a' }}>{total}</strong> sản phẩm</>}
           </span>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div className="plp-toolbar-actions" style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', minWidth: 0 }}>
           {/* View mode */}
           <div style={{ display: 'flex', border: '1px solid #e5e7eb', borderRadius: 6, overflow: 'hidden' }}>
             {([
@@ -260,7 +260,7 @@ export default function ProductListPage({
             ))}
           </div>
           {/* Sort */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div className="plp-sort-controls" style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', minWidth: 0 }}>
             <PiSortAscendingBold style={{ color: '#64748b' }} />
             <select
               value={sort}
@@ -386,9 +386,9 @@ export default function ProductListPage({
         </aside>
 
         {/* MAIN */}
-        <main>
+        <main style={{ minWidth: 0 }}>
           {loading ? (
-            <div style={{
+            <div className={viewMode === 'list' ? 'plp-list' : 'plp-grid'} style={{
               display: 'grid',
               gridTemplateColumns: viewMode === 'list' ? '1fr' : `repeat(${gridColumns}, 1fr)`,
               gap: 16,
@@ -398,7 +398,7 @@ export default function ProductListPage({
               ))}
             </div>
           ) : products.length > 0 ? (
-            <div style={{
+            <div className={viewMode === 'list' ? 'plp-list' : 'plp-grid'} style={{
               display: 'grid',
               gridTemplateColumns: viewMode === 'list' ? '1fr' : `repeat(${gridColumns}, 1fr)`,
               gap: 16,
@@ -456,7 +456,12 @@ export default function ProductListPage({
 
       <style>{`
         @media (max-width: 768px) {
-          .plp-layout { grid-template-columns: 1fr !important; }
+          .plp-layout { grid-template-columns: minmax(0, 1fr) !important; }
+          .plp-toolbar-actions { width: 100%; }
+          .plp-sort-controls { width: 100%; }
+          .plp-sort-controls select { max-width: 100%; }
+          .plp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+          .plp-list > * { min-width: 0; }
           .plp-sidebar {
             position: fixed; top: 0; left: -100%; width: 80%; max-width: 320px;
             height: 100vh; background: #f8fafc; z-index: 1000; padding: 20px;
