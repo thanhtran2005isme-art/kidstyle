@@ -42,8 +42,6 @@ else
 
 builder.Services.AddScoped<IOtpService, OtpService>();
 builder.Services.AddHttpClient<IRecaptchaService, RecaptchaService>();
-builder.Services.AddHttpClient<IGoogleAuthService, GoogleAuthService>();
-builder.Services.AddHttpClient<IFacebookAuthService, FacebookAuthService>();
 builder.Services.AddSingleton<ITwoFactorService, TwoFactorService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ILoginActivityService, LoginActivityService>();
