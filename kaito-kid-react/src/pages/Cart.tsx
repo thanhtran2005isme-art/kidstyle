@@ -11,10 +11,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { formatCurrency } from '../utils/format';
-import { couponApi, cartApi, type CartItemBackendDTO, type ComboDiscountResult } from '../services/api';
+import { couponApi, cartApi, type CartItemBackendDTO } from '../services/api';
 import toast from 'react-hot-toast';
 
-const FREESHIP_THRESHOLD = 499_000;
 
 interface AppliedCoupon {
   code: string;
@@ -50,7 +49,7 @@ export default function Cart() {
   const [applying, setApplying] = useState(false);
   const [applied, setApplied] = useState<AppliedCoupon | null>(null);
   const [crossSell, setCrossSell] = useState<CartItemBackendDTO[]>([]);
-  const [combo, setCombo] = useState<ComboDiscountResult | null>(null);
+
   const [reservationLeft, setReservationLeft] = useState(0);
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [bulkBusy, setBulkBusy] = useState(false);
@@ -80,14 +79,11 @@ export default function Cart() {
   useEffect(() => {
     if (cart.length === 0) {
       setCrossSell([]);
-      setCombo(null);
+
       return;
     }
     void cartApi.getCrossSell(4).then((r) => {
       if (r.success && r.data) setCrossSell(r.data);
-    });
-    void cartApi.getComboDiscount().then((r) => {
-      if (r.success && r.data) setCombo(r.data); else setCombo(null);
     });
   }, [cart.length, cart[0]?.productId, subtotal]);
 
@@ -101,10 +97,9 @@ export default function Cart() {
     });
   }, [cart]);
 
-  const freeshipMissing = Math.max(0, FREESHIP_THRESHOLD - subtotal);
-  const freeshipPct = Math.min(100, Math.round((subtotal / FREESHIP_THRESHOLD) * 100));
-  const comboDiscount = combo?.eligible ? combo.discount : 0;
-  const totalAfterDiscount = Math.max(0, subtotal - (applied?.discount ?? 0) - comboDiscount);
+
+
+  const totalAfterDiscount = Math.max(0, subtotal - (applied?.discount ?? 0));
   const allSelected = cart.length > 0 && selected.size === cart.length;
   const hasOverStock = useMemo(
     () => cart.some((i) => i.availableStock !== undefined && i.quantity > i.availableStock),
@@ -240,32 +235,7 @@ export default function Cart() {
         </div>
       )}
 
-      {/* Freeship progress */}
-      <div style={{
-        background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 8,
-        padding: '14px 18px', marginBottom: 20,
-      }}>
-        {freeshipMissing > 0 ? (
-          <>
-            <div className="cart-row-between">
-              <span className="ok">
-                <i className="fa fa-truck cart-icon-mr-6"></i>
-                Mua thêm <strong>{formatCurrency(freeshipMissing)}</strong> để được <strong>FREESHIP</strong>!
-              </span>
-              <span className="pct">{freeshipPct}%</span>
-            </div>
-            <div className="cart-progress-track">
-              <div style={{ background: 'linear-gradient(90deg, #22c55e, #16a34a)', height: '100%', width: `${freeshipPct}%`, transition: 'width 0.4s' }} />
-            </div>
-          </>
-        ) : (
-          <div className="cart-freeship-line">
-            <i className="fa fa-check-circle"></i>
-            Đơn hàng được FREESHIP! Cảm ơn bạn đã ủng hộ KaitoKid 🎉
-          </div>
-        )}
-      </div>
-
+      <p style={{ marginBottom: 16 }}>Phí giao hàng được xác nhận tại bước thanh toán.</p>
       <div className="ivy-cart-layout">
         {/* Left: Cart items */}
         <div className="ivy-cart-left">
@@ -412,13 +382,8 @@ export default function Cart() {
             <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid #e5e7eb' }}>
               <h3 style={{ fontSize: 16, marginBottom: 6, color: '#0f172a' }}>
                 <i className="fa fa-magic" style={{ marginRight: 8, color: '#ec4899' }}></i>
-                Mua kèm để được giảm thêm
+                Sản phẩm cùng danh mục
               </h3>
-              <p style={{ fontSize: 12, color: '#64748b', margin: '0 0 14px' }}>
-                {combo?.eligible
-                  ? `🎉 Bạn đang được giảm thêm ${combo.percent}% (−${formatCurrency(combo.discount)}) — ${combo.message ?? ''}`
-                  : 'Mua thêm 1 sản phẩm khác cùng danh mục để được giảm thêm 10% trên tổng nhóm sản phẩm đó.'}
-              </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 12 }}>
                 {crossSell.map((p) => (
                   <Link
@@ -464,14 +429,7 @@ export default function Cart() {
                 <span>Mã {applied.code}</span>
                 <span>−{formatCurrency(applied.discount)}</span>
               </div>
-            )}
-            {combo?.eligible && combo.discount > 0 && (
-              <div className="ivy-summary-row" style={{ color: '#16a34a' }}>
-                <span>
-                  <i className="fa fa-gift" style={{ marginRight: 4 }}></i>
-                  Mua kèm −{combo.percent}%
-                </span>
-                <span>−{formatCurrency(combo.discount)}</span>
+            )}</span>
               </div>
             )}
             <div className="ivy-summary-row ivy-summary-bold" style={{ marginTop: 8 }}>
