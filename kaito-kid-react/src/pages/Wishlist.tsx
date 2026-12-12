@@ -11,11 +11,8 @@ import toast from 'react-hot-toast';
 import {
   PiHeartFill,
   PiShoppingCartSimpleFill,
-  PiShareFatFill,
   PiTagSimpleFill,
   PiWarningCircleFill,
-  PiCopySimpleFill,
-  PiCheckBold,
 } from 'react-icons/pi';
 
 import { wishlistApi } from '../services/api';
@@ -40,8 +37,6 @@ export default function Wishlist() {
   const [sort, setSort] = useState<SortKey>('newest');
   const [filter, setFilter] = useState<FilterKey>('all');
   const [pickerProductId, setPickerProductId] = useState<number | null>(null);
-  const [showShare, setShowShare] = useState(false);
-  const [shareCopied, setShareCopied] = useState(false);
 
   useEffect(() => {
     if (user) void fetchWishlist();
@@ -110,44 +105,6 @@ export default function Wishlist() {
     return list;
   }, [products, sort, filter]);
 
-  // ==== Share helpers =========================================
-  const shareUrl = useMemo(() => {
-    if (products.length === 0) return '';
-    const ids = products.map((p) => p.id).join(',');
-    return `${window.location.origin}/wishlist/share?ids=${encodeURIComponent(ids)}`;
-  }, [products]);
-
-  const handleShare = async () => {
-    if (!shareUrl) {
-      toast.error('Wishlist trống, không có gì để chia sẻ.');
-      return;
-    }
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'Danh sách yêu thích KAITO KID',
-          text: `Đây là ${products.length} sản phẩm mình thích trên KAITO KID`,
-          url: shareUrl,
-        });
-        return;
-      } catch {
-        // user cancelled hoặc browser không hỗ trợ → fallback dialog
-      }
-    }
-    setShowShare(true);
-  };
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setShareCopied(true);
-      toast.success('Đã copy link');
-      setTimeout(() => setShareCopied(false), 2000);
-    } catch {
-      toast.error('Không thể copy. Vui lòng copy thủ công.');
-    }
-  };
-
   // ==== Render =================================================
   if (loading) return <LoadingSpinner />;
 
@@ -175,11 +132,6 @@ export default function Wishlist() {
           <h2><PiHeartFill style={{ color: '#e53e3e', verticalAlign: 'middle' }} /> Sản phẩm yêu thích</h2>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
             <div className="wishlist-stats"><span>{products.length}</span> sản phẩm</div>
-            {products.length > 0 && (
-              <button className="btn-share-wishlist" onClick={handleShare} title="Chia sẻ wishlist">
-                <PiShareFatFill /> Chia sẻ
-              </button>
-            )}
           </div>
         </div>
 
@@ -286,52 +238,6 @@ export default function Wishlist() {
               </div>
             )}
           </>
-        )}
-
-        {/* Share dialog */}
-        {showShare && (
-          <div className="vp-overlay" onClick={() => setShowShare(false)}>
-            <div className="vp-dialog" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 480 }}>
-              <h3 style={{ marginTop: 0 }}>Chia sẻ wishlist</h3>
-              <p style={{ color: '#64748b', fontSize: 14, marginTop: 4 }}>
-                Người nhận có thể xem các sản phẩm bạn yêu thích (chỉ đọc).
-              </p>
-              <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
-                <input
-                  readOnly
-                  value={shareUrl}
-                  style={{
-                    flex: 1, padding: '10px 12px', border: '1.5px solid #e5e7eb',
-                    borderRadius: 8, fontSize: 13,
-                  }}
-                  onFocus={(e) => e.currentTarget.select()}
-                />
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="btn-add-to-cart"
-                  style={{ flex: 'none', padding: '10px 16px' }}
-                >
-                  {shareCopied ? <PiCheckBold /> : <PiCopySimpleFill />}
-                  {shareCopied ? ' Đã copy' : ' Copy'}
-                </button>
-              </div>
-              <div style={{ display: 'flex', gap: 10, marginTop: 16, flexWrap: 'wrap' }}>
-                <a target="_blank" rel="noreferrer" className="share-btn fb"
-                   href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}>
-                  <i className="fab fa-facebook"></i> Facebook
-                </a>
-                <a target="_blank" rel="noreferrer" className="share-btn ms"
-                   href={`https://www.messenger.com/t/?link=${encodeURIComponent(shareUrl)}`}>
-                  <i className="fab fa-facebook-messenger"></i> Messenger
-                </a>
-                <a target="_blank" rel="noreferrer" className="share-btn zl"
-                   href={`https://zalo.me/share?url=${encodeURIComponent(shareUrl)}`}>
-                  Zalo
-                </a>
-              </div>
-            </div>
-          </div>
         )}
 
         {/* Variant picker modal */}
