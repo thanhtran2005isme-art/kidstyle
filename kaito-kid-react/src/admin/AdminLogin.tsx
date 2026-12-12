@@ -8,6 +8,7 @@ export default function AdminLogin() {
   const { login: staffLogin } = useStaffAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -80,7 +81,7 @@ export default function AdminLogin() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@kaitokid.vn"
+              placeholder="Email quản trị"
               autoFocus
               style={{
                 width: '100%',
@@ -98,7 +99,9 @@ export default function AdminLogin() {
               Mật khẩu
             </label>
             <input
-              type="password"
+              id="staff-password"
+              autoComplete="current-password"
+              type={showPassword ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
@@ -111,6 +114,16 @@ export default function AdminLogin() {
                 outline: 'none',
               }}
             />
+            <button
+              type="button"
+              aria-controls="staff-password"
+              aria-pressed={showPassword}
+              aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+              onClick={() => setShowPassword(v => !v)}
+              style={{ marginTop: 8, padding: '6px 0', border: 0, background: 'transparent', color: '#475569', cursor: 'pointer', fontSize: 13 }}
+            >
+              {showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+            </button>
           </div>
 
           <button
