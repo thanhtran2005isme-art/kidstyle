@@ -73,7 +73,15 @@ export default function ProductListPage({
   const [viewMode, setViewMode] = useState<ViewMode>(() => (params.get('view') as ViewMode) || 'grid-4');
 
   // Filter states
-  const [activeCategory, setActiveCategory] = useState<string>(() => params.get('category') || '');
+  const activeCategory = params.get('category') || '';
+  const setActiveCategory = useCallback((value: string) => {
+    setParams(previous => {
+      const next = new URLSearchParams(previous);
+      if (value) next.set('category', value); else next.delete('category');
+      next.delete('page');
+      return next;
+    }, { replace: true });
+  }, [setParams]);
   const [activePriceIdx, setActivePriceIdx] = useState<number | null>(null);
   const [activeSizes, setActiveSizes] = useState<Set<string>>(new Set());
   const [activeColors, setActiveColors] = useState<Set<string>>(new Set());
@@ -103,7 +111,6 @@ export default function ProductListPage({
 
     const priceRange = activePriceIdx !== null ? PRICE_BUCKETS[activePriceIdx] : null;
     // Đọc các filter từ URL (ngoài state đã quản lý) để link sâu /products?category=X hoạt động.
-    const urlCategory = params.get('category') || undefined;
     const urlGender = params.get('gender') || undefined;
     const urlSubcategory = params.get('subcategory') || undefined;
     const urlStyle = params.get('style') || undefined;
@@ -113,7 +120,7 @@ export default function ProductListPage({
 
     const apiParams: GetProductsParams = {
       ...fixedFilters,
-      category: activeCategory || urlCategory || fixedFilters?.category,
+      category: activeCategory || fixedFilters?.category,
       gender: fixedFilters?.gender || urlGender,
       subcategory: fixedFilters?.subcategory || urlSubcategory,
       style: fixedFilters?.style || urlStyle,
@@ -165,13 +172,17 @@ export default function ProductListPage({
   };
 
   const resetFilters = useCallback(() => {
-    setActiveCategory('');
+    setParams(previous => {
+      const next = new URLSearchParams(previous);
+      for (const key of ['category', 'subcategory', 'ageGroup', 'gender', 'style', 'collection', 'search', 'page']) next.delete(key);
+      return next;
+    }, { replace: true });
     setActivePriceIdx(null);
     setActiveSizes(new Set());
     setActiveColors(new Set());
     setMinRating(0);
     setPage(1);
-  }, []);
+  }, [setParams]);
 
   const filterCount = (activeCategory ? 1 : 0)
     + (activePriceIdx !== null ? 1 : 0)
