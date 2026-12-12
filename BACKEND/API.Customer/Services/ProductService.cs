@@ -175,7 +175,7 @@ public class ProductService(CustomerDbContext db) : IProductService
         Sku = p.Sku,
         Slug = p.Slug,
         Menu = p.Menu,
-        Collection = p.CollectionId?.ToString(),
+
         Specs = p.Specs,
         IsNew = p.IsNew,
         IsSale = p.IsSale,
