@@ -31,3 +31,7 @@ Versioned keyword snapshots under qa/katalon/Keywords/kidstyle/qa and two TS02 s
 - 20261213_132905: 12/15 PASS, 1 FAIL, 2 ERROR. TS03-05 failed because QA catalog has grown beyond one 8-row page. TS10-09/11 failed because fixture was inserted after coupon list was fetched, while same-route search reused old in-memory data. No production application bug inferred from these setup/assertion failures.
 - 69b098c: inspect all pages for category and status assertions, retain expected seed membership and excluded fixture checks. 9fa9dd8: reload coupon route after SQL fixture insert and assert new row before executing actual UI operation.
 - Retest TS_Regression_Fixtures_Retest 20261213_134042: 6 existing cases (03-05/06 and 10-09/10/11/12), running; full 118-case regression still pending. Historical results preserved.
+
+## Final representative regression acceptance
+- Retest 20261213_134042 completed 13:45:09 ICT: 6/6 PASS, 0 FAIL/ERROR/skipped, duration 4m27s. All three prior regression failures resolved; adjacent cases TC03-06, TC10-10 and TC10-12 also PASS.
+- Consolidated unique post-refactor representative coverage: 24/24 PASS (12 initially passing representative cases, 6 retest cases including 3 additional cases, and full TS11 6 cases). All 11 suites represented. Full 118-case post-refactor regression not executed; historical acceptance remains 118/280, not a fresh 118/118 regression result.
