@@ -70,10 +70,29 @@ class HomeChecks extends MarketingChecks {
           def metrics=W.executeJavaScript("return {innerW:innerWidth,innerH:innerHeight,clientW:document.documentElement.clientWidth,clientH:document.documentElement.clientHeight,screenW:screen.width,screenH:screen.height,visualW:visualViewport.width,visualH:visualViewport.height,scrollW:document.documentElement.scrollWidth}",[])
           W.comment('Mobile viewport: '+metrics)
           assert metrics.screenW==375 && metrics.screenH==720 && metrics.clientW==375 && metrics.clientH==720:'Unexpected mobile viewport '+metrics
-          assert metrics.scrollW<=375+1:'Homepage horizontal overflow '+metrics
+          if(metrics.scrollW>376){
+            def overflow=W.executeJavaScript("return [...document.querySelectorAll('body *')].map(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {tag:e.tagName,cls:typeof e.className==='string'?e.className:'svg',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scroll:e.scrollWidth,display:s.display,position:s.position}}).filter(x=>x.width>0 && x.right>376 && x.left>=0).sort((a,b)=>b.right-a.right).slice(0,16)",[])
+            assert false:'Homepage horizontal overflow '+metrics+' elements '+overflow
+          }
           categoryMenu('Áo bé trai',true);checkCatalog("(DanhMuc='Áo bé trai' OR DanhMucPhu='Áo bé trai')")
           W.verifyElementNotPresent(css('.mobile-drawer.open'),2);assert W.executeJavaScript("return document.documentElement.scrollWidth<=375+1 && document.documentElement.clientWidth===375 && document.body.style.overflow!=='hidden'",[])
-          click(css('.main-header .mobile-menu-btn'));visible(css('.mobile-drawer.open'));click(css('.mobile-drawer-close'));W.verifyElementNotPresent(css('.mobile-drawer.open'),2);W.executeJavaScript("window.scrollTo(0, Math.min(600,document.documentElement.scrollHeight))",[]);assert W.executeJavaScript("return scrollY>0 && document.documentElement.scrollWidth<=375+1 && document.documentElement.clientWidth===375",[]);W.takeScreenshot();cdp.invoke(d,'Emulation.clearDeviceMetricsOverride',[:]);break
+          click(css('.main-header .mobile-menu-btn'));visible(css('.mobile-drawer.open'));click(css('.mobile-drawer-close'));W.verifyElementNotPresent(css('.mobile-drawer.open'),2);def unlock=null
+          for(int attempt=0;attempt<5;attempt++){
+            unlock=W.executeJavaScript("const e=document.scrollingElement;return {overflow:getComputedStyle(document.body).overflowY,rootOverflow:getComputedStyle(document.documentElement).overflowY,height:e.scrollHeight,client:e.clientHeight,y:e.scrollTop}",[])
+            if(unlock.overflow!='hidden' && unlock.rootOverflow!='hidden')break
+            W.delay(1)
+          }
+          assert unlock.overflow!='hidden' && unlock.rootOverflow!='hidden':'Scroll remains locked '+unlock
+          assert unlock.height>unlock.client:'Catalog has no scrollable content '+unlock
+          W.executeJavaScript("window.scrollTo({top:Math.min(600,document.scrollingElement.scrollHeight-document.scrollingElement.clientHeight),left:0,behavior:'instant'})",[])
+          def scroll=null
+          for(int attempt=0;attempt<5;attempt++){
+            scroll=W.executeJavaScript("const e=document.scrollingElement;return {y:e.scrollTop,w:document.documentElement.scrollWidth,clientW:document.documentElement.clientWidth,h:e.scrollHeight,clientH:e.clientHeight,bodyOverflow:getComputedStyle(document.body).overflowY}",[])
+            if(scroll.y>0)break
+            W.delay(1)
+          }
+          W.comment('Post-close scroll: '+scroll)
+          assert scroll.y>0 && scroll.w<=376 && scroll.clientW==375:'Mobile scroll failed '+scroll;W.takeScreenshot();cdp.invoke(d,'Emulation.clearDeviceMetricsOverride',[:]);break
         default: assert false:'Unknown TS15'
       }
       W.takeScreenshot()
