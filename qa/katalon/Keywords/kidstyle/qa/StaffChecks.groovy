@@ -25,7 +25,10 @@ class StaffChecks extends MarketingChecks {
   TestObject sr(String email){x("//table[contains(@class,'sm-table')]//tr[.//div[@class='sm-user-email' and normalize-space(.)='"+email+"']]")}
   TestObject sf(String label,String tag='input'){x("//div[contains(@class,'sm-modal-body')]//div[label[starts-with(normalize-space(.),'"+label+"')]]/"+tag)}
   void staffPage(){go('/admin/staff',ph('Tìm theo tên, email hoặc số điện thoại...'));visible(css('.sm-table tbody tr'))}
-  void findStaff(String email){staffPage();type(ph('Tìm theo tên, email hoặc số điện thoại...'),email);visible(sr(email))}
+  void oneStaff(String email){
+    visible(x("//table[contains(@class,'sm-table')]/tbody[count(tr)=1]/tr[.//div[@class='sm-user-email' and normalize-space(.)='"+email+"']]"))
+  }
+  void findStaff(String email){staffPage();type(ph('Tìm theo tên, email hoặc số điện thoại...'),email);oneStaff(email)}
   void editStaff(Map a){findStaff(a.email);click(x("//tr[.//div[@class='sm-user-email' and normalize-space(.)='"+a.email+"']]//button[@aria-label='Sửa nhân viên']"));visible(sf('Họ tên'))}
   void submitStaff(String label){click(x("//div[contains(@class,'sm-modal-footer')]//button[@type='submit']"));W.waitForElementNotPresent(css('.sm-modal-overlay'),30);W.verifyElementNotPresent(css('.sm-modal-overlay'),2)}
   void createStaff(Map a,String email=a.email,String name=a.name){
@@ -33,10 +36,11 @@ class StaffChecks extends MarketingChecks {
     String id=sql("SELECT Id FROM VaiTro WHERE MaVaiTro="+q(a.role)+";");W.selectOptionByValue(sf('Vai trò','select'),id,false)
   }
   void verifyStaff(Map a,boolean active=true){
-    findStaff(a.email);def el=W.findWebElement(sr(a.email),5);W.verifyEqual(el.findElement(By.cssSelector('.sm-user-name')).text,a.name)
-    assert el.findElement(By.cssSelector('.sm-badge.role')).text==sql("SELECT TenVaiTro FROM VaiTro WHERE MaVaiTro="+q(a.role)+";")
-    assert el.findElement(By.cssSelector('.sm-badge.'+(active?'active':'inactive')))!=null
-    assert el.findElements(By.cssSelector('.sm-badge.super')).isEmpty()
+    findStaff(a.email)
+    String roleName=sql("SELECT TenVaiTro FROM VaiTro WHERE MaVaiTro="+q(a.role)+";")
+    String row="//table[contains(@class,'sm-table')]/tbody[count(tr)=1]/tr[.//div[@class='sm-user-email' and normalize-space(.)='"+a.email+"']]"
+    visible(x(row+"[.//div[@class='sm-user-name' and normalize-space(.)='"+a.name+"']][.//span[contains(@class,'sm-badge role') and normalize-space(.)='"+roleName+"']][.//span[contains(@class,'sm-badge "+(active?'active':'inactive')+"')]][not(.//span[contains(@class,'sm-badge super')])]"))
+    assert sql("SELECT COUNT(*) FROM NhanVien n JOIN VaiTro v ON v.Id=n.VaiTroId WHERE n.Email="+q(a.email)+" AND n.HoTen="+q(a.name)+" AND v.MaVaiTro="+q(a.role)+" AND n.TrangThai="+(active?1:0)+" AND n.LaSuperAdmin=0;")=='1'
   }
   void staffLoginNew(Map a,boolean blocked=false){
     W.closeBrowser();W.openBrowser('');W.maximizeWindow();W.navigateToUrl(base+'/admin/login');visible(ph('Email quản trị'))
@@ -81,7 +85,7 @@ class StaffChecks extends MarketingChecks {
         case 5:
           a=staffFixture();editStaff(a);a.name=a.name+' sửa';a.phone='0912345678';type(sf('Họ tên'),a.name);type(sf('Số điện thoại'),a.phone);submitStaff('Cập nhật');verifyStaff(a);editStaff(a);W.verifyEqual(value(sf('Số điện thoại')),a.phone);break
         case 6:
-          a=staffFixture();findStaff(a.email);assert W.findWebElements(css('.sm-table tbody tr'),5).size()==1;type(ph('Tìm theo tên, email hoặc số điện thoại...'),a.name);visible(sr(a.email));assert W.findWebElements(css('.sm-table tbody tr'),5).size()==1;break
+          a=staffFixture();findStaff(a.email);type(ph('Tìm theo tên, email hoặc số điện thoại...'),a.name);oneStaff(a.email);break
         case 7:
           a=staffFixture();findStaff(a.email);click(x("//tr[.//div[@class='sm-user-email' and normalize-space(.)='"+a.email+"']]//button[@aria-label='Vô hiệu hóa nhân viên']"));click(x("//div[@role='dialog']//button[normalize-space(.)='Vô hiệu hóa']"));verifyStaff(a,false);staffLoginNew(a,true);break
         case 8:
@@ -101,7 +105,7 @@ class StaffChecks extends MarketingChecks {
         case 14:
           settingsPage();snap=snapshotGeneral();String old=value(setting('Email liên hệ'));type(setting('Email liên hệ'),'abc@');click(b('Lưu thông tin'));visible(css('.settings-flash.is-error'));assert W.getText(css('.settings-flash')).contains('Email liên hệ không hợp lệ');settingsPage();W.verifyEqual(value(setting('Email liên hệ')),old);assert snapshotGeneral()==snap;break
         case 15:
-          settingsPage();paymentTab();visible(cod());assert W.findWebElement(cod(),5).isSelected():'QA baseline COD must be enabled'
+          settingsPage();paymentTab();visible(x("//article[contains(@class,'settings-toggle-card') and .//h4[normalize-space(.)='COD']]//label[contains(@class,'settings-switch')]"));assert W.findWebElement(cod(),5).isSelected():'QA baseline COD must be enabled'
           p=prepareProduct();buyer=QaFixtures.account(newAccount());sql("INSERT INTO GioHang(NguoiDungId,SanPhamId,KichCo,MauSac,SoLuong) VALUES("+buyer.id+","+p.id+",'110','Trắng',1);")
           W.closeBrowser();W.openBrowser('');W.maximizeWindow();loginQA(buyer);W.navigateToUrl(base+'/checkout');visible(x("//label[.//input[@name='payment'] and contains(normalize-space(.),'COD')]"));assert W.findWebElement(x("//label[contains(normalize-space(.),'COD')]/input[@name='payment']"),5).isSelected();break
         default: assert false:'Unknown TS14'
