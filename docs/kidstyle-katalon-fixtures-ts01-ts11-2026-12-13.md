@@ -26,3 +26,8 @@ Versioned keyword snapshots under qa/katalon/Keywords/kidstyle/qa and two TS02 s
 ## TS11 optimized acceptance
 - Full TS11 20261213_132559: 6/6 PASS; completed ~13:28:40 ICT. Duration approximately 161s (2m41s). All review cases completed on one run with isolated SQL setup, no browser purchase/registration/stock receipt setup. Historical 20261213_130137 had 2 PASS and was interrupted after ~12 minutes. Do not calculate exact speedup from that incomplete run.
 - TS_Regression_Fixtures_01_10 started 13:29:05 ICT, execution 20261213_132905. 15 existing representative cases; final result pending. No full post-refactor regression of 118 cases yet.
+
+## Representative regression, 13:38 ICT
+- 20261213_132905: 12/15 PASS, 1 FAIL, 2 ERROR. TS03-05 failed because QA catalog has grown beyond one 8-row page. TS10-09/11 failed because fixture was inserted after coupon list was fetched, while same-route search reused old in-memory data. No production application bug inferred from these setup/assertion failures.
+- 69b098c: inspect all pages for category and status assertions, retain expected seed membership and excluded fixture checks. 9fa9dd8: reload coupon route after SQL fixture insert and assert new row before executing actual UI operation.
+- Retest TS_Regression_Fixtures_Retest 20261213_134042: 6 existing cases (03-05/06 and 10-09/10/11/12), running; full 118-case regression still pending. Historical results preserved.
