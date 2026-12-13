@@ -74,6 +74,7 @@ public class AuthController(
             var ok = await recaptcha.VerifyAsync(dto.RecaptchaToken, "forgot_password");
             if (!ok) return BadRequest(new { message = "Vui lòng thử lại." });
         }
+        if (!AuthService.IsValidEmail(dto.Email)) return BadRequest(new { message = "Email không hợp lệ" });
         await authService.RequestPasswordResetAsync(dto.Email);
         return Ok(new { message = "Nếu email tồn tại, link đặt lại mật khẩu đã được gửi." });
     }
