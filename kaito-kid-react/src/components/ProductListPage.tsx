@@ -60,7 +60,8 @@ export default function ProductListPage({
 
   const [products, setProducts] = useState<Product[]>([]);
   const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<PageSize>(() => {
@@ -123,6 +124,7 @@ export default function ProductListPage({
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
+    setLoadError(false);
 
     const priceRange = activePriceIdx !== null ? PRICE_BUCKETS[activePriceIdx] : null;
     // Đọc các filter từ URL (ngoài state đã quản lý) để link sâu /products?category=X hoạt động.
@@ -164,6 +166,7 @@ export default function ProductListPage({
       } else {
         setProducts([]);
         setTotal(0);
+        setLoadError(true);
       }
       setLoading(false);
     });
@@ -253,8 +256,8 @@ export default function ProductListPage({
             <PiFunnelBold style={{ marginRight: 6, verticalAlign: -2 }} />
             Bộ lọc {filterCount > 0 && `(${filterCount})`}
           </button>
-          <span style={{ fontSize: 13, color: '#475569' }}>
-            {loading ? 'Đang tải...' : <>Tìm thấy <strong style={{ color: '#0f172a' }}>{total}</strong> sản phẩm</>}
+          <span className="plp-total" role="status" style={{ fontSize: 13, color: '#475569' }}>
+            {loading ? 'Đang tải...' : loadError ? 'Không tải được sản phẩm' : <>Tìm thấy <strong style={{ color: '#0f172a' }}>{total}</strong> sản phẩm</>}
           </span>
         </div>
         <div className="plp-toolbar-actions" style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', minWidth: 0 }}>
@@ -282,6 +285,7 @@ export default function ProductListPage({
           <div className="plp-sort-controls" style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', minWidth: 0 }}>
             <PiSortAscendingBold style={{ color: '#64748b' }} />
             <select
+              aria-label="Sắp xếp sản phẩm"
               value={sort}
               onChange={(e) => { setParams(prev => { const next = new URLSearchParams(prev); next.set('sort', e.target.value); next.delete('page'); return next; }); setPage(1); }}
               style={{
@@ -293,6 +297,7 @@ export default function ProductListPage({
             </select>
             <span style={{ marginLeft: 12, color: '#64748b', fontSize: 13 }}>Hiển thị:</span>
             <select
+              aria-label="Số sản phẩm mỗi trang"
               value={pageSize}
               onChange={(e) => { setPageSize(Number(e.target.value) as PageSize); setPage(1); }}
               style={{
@@ -356,6 +361,7 @@ export default function ProductListPage({
                 {options.sizes.map((s) => (
                   <button
                     key={s}
+                    aria-pressed={activeSizes.has(s)}
                     onClick={() => toggleSet(activeSizes, s, setActiveSizes)}
                     style={{
                       padding: '6px 12px', minWidth: 42,
@@ -375,6 +381,7 @@ export default function ProductListPage({
                 {options.colors.map((c) => (
                   <button
                     key={c}
+                    aria-pressed={activeColors.has(c)}
                     onClick={() => toggleSet(activeColors, c, setActiveColors)}
                     style={{
                       padding: '4px 10px',
@@ -407,21 +414,21 @@ export default function ProductListPage({
         </aside>
 
         {/* MAIN */}
-        <main style={{ minWidth: 0 }}>
+        <main className="plp-results" aria-busy={loading} style={{ minWidth: 0 }}>
           {loading ? (
             <div className={viewMode === 'list' ? 'plp-list' : 'plp-grid'} style={{
               display: 'grid',
-              gridTemplateColumns: viewMode === 'list' ? '1fr' : `repeat(${gridColumns}, 1fr)`,
+              gridTemplateColumns: viewMode === 'list' ? '1fr' : `repeat(${gridColumns}, minmax(0, 1fr))`,
               gap: 16,
             }}>
               {Array.from({ length: 8 }).map((_, i) => (
                 <div key={i} className="pd-loading-shimmer" style={{ aspectRatio: '4/5', borderRadius: 8 }} />
               ))}
             </div>
-          ) : products.length > 0 ? (
+          ) : loadError ? (<p role="alert">Không tải được danh sách sản phẩm. Vui lòng tải lại trang.</p>) : products.length > 0 ? (
             <div className={viewMode === 'list' ? 'plp-list' : 'plp-grid'} style={{
               display: 'grid',
-              gridTemplateColumns: viewMode === 'list' ? '1fr' : `repeat(${gridColumns}, 1fr)`,
+              gridTemplateColumns: viewMode === 'list' ? '1fr' : `repeat(${gridColumns}, minmax(0, 1fr))`,
               gap: 16,
             }}>
               {viewMode === 'list'
@@ -450,6 +457,7 @@ export default function ProductListPage({
           {totalPages > 1 && (
             <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginTop: 32 }}>
               <button
+                aria-label="Trang trước"
                 onClick={() => setPage(Math.max(1, page - 1))}
                 disabled={page === 1}
                 style={pageBtn(page === 1)}
@@ -460,12 +468,14 @@ export default function ProductListPage({
                 return (
                   <button
                     key={pageNum}
+                    aria-current={pageNum === page ? 'page' : undefined}
                     onClick={() => setPage(pageNum)}
                     style={{ ...pageBtn(false), ...(pageNum === page ? { background: '#0f172a', color: '#fff', borderColor: '#0f172a' } : {}) }}
                   >{pageNum}</button>
                 );
               })}
               <button
+                aria-label="Trang sau"
                 onClick={() => setPage(Math.min(totalPages, page + 1))}
                 disabled={page === totalPages}
                 style={pageBtn(page === totalPages)}
