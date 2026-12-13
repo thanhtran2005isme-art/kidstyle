@@ -13,3 +13,8 @@ Windows source build: backend 0 errors, 22 warnings; frontend PASS with bundle-s
 New regression build attempts timed out while two UI suites were running (MSB4166). No PASS claimed for new regression tests.
 
 Full Chrome executions started 11:37 ICT: TS_10 20261213_113751; TS_11 20261213_113755. Pending final results. TC10-12 total-order comparison can be affected by concurrent TS11 setup; if it fails from concurrent new orders, verify old order snapshots or rerun alone. Retain all failure records.
+
+## Interrupted first execution and retest
+- TS10 20261213_113751 terminated 12:35:42 ICT: 5 PASS (01,04,06,07,08), 3 FAIL (02,03,05), 09 incomplete, 10–12 not run. Failures were navigation/search element errors after coupon operations.
+- TS11 20261213_113755 terminated at same time: 0 PASS, 3 FAIL (01 receipt list missing after setup, 02 inventory table not visible, 03 order status shipping instead of completed), 04 incomplete, 05–06 not run. No target review assertions reached in those failures.
+- Website/gateway health HTTP 200 after interruption. New Katalon MarketingChecks extends OrderChecks with longer conditional UI waits, read-only navigation retry and persisted order status verification. CouponChecks clears search on same route rather than repeated navigation, verifies data after reload, checks modal closed. ReviewChecks waits longer, verifies public reply using actual markup. Original reports retained. Retest seven remaining coupon cases in TS_10_Coupons_Retest, execution 20261213_123941. TS11 to be executed separately to avoid concurrent browser load. New regression tests still not confirmed because previous MSBuild timed out.
