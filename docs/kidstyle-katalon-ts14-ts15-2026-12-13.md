@@ -20,3 +20,9 @@ Windows pulled 8510feb, frontend build PASS (bundle warning), backend rebuilt an
 ## Collection launch issue
 - Collection 20261213_143948 remained PREPARING/PENDING with no browser or execution log. Stop request accepted, but status still PENDING at last check; no test result claimed.
 - Created ordinary sequential suite TS_14_15_Sequential_Retest (14 original case IDs: six TS14 errors followed by all eight TS15) and submitted Chrome run 20261213_144420. No new PASS results until reports complete. This is an execution workaround, not new test cases or a product fix.
+
+## Second acceptance and final targeted retest
+- 20261213_144420 completed 14:48:21 ICT: 12/14 PASS, 2 ERROR, 0 FAIL, duration 240.514s. TS14-05/06/07/08/15 PASS; TS15-01 through 07 PASS. TS14-02 created and persisted staff, but read the dashboard sidebar name before rendering. TS15-08 stopped at a class-identity assertion for the Katalon CChromeDriver (not a mobile UI failure).
+- Consolidated TS14 15/16 PASS, TS15 7/8 PASS; total 155/280 accepted PASS, 1 conditional BLOCKED, 2 ERROR, 122 not authored.
+- f3578e5: wait for the exact authenticated staff name. 4d4d3c7: verified actual CChromeDriver extends ChromeDriver using local javap; invoke executeCdpCommand through the actual runtime class, preserving 375x720 viewport assertions and menu checks.
+- Final targeted suite TS_14_15_Final_Retest 20261213_150059 started at 15:00:59 ICT, original IDs TC14-02 and TC15-08. Pending final report.
