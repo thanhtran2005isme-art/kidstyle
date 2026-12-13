@@ -50,7 +50,11 @@ function getStatusFilter(value: string | null): StatusFilter {
 }
 
 function getOrderDateKey(order: OrderDTO) {
-  return order.createdAt?.split('T')[0] || '';
+  if (!order.createdAt) return '';
+  const raw = order.createdAt;
+  const utc = /(?:Z|[+-]\d{2}:\d{2})$/i.test(raw) ? raw : raw + 'Z';
+  const date = new Date(utc);
+  return Number.isNaN(date.getTime()) ? '' : formatInputDate(date);
 }
 
 function matchesStatusFilter(order: OrderDTO, filter: StatusFilter) {
