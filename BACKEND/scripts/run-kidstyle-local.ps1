@@ -1,6 +1,6 @@
 # Start only the KidStyle local development stack. Ctrl+C stops owned processes.
 [CmdletBinding()]
-param()
+param([switch]$RequireRegistrationOtp)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $frontend = Join-Path $root 'kaito-kid-react'
@@ -32,6 +32,9 @@ New-Item -ItemType Directory -Path $logDir | Out-Null
 Write-Host "Logs: $logDir"
 Push-Location $root
 try {
+    $env:Auth__RequireOtpForRegister = $RequireRegistrationOtp.IsPresent.ToString().ToLowerInvariant()
+    $env:VITE_REQUIRE_OTP_REGISTER = $env:Auth__RequireOtpForRegister
+    Write-Host "Registration OTP: $env:VITE_REQUIRE_OTP_REGISTER"
     & dotnet build BACKEND/BACKEND.slnx
     if ($LASTEXITCODE -ne 0) { throw 'Backend build failed.' }
     Push-Location $frontend
