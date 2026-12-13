@@ -1,3 +1,4 @@
+import AdminPageDialog from '../components/admin/AdminPageDialog';
 import { useEffect, useMemo, useState } from 'react';
 import { useAdminUi } from '../components/admin/AdminUiProvider';
 import { formatCurrency } from '../utils/format';
@@ -497,7 +498,7 @@ export default function AdminCoupons() {
       </div>
 
       {showForm ? (
-        <div className="modal active" onClick={closeForm}>
+        <AdminPageDialog onClose={closeForm} label={editId ? "Cập nhật coupon" : "Thêm mã giảm giá"}>
           <div className="modal-dialog marketing-modal" onClick={(event) => event.stopPropagation()}>
             <div className="modal-content">
               <div className="modal-header">
@@ -684,7 +685,7 @@ export default function AdminCoupons() {
               </div>
             </div>
           </div>
-        </div>
+        </AdminPageDialog>
       ) : null}
     </div>
   );
