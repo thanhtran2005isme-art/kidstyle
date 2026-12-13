@@ -47,34 +47,55 @@ const STATUS_NAME_MAP: Record<string, string> = {
 };
 
 export default function AdminReports() {
-  const [period, setPeriod] = useState<ReportPeriod>('month');
+  const [period, setPeriod] = useState<ReportPeriod | 'custom'>('month');
+  const localDate = (d: Date) => [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+  const [dateFrom, setDateFrom] = useState(localDate(new Date()));
+  const [dateTo, setDateTo] = useState(localDate(new Date()));
+  const [appliedRange, setAppliedRange] = useState({ from: dateFrom, to: dateTo });
+  const [rangeError, setRangeError] = useState('');
+  const [loadError, setLoadError] = useState('');
   const [loading, setLoading] = useState(true);
   const [revenueData, setRevenueData] = useState<RevenueDataPoint[]>([]);
   const [topProducts, setTopProducts] = useState<TopProductItem[]>([]);
   const [orderStats, setOrderStats] = useState<OrderStatItem[]>([]);
 
-  const loadReports = async (selectedPeriod: ReportPeriod) => {
-    setLoading(true);
-    const daysMap: Record<ReportPeriod, number> = {
-      today: 1, week: 7, month: 30, quarter: 90, year: 365,
-    };
-    const days = daysMap[selectedPeriod] || 30;
-
-    const [revResult, topResult, statsResult] = await Promise.all([
-      reportApi.getRevenue(days),
-      reportApi.getTopProducts(10, days),
-      reportApi.getOrderStats(days),
-    ]);
-
-    if (revResult.success && revResult.data) setRevenueData(revResult.data);
-    if (topResult.success && topResult.data) setTopProducts(topResult.data);
-    if (statsResult.success && statsResult.data) setOrderStats(statsResult.data);
-    setLoading(false);
-  };
-
   useEffect(() => {
-    void loadReports(period);
-  }, [period]);
+    let active = true;
+    const loadReports = async () => {
+      setLoading(true);
+      setLoadError('');
+      const now = new Date();
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const end = new Date(start);
+      end.setDate(end.getDate() + 1);
+      if (period === 'custom') {
+        const first = new Date(appliedRange.from + 'T00:00:00');
+        const last = new Date(appliedRange.to + 'T00:00:00');
+        start.setTime(first.getTime()); end.setTime(last.getTime()); end.setDate(end.getDate()+1);
+      } else if (period === 'year') {
+        start.setMonth(0, 1);
+      } else {
+        const days = { today: 1, week: 7, month: 30, quarter: 90 }[period];
+        start.setDate(start.getDate() - (days - 1));
+      }
+      const range = { from: start.toISOString(), to: end.toISOString() };
+      const [revResult, topResult, statsResult] = await Promise.all([
+        reportApi.getRevenue(undefined, range),
+        reportApi.getTopProducts(500, undefined, range),
+        reportApi.getOrderStats(undefined, range),
+      ]);
+      if (!active) return;
+      if (!revResult.success || !topResult.success || !statsResult.success) {
+        setRevenueData([]); setTopProducts([]); setOrderStats([]);
+        setLoadError('Không thể tải báo cáo. Vui lòng thử lại.');
+      } else {
+        setRevenueData(revResult.data || []); setTopProducts(topResult.data || []); setOrderStats(statsResult.data || []);
+      }
+      setLoading(false);
+    };
+    void loadReports().catch(() => { if (active) { setLoadError('Không thể tải báo cáo.'); setLoading(false); } });
+    return () => { active = false; };
+  }, [period, appliedRange]);
 
   // Derived data for charts
   const totalRevenue = revenueData.reduce((sum, d) => sum + d.revenue, 0);
@@ -96,15 +117,15 @@ export default function AdminReports() {
     productId: p.id,
     name: p.tenSanPham,
     quantity: p.soLuongDaBan,
-    revenue: p.soLuongDaBan * p.gia,
+    revenue: p.doanhThu,
     share: 0,
   }));
 
   // Snapshot-like object for UI compatibility
   const snapshot = {
     revenue: totalRevenue,
-    orderCount: totalOrders,
-    itemsSold: totalOrders, // Số đơn trong kỳ (không phải tổng lịch sử bán)
+    orderCount: orderStats.reduce((sum, s) => sum + s.count, 0),
+    itemsSold: revenueData.reduce((sum, d) => sum + d.itemsSold, 0),
     newCustomers: 0,
     averageOrderValue,
     revenueChange: { value: 0, direction: 'neutral' as 'up' | 'down' | 'neutral' },
@@ -115,10 +136,10 @@ export default function AdminReports() {
     statusData,
     topProducts: topProductsChart,
     categoryData: [] as Array<{ category: string; quantity: number; revenue: number; share: number }>,
-    currentOrders: { length: totalOrders },
+    currentOrders: { length: orderStats.reduce((sum, s) => sum + s.count, 0) },
   };
 
-  const activePeriod = PERIOD_OPTIONS.find((option) => option.value === period) || PERIOD_OPTIONS[2];
+  const activePeriod = period === 'custom' ? { label: 'Khoảng ngày tùy chọn', description: appliedRange.from + ' – ' + appliedRange.to } : PERIOD_OPTIONS.find((option) => option.value === period) || PERIOD_OPTIONS[2];
   const hasRevenueData = snapshot.revenueSeries.some((point) => point.revenue > 0);
   const hasStatusData = snapshot.statusData.some((point) => point.value > 0);
   const hasTopProducts = snapshot.topProducts.length > 0;
@@ -185,10 +206,11 @@ export default function AdminReports() {
             <p>{activePeriod.description}</p>
           </div>
           <div className="reports-hero-actions">
-            <select className="reports-period-select" value={period} onChange={(event) => setPeriod(event.target.value as ReportPeriod)}>
+            <select className="reports-period-select" value={period} onChange={(event) => { setRangeError(''); setPeriod(event.target.value as ReportPeriod | 'custom'); }}>
               {PERIOD_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>{option.label}</option>
               ))}
+              <option value="custom">Tùy chọn khoảng ngày</option>
             </select>
             <button className="reports-export-btn" onClick={exportReport}>
               <AdminIcon name="fa-download" />
@@ -197,7 +219,18 @@ export default function AdminReports() {
           </div>
         </div>
 
-        <div className="reports-hero-grid">
+        {period === 'custom' && <div className="reports-date-range" style={{ display:'flex', flexWrap:'wrap', alignItems:'end', gap:12, margin:'12px 0' }}>
+          <label>Từ ngày <input aria-label="Từ ngày" type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)} /></label>
+          <label>Đến ngày <input aria-label="Đến ngày" type="date" value={dateTo} onChange={e => setDateTo(e.target.value)} /></label>
+          <button type="button" className="reports-export-btn" onClick={() => {
+            if (!dateFrom || !dateTo || dateFrom > dateTo) { setRangeError('Khoảng ngày không hợp lệ: Từ ngày phải trước hoặc bằng Đến ngày.'); return; }
+            setRangeError(''); setAppliedRange({ from: dateFrom, to: dateTo });
+          }}>Áp dụng</button>
+        </div>}
+        {rangeError && <p role="alert" className="reports-range-error">{rangeError}</p>}
+        {loadError && <p role="alert" className="reports-load-error">{loadError}</p>}
+        {loading && <p role="status" className="reports-loading">Đang tải báo cáo...</p>}
+        <div className="reports-hero-grid" aria-busy={loading}>
           <article className="reports-focus-card">
             <h2>{activePeriod.label}</h2>
             <div className="reports-focus-stats">
@@ -310,6 +343,11 @@ export default function AdminReports() {
       </section>
 
       <section className="reports-table-grid">
+        <article className="reports-table-panel reports-status-detail">
+          <div className="reports-panel-head"><h3>Chi tiết trạng thái đơn hàng</h3></div>
+          <table className="data-table"><thead><tr><th>Trạng thái</th><th>Số đơn</th></tr></thead>
+          <tbody>{Object.entries(STATUS_NAME_MAP).map(([status, label]) => <tr key={status} data-status={status}><td>{label}</td><td>{orderStats.find(s => s.status === status)?.count || 0}</td></tr>)}</tbody></table>
+        </article>
         <article className="reports-table-panel">
           <div className="reports-panel-head">
             <div><h3>Top sản phẩm bán chạy</h3><p>Danh sách chi tiết để bám sát nhóm SKU đang kéo doanh thu.</p></div>
