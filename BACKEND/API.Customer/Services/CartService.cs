@@ -30,7 +30,7 @@ public class CartService(CustomerDbContext db) : ICartService
                 v.Color == c.Color);
 
             var available = matchedVariant != null
-                ? Math.Max(0, matchedVariant.Stock - matchedVariant.Reserved)
+                ? Math.Max(0, matchedVariant.Stock - matchedVariant.Reserved + c.Quantity)
                 : c.Product.Stock; // Fallback dùng stock SanPham
 
             return new CartItemDTO
@@ -117,7 +117,7 @@ public class CartService(CustomerDbContext db) : ICartService
 
         await db.SaveChangesAsync();
 
-        var availableAfter = variant != null ? Math.Max(0, variant.Stock - variant.Reserved) : product.Stock;
+        var availableAfter = variant != null ? Math.Max(0, variant.Stock - variant.Reserved + existing.Quantity) : product.Stock;
         return new CartItemDTO
         {
             Id = existing.Id,
@@ -168,7 +168,7 @@ public class CartService(CustomerDbContext db) : ICartService
         item.ReservedUntil = DateTime.UtcNow.AddMinutes(ReservationMinutes);
         await db.SaveChangesAsync();
 
-        var availableAfter = variant != null ? Math.Max(0, variant.Stock - variant.Reserved) : item.Product.Stock;
+        var availableAfter = variant != null ? Math.Max(0, variant.Stock - variant.Reserved + item.Quantity) : item.Product.Stock;
         return new CartItemDTO
         {
             Id = item.Id,
