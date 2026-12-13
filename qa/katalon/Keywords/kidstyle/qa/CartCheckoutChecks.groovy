@@ -25,8 +25,8 @@ class CartCheckoutChecks extends DetailChecks {
     W.verifyEqual(value(qty()),v.qty.toString());click(css('.pd-actions .pd-add-cart'))
     visible(x("//*[not(*) and contains(normalize-space(.),'Đã thêm "+v.qty+" sản phẩm vào giỏ')]"))
   }
-  TestObject cartRow(Map v){x("//div[contains(concat(' ',normalize-space(@class),' '),' ivy-cart-item ') and .//a[contains(@class,'ivy-item-name') and @href='/product/"+v.id+"'] and .//p[contains(@class,'ivy-item-variant') and contains(.,'Màu: "+v.color+"') and contains(.,'Size: "+v.size+"')]]")}
-  String rowPath(Map v){cartRow(v).getProperties().find{it.name=='xpath'}.value}
+  TestObject cartRow(Map v){x(rowPath(v))}
+  String rowPath(Map v){"//div[contains(concat(' ',normalize-space(@class),' '),' ivy-cart-item ') and .//a[contains(@class,'ivy-item-name') and @href='/product/"+v.id+"'] and .//p[contains(@class,'ivy-item-variant') and contains(.,'Màu: "+v.color+"') and contains(.,'Size: "+v.size+"')]]"}
   void cartPage(){go('/cart',css('.ivy-cart-page'))}
   List dbCart(Map a){sql("SELECT SanPhamId,KichCo,MauSac,SoLuong FROM GioHang WHERE NguoiDungId="+a.id+" ORDER BY SanPhamId,KichCo,MauSac;").readLines().findAll{it}.collect{line->def f=line.split('\t');[id:f[0].toLong(),size:f[1],color:f[2],qty:f[3].toInteger()]}}
   void verifyCart(Map a,List items){
@@ -117,7 +117,7 @@ class CartCheckoutChecks extends DetailChecks {
   void validPromo(String code,long discount){applyPromo(code);visible(css('.ivy-promo-applied'));assert W.getText(css('.ivy-promo-applied')).contains(code);assert summary('Giảm giá '+code)==discount}
   void invalidPromo(String code,String error,List items){applyPromo(code);visible(x("//div[contains(@class,'ivy-error') and contains(normalize-space(.),'"+error+"')]"));W.verifyElementNotPresent(css('.ivy-promo-applied'),1);assertCheckout(items,30000L)}
   String createPromo(int tc){
-    String code='QA-FX-TS21-'+nonce();QaFixtures.coupon(code,'percent',10,tc==12?200000:100000,tc==14?1:100)
+    String code='QA-RUN-TS21-'+nonce();QaFixtures.coupon(code,'percent',10,tc==12?200000:100000,tc==14?1:100)
     if(tc==11)sql("UPDATE MaGiamGia SET NgayBatDau=UTC_TIMESTAMP()-INTERVAL 2 DAY,NgayKetThuc=UTC_TIMESTAMP()-INTERVAL 1 DAY WHERE MaCoupon="+q(code)+";")
     if(tc==14)sql("UPDATE MaGiamGia SET DaSuDung=1 WHERE MaCoupon="+q(code)+";")
     code
@@ -193,7 +193,7 @@ class CartCheckoutChecks extends DetailChecks {
       if(!orderTest){assert orderCount(a)==0;assert actualStock(id,'110',white)==stockBefore;assert used()==usedBefore}
       W.takeScreenshot()
     }finally{
-      try{cleanupAccount(a);cleanupAccount(other);if(coupon){assert coupon.startsWith('QA-FX-TS21-');sql("UPDATE MaGiamGia SET TrangThai=0 WHERE MaCoupon="+q(coupon)+";")};QaFixtures.hide(product)}finally{W.closeBrowser()}
+      try{cleanupAccount(a);cleanupAccount(other);if(coupon){assert coupon.startsWith('QA-RUN-TS21-');sql("UPDATE MaGiamGia SET TrangThai=0 WHERE MaCoupon="+q(coupon)+";")};QaFixtures.hide(product)}finally{W.closeBrowser()}
     }
   }
 }
