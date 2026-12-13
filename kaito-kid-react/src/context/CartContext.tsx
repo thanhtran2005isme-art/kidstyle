@@ -81,8 +81,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (qty < 1) return;
     const result = await cartApi.updateQuantity(cartItemId, qty);
     if (result.success) {
-      // Cập nhật local ngay để UI mượt
-      setCart((prev) => prev.map((item) => item.id === cartItemId ? { ...item, quantity: qty } : item));
+      await refreshCart();
     }
   };
 
