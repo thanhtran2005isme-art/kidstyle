@@ -1,0 +1,4167 @@
+{
+  "info": {
+    "_postman_id": "735f6e97-c5b1-4944-8833-4396e039acdc",
+    "name": "KidStyle_API_Testing",
+    "description": "120 ca / 10 nhóm. Chỉ QA localhost. Runtime fixtures: qa/postman runner. Không chứa credentials/JWT. Chưa nghiệm thu.",
+    "schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "id": "4989156a-c434-4ee3-bd0c-b43f8dfd8d2e",
+      "name": "API_01 - Xác thực",
+      "item": [
+        {
+          "id": "d37e78fd-e4c2-4c28-9839-13969870b0be",
+          "name": "TC-API-01-01 Đăng nhập khách hàng",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"{{customer_email}}\",\n  \"password\": \"{{customer_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "8d7fbb4a-b3b5-47ff-ac9e-c53c84bf8ee7",
+          "name": "TC-API-01-02 Đăng nhập Admin",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/staff/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "staff",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "7b46768f-1ab9-4db2-869b-b26ee7438779",
+          "name": "TC-API-01-03 Thiếu thông tin đăng nhập",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"\",\n  \"password\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "f66426f4-f024-4aa1-866b-99d6e35ea68d",
+          "name": "TC-API-01-04 Tài khoản không tồn tại",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"qa-postman-not-found-999@kidstyle.test\",\n  \"password\": \"Invalid-QA-999\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "0b9d7cfe-bdb9-4579-978d-c20ff060376c",
+          "name": "TC-API-01-05 Đăng ký Thiếu tên",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"qa-invalid@kidstyle.test\",\n  \"password\": \"QA-Test!123\",\n  \"phone\": \"0900000001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "9e2c1d34-a351-4aaa-b3da-725dc390dbb6",
+          "name": "TC-API-01-06 Đăng ký Email sai",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"QA Invalid\",\n  \"email\": \"not-email\",\n  \"password\": \"QA-Test!123\",\n  \"phone\": \"0900000001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "7ec06599-0ef0-4b62-bba5-fd6f8e1cdd81",
+          "name": "TC-API-01-07 Đăng ký Mật khẩu ngắn",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"QA Invalid\",\n  \"email\": \"qa-invalid@kidstyle.test\",\n  \"password\": \"123\",\n  \"phone\": \"0900000001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "e1305322-35f6-4a47-8c75-ca9438593867",
+          "name": "TC-API-01-08 Đăng ký Điện thoại sai",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"QA Invalid\",\n  \"email\": \"qa-invalid@kidstyle.test\",\n  \"password\": \"QA-Test!123\",\n  \"phone\": \"abc\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "3e09cfe2-a2fc-4c06-a87a-e5a2babffecd",
+          "name": "TC-API-01-09 Hồ sơ đúng tài khoản",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "2a1df042-d837-4adf-87ce-690317c01f47",
+          "name": "TC-API-01-10 Hồ sơ không JWT",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "8ef218a1-ba9f-44d7-9118-577a941149f3",
+          "name": "TC-API-01-11 JWT sai",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{invalid_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "77f81275-cf5f-4eb0-b5fd-d5ab78349f3d",
+          "name": "TC-API-01-12 Refresh JWT",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/refresh",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "refresh"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "4f8b1a2c-81b7-42c1-809b-a40262536da5",
+          "name": "TC-API-01-13 Refresh sai",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/refresh",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "refresh"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"invalid-refresh-token\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-API-01-14 OTP đăng ký sai",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Postman QA {{run_id}}\",\"email\":\"{{registration_email}}\",\"phone\":\"{{registration_phone}}\",\"password\":\"{{registration_password}}\",\"otpCode\":\"000000\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-01-15 Đăng ký đúng OTP",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Postman QA {{run_id}}\",\"email\":\"{{registration_email}}\",\"phone\":\"{{registration_phone}}\",\"password\":\"{{registration_password}}\",\"otpCode\":\"{{registration_otp}}\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "96ab2bcb-c4cd-4b93-b10c-5fa1c64f4ce8",
+      "name": "API_02 - Sản phẩm Admin",
+      "item": [
+        {
+          "id": "4ffeff07-7325-46d9-845f-d3caeeff2a05",
+          "name": "TC-API-02-01 Danh sách sản phẩm",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products?page=1&pageSize=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "c8843bf2-38a6-4fa6-bb43-c8806d1ecc98",
+          "name": "TC-API-02-02 Không JWT",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "295630d7-3f9a-4a23-b747-ce1a36032d8f",
+          "name": "TC-API-02-03 Khách gọi Admin",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "8920a7d4-43a2-4972-9a38-3a32b72db80f",
+          "name": "TC-API-02-04 ID không tồn tại",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products/999999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products",
+                "999999999"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-02-05 Tạo sản phẩm QA",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tenSanPham\":\"QA PM CRUD {{run_id}}\",\"maSanPham\":\"QA-FX-PM-{{run_id}}-CRUD\",\"slug\":\"qa-pm-{{run_id}}-crud\",\"danhMucId\":{{fixture_category_id}},\"danhMuc\":\"Áo bé trai\",\"gioiTinh\":\"Tre em\",\"gia\":129000,\"tonKho\":0,\"trangThai\":\"draft\",\"hinhAnh\":\"/images/qa/shirt.svg\",\"moTaChiTiet\":\"Postman QA\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-02-06 Đọc sản phẩm vừa tạo",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products/{{crud_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products",
+                "{{crud_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-02-07 Trùng SKU",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tenSanPham\":\"QA PM CRUD {{run_id}}\",\"maSanPham\":\"QA-FX-PM-{{run_id}}-CRUD\",\"slug\":\"qa-pm-{{run_id}}-duplicate\",\"danhMucId\":{{fixture_category_id}},\"danhMuc\":\"Áo bé trai\",\"gioiTinh\":\"Tre em\",\"gia\":129000,\"tonKho\":0,\"trangThai\":\"draft\",\"hinhAnh\":\"/images/qa/shirt.svg\",\"moTaChiTiet\":\"Postman QA\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-02-08 Giá âm",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tenSanPham\":\"QA PM CRUD {{run_id}}\",\"maSanPham\":\"QA-FX-PM-{{run_id}}-NEG\",\"slug\":\"qa-pm-{{run_id}}-neg\",\"danhMucId\":{{fixture_category_id}},\"danhMuc\":\"Áo bé trai\",\"gioiTinh\":\"Tre em\",\"gia\":-1,\"tonKho\":0,\"trangThai\":\"draft\",\"hinhAnh\":\"/images/qa/shirt.svg\",\"moTaChiTiet\":\"Postman QA\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-02-09 Sản phẩm người lớn",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tenSanPham\":\"QA PM CRUD {{run_id}}\",\"maSanPham\":\"QA-FX-PM-{{run_id}}-ADULT\",\"slug\":\"qa-pm-{{run_id}}-adult\",\"danhMucId\":{{fixture_category_id}},\"danhMuc\":\"Áo bé trai\",\"gioiTinh\":\"Nam\",\"gia\":129000,\"tonKho\":0,\"trangThai\":\"draft\",\"hinhAnh\":\"/images/qa/shirt.svg\",\"moTaChiTiet\":\"Postman QA\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-02-10 Thiếu tên",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tenSanPham\":\"\",\"maSanPham\":\"QA-FX-PM-{{run_id}}-NONAME\",\"slug\":\"qa-pm-{{run_id}}-noname\",\"danhMucId\":{{fixture_category_id}},\"danhMuc\":\"Áo bé trai\",\"gioiTinh\":\"Tre em\",\"gia\":129000,\"tonKho\":0,\"trangThai\":\"draft\",\"hinhAnh\":\"/images/qa/shirt.svg\",\"moTaChiTiet\":\"Postman QA\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-02-11 Thiếu SKU",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tenSanPham\":\"QA PM CRUD {{run_id}}\",\"maSanPham\":\"\",\"slug\":\"qa-pm-{{run_id}}-nosku\",\"danhMucId\":{{fixture_category_id}},\"danhMuc\":\"Áo bé trai\",\"gioiTinh\":\"Tre em\",\"gia\":129000,\"tonKho\":0,\"trangThai\":\"draft\",\"hinhAnh\":\"/images/qa/shirt.svg\",\"moTaChiTiet\":\"Postman QA\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-02-12 Giá giảm không hợp lệ",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tenSanPham\":\"QA PM CRUD {{run_id}}\",\"maSanPham\":\"QA-FX-PM-{{run_id}}-SALE\",\"slug\":\"qa-pm-{{run_id}}-sale\",\"danhMucId\":{{fixture_category_id}},\"danhMuc\":\"Áo bé trai\",\"gioiTinh\":\"Tre em\",\"gia\":129000,\"tonKho\":0,\"trangThai\":\"draft\",\"hinhAnh\":\"/images/qa/shirt.svg\",\"moTaChiTiet\":\"Postman QA\",\"giaCu\":100000}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-02-13 Cập nhật sản phẩm QA",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products/{{crud_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products",
+                "{{crud_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tenSanPham\":\"QA PM Edited {{run_id}}\",\"maSanPham\":\"QA-FX-PM-{{run_id}}-CRUD\",\"slug\":\"qa-pm-{{run_id}}-crud\",\"danhMucId\":{{fixture_category_id}},\"danhMuc\":\"Áo bé trai\",\"gioiTinh\":\"Tre em\",\"gia\":139000,\"tonKho\":0,\"trangThai\":\"draft\",\"hinhAnh\":\"/images/qa/shirt.svg\",\"moTaChiTiet\":\"Postman QA\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-02-14 Xóa sản phẩm QA",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products/{{crud_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products",
+                "{{crud_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-02-15 Không tồn tại sau xóa",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/products/{{crud_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "products",
+                "{{crud_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e3ca399f-3861-44a3-96f9-26569e6594b2",
+      "name": "API_03 - Danh mục",
+      "item": [
+        {
+          "id": "be4bc2c4-56c9-4bca-87c2-a3d0cf6ade25",
+          "name": "TC-API-03-01 Danh sách danh mục",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "categories"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "e53c1c9a-e2e2-4f5b-9d9e-3f9042a08f08",
+          "name": "TC-API-03-02 Không JWT",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "categories"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ae1b8240-c2af-4873-a5c8-50042af09201",
+          "name": "TC-API-03-03 Khách gọi Admin",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "categories"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-03-04 Tạo danh mục QA",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/admin/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "categories"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tenDanhMuc\":\"QA PM {{run_id}}\",\"slug\":\"qa-pm-{{run_id}}\",\"gioiTinh\":\"treem\",\"thuTu\":999,\"trangThai\":true}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-03-05 Cập nhật danh mục QA",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/categories/{{category_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "categories",
+                "{{category_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tenDanhMuc\":\"QA PM Edited {{run_id}}\",\"slug\":\"qa-pm-{{run_id}}\",\"gioiTinh\":\"treem\",\"thuTu\":999,\"trangThai\":true}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-03-06 Tạo danh mục con",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/admin/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "categories"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tenDanhMuc\":\"QA PM Child {{run_id}}\",\"slug\":\"qa-pm-{{run_id}}-child\",\"gioiTinh\":\"treem\",\"thuTu\":999,\"trangThai\":true,\"danhMucChaId\":{{category_id}}}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-03-07 Không xóa cha còn con",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/admin/categories/{{category_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "categories",
+                "{{category_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-03-08 Xóa danh mục con",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/admin/categories/{{child_category_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "categories",
+                "{{child_category_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e3e8a8f9-cc4f-4845-94db-845979f4eeee",
+      "name": "API_04 - Tồn kho và biến thể",
+      "item": [
+        {
+          "id": "1aa3d8ca-6cfc-4fa5-98a2-3a199858a6c1",
+          "name": "TC-API-04-01 Danh sách tồn kho",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/inventory",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "inventory"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "4ec89934-280c-4c38-8995-01deb4cb7161",
+          "name": "TC-API-04-02 Lịch sử tồn kho",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/inventory/history?page=1&pageSize=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "inventory",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "bc5fe821-a785-439e-bb2e-a0ded870b7bb",
+          "name": "TC-API-04-03 Tồn biến thể",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/products/{{seed_product_id}}/variants",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{seed_product_id}}",
+                "variants"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b7563c98-f16c-4f4a-b198-0a5da30bbd30",
+          "name": "TC-API-04-04 Không JWT",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/inventory",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "inventory"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-04-05 Danh sách biến thể QA",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/variant-stock?sanPhamId={{fixture_product_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "variant-stock"
+              ],
+              "query": [
+                {
+                  "key": "sanPhamId",
+                  "value": "{{fixture_product_id}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-04-06 Đối soát tổng tồn ban đầu",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/variant-stock/by-product/{{fixture_product_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "variant-stock",
+                "by-product",
+                "{{fixture_product_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-04-07 Tồn biến thể âm",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/variant-stock/{{variant_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "variant-stock",
+                "{{variant_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"soLuong\":-1,\"loaiThayDoi\":\"set\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-04-08 Loại điều chỉnh sai",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/variant-stock/{{variant_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "variant-stock",
+                "{{variant_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"soLuong\":1,\"loaiThayDoi\":\"invalid\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-04-09 Điều chỉnh tồn về 10",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/variant-stock/{{variant_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "variant-stock",
+                "{{variant_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"soLuong\":10,\"loaiThayDoi\":\"set\",\"lyDo\":\"QA Postman\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-04-10 Xuất vượt tồn",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/variant-stock/{{variant_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "variant-stock",
+                "{{variant_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"soLuong\":999999,\"loaiThayDoi\":\"export\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-04-11 Nhập thêm 2 biến thể",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/variant-stock/{{variant_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "variant-stock",
+                "{{variant_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"soLuong\":2,\"loaiThayDoi\":\"import\",\"lyDo\":\"QA Postman\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-04-12 Đối soát tồn sau điều chỉnh",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/variant-stock/by-product/{{fixture_product_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "variant-stock",
+                "by-product",
+                "{{fixture_product_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b16ca096-11d8-4e96-a1ba-a972c8053fba",
+      "name": "API_05 - Khách hàng Admin",
+      "item": [
+        {
+          "id": "06f71c04-fb8c-409f-abc8-4b979a190801",
+          "name": "TC-API-05-01 Danh sách khách hàng",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/customers?page=1&pageSize=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "f34287c2-5935-489c-878a-66166a4ee41d",
+          "name": "TC-API-05-02 ID không tồn tại",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/customers/999999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "customers",
+                "999999999"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "3236d8b1-46d3-454a-9ce8-d5d1d1ef2314",
+          "name": "TC-API-05-03 Khách gọi Admin",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/customers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "customers"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-05-04 Chi tiết khách QA",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/customers/{{other_customer_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "customers",
+                "{{other_customer_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-05-05 Khóa khách QA",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/customers/{{other_customer_id}}/toggle-status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "customers",
+                "{{other_customer_id}}",
+                "toggle-status"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-05-06 Khách bị khóa không đăng nhập",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identifier\":\"{{other_email}}\",\"password\":\"{{other_password}}\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-05-07 Mở khóa khách QA",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/customers/{{other_customer_id}}/toggle-status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "customers",
+                "{{other_customer_id}}",
+                "toggle-status"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-05-08 Đăng nhập sau mở khóa",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identifier\":\"{{other_email}}\",\"password\":\"{{other_password}}\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "15cae4f7-4c04-477d-8a06-950521155223",
+      "name": "API_06 - Tìm kiếm và lọc",
+      "item": [
+        {
+          "id": "62b29a0d-28ef-4f62-8708-214b7ac91b6d",
+          "name": "TC-API-06-01 Sản phẩm trẻ em",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/products?page=1&pageSize=12",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "12"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "353452ea-cf59-44df-bfaa-67306bad93e0",
+          "name": "TC-API-06-02 Tìm tên có dấu",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/products?search=%C3%81o%20thun%20cotton%20b%C3%A9%20trai",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Áo thun cotton bé trai"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "c9f1c76c-71f0-4ca1-a11a-d647aa3ec72f",
+          "name": "TC-API-06-03 Không có kết quả",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/products?search=QA-NOT-FOUND-999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "QA-NOT-FOUND-999"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "22e58877-0b81-4520-911e-2a8eaaacdc98",
+          "name": "TC-API-06-04 Lọc giá",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/products?maxPrice=200000&pageSize=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "maxPrice",
+                  "value": "200000"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "100"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "3bec440d-0325-476d-9ca6-5b86a4589181",
+          "name": "TC-API-06-05 Sắp xếp giá tăng",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/products?sortBy=price-asc&pageSize=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "price-asc"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "100"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "daa13cde-bda8-4ac2-9e66-de9fe66e707f",
+          "name": "TC-API-06-06 ID không tồn tại",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/products/999999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "999999999"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-06-07 Lọc size 56",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/products?sizes=56&pageSize=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "sizes",
+                  "value": "56"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "100"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "TC-API-06-08 Lọc màu đen",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/products?colors=%C4%90en&pageSize=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "colors",
+                  "value": "Đen"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "100"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "TC-API-06-09 Lọc size 29 và màu đen",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/products?sizes=29&colors=%C4%90en&pageSize=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "sizes",
+                  "value": "29"
+                },
+                {
+                  "key": "colors",
+                  "value": "Đen"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "100"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "TC-API-06-10 Sắp xếp giá giảm",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/products?sortBy=price-desc&pageSize=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "price-desc"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "100"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "7b5437e0-d9fe-46d4-af7d-4d35cba9df22",
+      "name": "API_07 - Giỏ hàng",
+      "item": [
+        {
+          "id": "87b8cf53-639b-44a6-a73e-6f5bf356846e",
+          "name": "TC-API-07-01 Giỏ khách hàng",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "a0cbd593-6810-4a97-b2da-584bce9c88c1",
+          "name": "TC-API-07-02 Không JWT",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "c7aabaa7-a19f-4cf2-aecf-c9f137125a09",
+          "name": "TC-API-07-03 Thêm giỏ không JWT",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"size\": \"110\",\n  \"color\": \"Trắng\",\n  \"quantity\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-API-07-04 Thêm biến thể trắng",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"productId\":{{fixture_product_id}},\"size\":\"110\",\"color\":\"Trắng\",\"quantity\":1}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-07-05 Cộng dồn cùng biến thể",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"productId\":{{fixture_product_id}},\"size\":\"110\",\"color\":\"Trắng\",\"quantity\":1}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-07-06 Thêm biến thể xanh riêng",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"productId\":{{fixture_product_id}},\"size\":\"110\",\"color\":\"Xanh dương\",\"quantity\":1}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-07-07 Cập nhật số lượng lên 3",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/cart/{{cart_item_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart",
+                "{{cart_item_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\":3}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-07-08 Số lượng bằng 0",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/cart/{{cart_item_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart",
+                "{{cart_item_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\":0}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-07-09 Số lượng vượt tồn",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/cart/{{cart_item_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart",
+                "{{cart_item_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\":999999}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-07-10 Biến thể không tồn tại",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"productId\":{{fixture_product_id}},\"size\":\"999\",\"color\":\"QA không tồn tại\",\"quantity\":1}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-07-11 Xóa biến thể xanh",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/cart/{{cart_blue_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart",
+                "{{cart_blue_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-07-12 Xóa toàn bộ giỏ QA",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "7c5119bd-2ac6-4d2d-8ba1-3bd702118503",
+      "name": "API_08 - Mã giảm giá",
+      "item": [
+        {
+          "id": "cb290ce7-122c-4ed1-951e-de59c1ce4091",
+          "name": "TC-API-08-01 Danh sách coupon",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/coupons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "coupons"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ccbba057-812b-4bde-821b-c4491dbdb37f",
+          "name": "TC-API-08-02 QA10 hợp lệ",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/coupons/validate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "coupons",
+                "validate"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"QA10\",\n  \"orderAmount\": 258000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "33681c59-c87d-4ef6-86e4-16e0d8d9863f",
+          "name": "TC-API-08-03 QA10 giảm tối đa",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/coupons/validate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "coupons",
+                "validate"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"QA10\",\n  \"orderAmount\": 645000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "406ba766-3c21-4482-844d-da9a781db61d",
+          "name": "TC-API-08-04 Mã không tồn tại",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/coupons/validate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "coupons",
+                "validate"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"QA-NOT-FOUND-999\",\n  \"orderAmount\": 258000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-API-08-05 Tạo coupon QA",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/admin/coupons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "coupons"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"maCoupon\":\"QA-PM-{{run_id}}\",\"loaiGiamGia\":\"percent\",\"giaTri\":10,\"donToiThieu\":100000,\"giamToiDa\":50000,\"soLuotDung\":10,\"ngayBatDau\":\"{{date_start}}\",\"ngayKetThuc\":\"{{date_end}}\",\"trangThai\":true,\"moTa\":\"Postman QA\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-08-06 Từ chối coupon trùng",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/admin/coupons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "coupons"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"maCoupon\":\"QA-PM-{{run_id}}\",\"loaiGiamGia\":\"percent\",\"giaTri\":10,\"donToiThieu\":100000,\"giamToiDa\":50000,\"soLuotDung\":10,\"ngayBatDau\":\"{{date_start}}\",\"ngayKetThuc\":\"{{date_end}}\",\"trangThai\":true,\"moTa\":\"Postman QA\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-08-07 Sửa giá trị tối thiểu",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/coupons/{{coupon_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "coupons",
+                "{{coupon_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"maCoupon\":\"QA-PM-{{run_id}}\",\"loaiGiamGia\":\"percent\",\"giaTri\":10,\"donToiThieu\":200000,\"giamToiDa\":50000,\"soLuotDung\":10,\"ngayBatDau\":\"{{date_start}}\",\"ngayKetThuc\":\"{{date_end}}\",\"trangThai\":true,\"moTa\":\"Postman QA\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-08-08 Không đạt đơn tối thiểu",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/coupons/validate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "coupons",
+                "validate"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"QA-PM-{{run_id}}\",\"orderAmount\":129000}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-08-09 Coupon hết hạn",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/coupons/validate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "coupons",
+                "validate"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"QA-PM-{{run_id}}-EXP\",\"orderAmount\":258000}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-08-10 Coupon hết lượt",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/coupons/validate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "coupons",
+                "validate"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"QA-PM-{{run_id}}-USED\",\"orderAmount\":258000}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-08-11 Phần trăm giảm vượt 100",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/admin/coupons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "coupons"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"maCoupon\":\"QA-PM-{{run_id}}-BAD\",\"loaiGiamGia\":\"percent\",\"giaTri\":101,\"donToiThieu\":100000,\"giamToiDa\":50000,\"soLuotDung\":10,\"ngayBatDau\":\"{{date_start}}\",\"ngayKetThuc\":\"{{date_end}}\",\"trangThai\":true,\"moTa\":\"Postman QA\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-08-12 Xóa coupon QA chưa sử dụng",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/admin/coupons/{{coupon_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "coupons",
+                "{{coupon_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a719c86d-6301-4c75-a17f-c66b03a18ba8",
+      "name": "API_09 - Đặt hàng COD",
+      "item": [
+        {
+          "id": "3ecb4a9c-c4d0-46b5-8c1b-13b9e9338e14",
+          "name": "TC-API-09-01 Đơn của tôi",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "9d657d5c-1c21-48eb-b3de-34a25361e7fb",
+          "name": "TC-API-09-02 ID không tồn tại",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/orders/999999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "999999999"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "5981bc11-c4ef-44b1-9a22-7032c7a8a703",
+          "name": "TC-API-09-03 Không JWT",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d032f75a-97fe-43c0-aeca-57a6ad175f15",
+          "name": "TC-API-09-04 Tạo đơn không JWT",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"QA\",\n  \"customerPhone\": \"0900000001\",\n  \"customerEmail\": \"qa-order@kidstyle.test\",\n  \"customerAddress\": \"QA local\",\n  \"paymentMethod\": \"COD\",\n  \"shippingProvider\": \"mock\",\n  \"shippingServiceCode\": \"standard\",\n  \"shippingFee\": 30000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-API-09-05 Giỏ hàng trống",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerName\":\"Postman QA {{run_id}}\",\"customerPhone\":\"{{customer_phone}}\",\"customerEmail\":\"{{customer_email}}\",\"customerAddress\":\"QA local KidStyle\",\"paymentMethod\":\"COD\",\"shippingProvider\":\"mock\",\"shippingServiceCode\":\"standard\",\"shippingFee\":30000,\"note\":\"QA-PM-{{run_id}}\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-09-06 Thiếu tên",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerName\":\"\",\"customerPhone\":\"{{customer_phone}}\",\"customerEmail\":\"{{customer_email}}\",\"customerAddress\":\"QA local KidStyle\",\"paymentMethod\":\"COD\",\"shippingProvider\":\"mock\",\"shippingServiceCode\":\"standard\",\"shippingFee\":30000,\"note\":\"QA-PM-{{run_id}}\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-09-07 Số điện thoại sai",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerName\":\"Postman QA {{run_id}}\",\"customerPhone\":\"abc\",\"customerEmail\":\"{{customer_email}}\",\"customerAddress\":\"QA local KidStyle\",\"paymentMethod\":\"COD\",\"shippingProvider\":\"mock\",\"shippingServiceCode\":\"standard\",\"shippingFee\":30000,\"note\":\"QA-PM-{{run_id}}\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-09-08 Thiếu địa chỉ",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerName\":\"Postman QA {{run_id}}\",\"customerPhone\":\"{{customer_phone}}\",\"customerEmail\":\"{{customer_email}}\",\"customerAddress\":\"\",\"paymentMethod\":\"COD\",\"shippingProvider\":\"mock\",\"shippingServiceCode\":\"standard\",\"shippingFee\":30000,\"note\":\"QA-PM-{{run_id}}\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-09-09 Phương thức thanh toán sai",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerName\":\"Postman QA {{run_id}}\",\"customerPhone\":\"{{customer_phone}}\",\"customerEmail\":\"{{customer_email}}\",\"customerAddress\":\"QA local KidStyle\",\"paymentMethod\":\"INVALID\",\"shippingProvider\":\"mock\",\"shippingServiceCode\":\"standard\",\"shippingFee\":30000,\"note\":\"QA-PM-{{run_id}}\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-09-10 Coupon không hợp lệ",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerName\":\"Postman QA {{run_id}}\",\"customerPhone\":\"{{customer_phone}}\",\"customerEmail\":\"{{customer_email}}\",\"customerAddress\":\"QA local KidStyle\",\"paymentMethod\":\"COD\",\"shippingProvider\":\"mock\",\"shippingServiceCode\":\"standard\",\"shippingFee\":30000,\"note\":\"QA-PM-{{run_id}}\",\"couponCode\":\"QA-NOT-FOUND-999\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-09-11 Tạo đơn COD hợp lệ",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerName\":\"Postman QA {{run_id}}\",\"customerPhone\":\"{{customer_phone}}\",\"customerEmail\":\"{{customer_email}}\",\"customerAddress\":\"QA local KidStyle\",\"paymentMethod\":\"COD\",\"shippingProvider\":\"mock\",\"shippingServiceCode\":\"standard\",\"shippingFee\":30000,\"note\":\"QA-PM-{{run_id}}\",\"couponCode\":\"QA10\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-09-12 Gửi lại không tạo đơn trùng",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerName\":\"Postman QA {{run_id}}\",\"customerPhone\":\"{{customer_phone}}\",\"customerEmail\":\"{{customer_email}}\",\"customerAddress\":\"QA local KidStyle\",\"paymentMethod\":\"COD\",\"shippingProvider\":\"mock\",\"shippingServiceCode\":\"standard\",\"shippingFee\":30000,\"note\":\"QA-PM-{{run_id}}\",\"couponCode\":\"QA10\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-09-13 Chi tiết đơn và tổng tiền",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/orders/{{order_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{order_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-09-14 Giỏ rỗng sau tạo đơn",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-09-15 Hủy đơn COD QA",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/orders/{{order_id}}/cancel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{order_id}}",
+                "cancel"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-09-16 Đọc đơn đã hủy",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/orders/{{order_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{order_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a16fd7cd-1098-48e2-b4ab-a172a056a621",
+      "name": "API_10 - Đơn hàng Admin",
+      "item": [
+        {
+          "id": "80324828-5dc7-4317-9cff-0e490464cfaf",
+          "name": "TC-API-10-01 Danh sách đơn Admin",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/orders?page=1&pageSize=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "1cd286be-6a9c-46a1-83ba-2e9abacdbb23",
+          "name": "TC-API-10-02 ID không tồn tại",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/orders/999999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "999999999"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "49d39a40-5d24-4b1f-899c-52d6218d3589",
+          "name": "TC-API-10-03 Thống kê đơn",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/orders/stats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "stats"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "0275925b-05e3-4b9e-a1d5-d37ef350f3f6",
+          "name": "TC-API-10-04 Khách gọi Admin",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customer_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-10-05 Chi tiết đơn đang chờ",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/orders/{{admin_order_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{admin_order_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TC-API-10-06 Không bỏ qua trạng thái",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/orders/{{admin_order_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{admin_order_id}}",
+                "status"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"trangThai\":\"completed\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-10-07 Xác nhận đơn",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/orders/{{admin_order_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{admin_order_id}}",
+                "status"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"trangThai\":\"confirmed\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-10-08 Chuyển giao hàng",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/orders/{{admin_order_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{admin_order_id}}",
+                "status"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"trangThai\":\"shipping\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-10-09 Hoàn thành đơn",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/orders/{{admin_order_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{admin_order_id}}",
+                "status"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"trangThai\":\"completed\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-10-10 Không hủy đơn hoàn thành",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/orders/{{admin_order_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{admin_order_id}}",
+                "status"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"trangThai\":\"cancelled\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-10-11 Hủy đơn đang chờ khác",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/admin/orders/{{admin_cancel_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{admin_cancel_id}}",
+                "status"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"trangThai\":\"cancelled\"}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-10-12 Chi tiết đơn đã hủy",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/orders/{{admin_cancel_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{admin_cancel_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const meta={\"TC-API-01-01\":{\"status\":200,\"requires\":[\"customer_email\",\"customer_password\"]},\"TC-API-01-02\":{\"status\":200,\"requires\":[\"admin_email\",\"admin_password\"]},\"TC-API-01-03\":{\"status\":401,\"requires\":[]},\"TC-API-01-04\":{\"status\":401,\"requires\":[]},\"TC-API-01-05\":{\"status\":400,\"requires\":[]},\"TC-API-01-06\":{\"status\":400,\"requires\":[]},\"TC-API-01-07\":{\"status\":400,\"requires\":[]},\"TC-API-01-08\":{\"status\":400,\"requires\":[]},\"TC-API-01-09\":{\"status\":200,\"requires\":[\"customer_email\",\"customer_token\"]},\"TC-API-01-10\":{\"status\":401,\"requires\":[]},\"TC-API-01-11\":{\"status\":401,\"requires\":[]},\"TC-API-01-12\":{\"status\":200,\"requires\":[\"refresh_token\"]},\"TC-API-01-13\":{\"status\":401,\"requires\":[]},\"TC-API-02-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-02-02\":{\"status\":401,\"requires\":[]},\"TC-API-02-03\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-02-04\":{\"status\":404,\"requires\":[\"admin_token\"]},\"TC-API-03-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-03-02\":{\"status\":401,\"requires\":[]},\"TC-API-03-03\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-04-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-04-02\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-04-03\":{\"status\":200,\"requires\":[\"seed_product_id\"]},\"TC-API-04-04\":{\"status\":401,\"requires\":[]},\"TC-API-05-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-05-02\":{\"status\":404,\"requires\":[\"admin_token\"]},\"TC-API-05-03\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-06-01\":{\"status\":200,\"requires\":[]},\"TC-API-06-02\":{\"status\":200,\"requires\":[]},\"TC-API-06-03\":{\"status\":200,\"requires\":[]},\"TC-API-06-04\":{\"status\":200,\"requires\":[]},\"TC-API-06-05\":{\"status\":200,\"requires\":[]},\"TC-API-06-06\":{\"status\":404,\"requires\":[]},\"TC-API-07-01\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-07-02\":{\"status\":401,\"requires\":[]},\"TC-API-07-03\":{\"status\":401,\"requires\":[]},\"TC-API-08-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-08-02\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-08-03\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-08-04\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-09-01\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-09-02\":{\"status\":404,\"requires\":[\"customer_token\"]},\"TC-API-09-03\":{\"status\":401,\"requires\":[]},\"TC-API-09-04\":{\"status\":401,\"requires\":[]},\"TC-API-10-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-10-02\":{\"status\":404,\"requires\":[\"admin_token\"]},\"TC-API-10-03\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-10-04\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-01-14\":{\"status\":400,\"requires\":[\"registration_email\",\"registration_phone\",\"registration_password\",\"registration_otp\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-01-15\":{\"status\":200,\"requires\":[\"registration_email\",\"registration_phone\",\"registration_password\",\"registration_otp\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-05\":{\"status\":200,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-06\":{\"status\":200,\"requires\":[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-07\":{\"status\":409,\"requires\":[\"fixture_category_id\",\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-08\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-09\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-10\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-11\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-12\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-13\":{\"status\":200,\"requires\":[\"fixture_category_id\",\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-14\":{\"status\":204,\"requires\":[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-15\":{\"status\":404,\"requires\":[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-04\":{\"status\":200,\"requires\":[\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-05\":{\"status\":200,\"requires\":[\"category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-06\":{\"status\":200,\"requires\":[\"category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-07\":{\"status\":409,\"requires\":[\"category_id\",\"child_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-08\":{\"status\":204,\"requires\":[\"child_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-05\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-06\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-07\":{\"status\":400,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-08\":{\"status\":400,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-09\":{\"status\":200,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-10\":{\"status\":400,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-11\":{\"status\":200,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-12\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-04\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-05\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-06\":{\"status\":401,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-07\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-08\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-06-07\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-06-08\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-06-09\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-06-10\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-07-04\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-05\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-06\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-07\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-08\":{\"status\":400,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-09\":{\"status\":400,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-10\":{\"status\":400,\"requires\":[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-11\":{\"status\":204,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_blue_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-12\":{\"status\":204,\"requires\":[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-05\":{\"status\":200,\"requires\":[\"date_start\",\"date_end\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-06\":{\"status\":409,\"requires\":[\"date_start\",\"date_end\",\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-07\":{\"status\":200,\"requires\":[\"date_start\",\"date_end\",\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-08\":{\"status\":200,\"requires\":[\"coupon_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-09\":{\"status\":200,\"requires\":[\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-10\":{\"status\":200,\"requires\":[\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-11\":{\"status\":400,\"requires\":[\"date_start\",\"date_end\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-12\":{\"status\":204,\"requires\":[\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-05\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-06\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-07\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-08\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-09\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-10\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-11\":{\"status\":201,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-12\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-13\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-14\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-15\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-16\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-05\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-06\":{\"status\":409,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-07\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-08\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-09\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-10\":{\"status\":409,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-11\":{\"status\":200,\"requires\":[\"admin_cancel_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-12\":{\"status\":200,\"requires\":[\"admin_cancel_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true}};",
+          "const id=pm.info.requestName.split(\" \")[0];",
+          "const spec=meta[id];",
+          "const missing=(spec?.requires||[]).filter(k=>!pm.variables.get(k));",
+          "const local=pm.variables.get('base_url')==='http://localhost:5155';",
+          "const owned=!spec?.mutation||(pm.variables.get('qa_ready')==='yes'&&/^[A-Z0-9]{8}$/.test(pm.variables.get('run_id')||'')&&/^qa-pm-[a-z0-9]+@kidstyle\\.test$/.test(pm.variables.get('customer_email')||''));",
+          "if(!local||!owned||missing.length){console.warn('NOT RUN '+id+': local QA variables missing '+missing.join(', '));pm.execution.skipRequest();}",
+          "if(id==='TC-API-09-10'&&local&&owned&&!missing.length){const res=await pm.sendRequest({url:pm.variables.get('base_url')+'/api/cart',method:'POST',header:{Authorization:'Bearer '+pm.variables.get('customer_token'),'Content-Type':'application/json'},body:{mode:'raw',raw:JSON.stringify({productId:Number(pm.variables.get('fixture_product_id')),size:'110',color:'Trắng',quantity:2})}});if(res.code!==200||res.json().quantity!==2)throw new Error('QA cart preparation failed');}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const meta={\"TC-API-01-01\":{\"status\":200,\"requires\":[\"customer_email\",\"customer_password\"]},\"TC-API-01-02\":{\"status\":200,\"requires\":[\"admin_email\",\"admin_password\"]},\"TC-API-01-03\":{\"status\":401,\"requires\":[]},\"TC-API-01-04\":{\"status\":401,\"requires\":[]},\"TC-API-01-05\":{\"status\":400,\"requires\":[]},\"TC-API-01-06\":{\"status\":400,\"requires\":[]},\"TC-API-01-07\":{\"status\":400,\"requires\":[]},\"TC-API-01-08\":{\"status\":400,\"requires\":[]},\"TC-API-01-09\":{\"status\":200,\"requires\":[\"customer_email\",\"customer_token\"]},\"TC-API-01-10\":{\"status\":401,\"requires\":[]},\"TC-API-01-11\":{\"status\":401,\"requires\":[]},\"TC-API-01-12\":{\"status\":200,\"requires\":[\"refresh_token\"]},\"TC-API-01-13\":{\"status\":401,\"requires\":[]},\"TC-API-02-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-02-02\":{\"status\":401,\"requires\":[]},\"TC-API-02-03\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-02-04\":{\"status\":404,\"requires\":[\"admin_token\"]},\"TC-API-03-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-03-02\":{\"status\":401,\"requires\":[]},\"TC-API-03-03\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-04-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-04-02\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-04-03\":{\"status\":200,\"requires\":[\"seed_product_id\"]},\"TC-API-04-04\":{\"status\":401,\"requires\":[]},\"TC-API-05-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-05-02\":{\"status\":404,\"requires\":[\"admin_token\"]},\"TC-API-05-03\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-06-01\":{\"status\":200,\"requires\":[]},\"TC-API-06-02\":{\"status\":200,\"requires\":[]},\"TC-API-06-03\":{\"status\":200,\"requires\":[]},\"TC-API-06-04\":{\"status\":200,\"requires\":[]},\"TC-API-06-05\":{\"status\":200,\"requires\":[]},\"TC-API-06-06\":{\"status\":404,\"requires\":[]},\"TC-API-07-01\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-07-02\":{\"status\":401,\"requires\":[]},\"TC-API-07-03\":{\"status\":401,\"requires\":[]},\"TC-API-08-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-08-02\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-08-03\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-08-04\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-09-01\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-09-02\":{\"status\":404,\"requires\":[\"customer_token\"]},\"TC-API-09-03\":{\"status\":401,\"requires\":[]},\"TC-API-09-04\":{\"status\":401,\"requires\":[]},\"TC-API-10-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-10-02\":{\"status\":404,\"requires\":[\"admin_token\"]},\"TC-API-10-03\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-10-04\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-01-14\":{\"status\":400,\"requires\":[\"registration_email\",\"registration_phone\",\"registration_password\",\"registration_otp\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-01-15\":{\"status\":200,\"requires\":[\"registration_email\",\"registration_phone\",\"registration_password\",\"registration_otp\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-05\":{\"status\":200,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-06\":{\"status\":200,\"requires\":[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-07\":{\"status\":409,\"requires\":[\"fixture_category_id\",\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-08\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-09\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-10\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-11\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-12\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-13\":{\"status\":200,\"requires\":[\"fixture_category_id\",\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-14\":{\"status\":204,\"requires\":[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-15\":{\"status\":404,\"requires\":[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-04\":{\"status\":200,\"requires\":[\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-05\":{\"status\":200,\"requires\":[\"category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-06\":{\"status\":200,\"requires\":[\"category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-07\":{\"status\":409,\"requires\":[\"category_id\",\"child_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-08\":{\"status\":204,\"requires\":[\"child_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-05\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-06\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-07\":{\"status\":400,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-08\":{\"status\":400,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-09\":{\"status\":200,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-10\":{\"status\":400,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-11\":{\"status\":200,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-12\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-04\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-05\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-06\":{\"status\":401,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-07\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-08\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-06-07\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-06-08\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-06-09\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-06-10\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-07-04\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-05\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-06\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-07\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-08\":{\"status\":400,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-09\":{\"status\":400,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-10\":{\"status\":400,\"requires\":[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-11\":{\"status\":204,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_blue_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-12\":{\"status\":204,\"requires\":[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-05\":{\"status\":200,\"requires\":[\"date_start\",\"date_end\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-06\":{\"status\":409,\"requires\":[\"date_start\",\"date_end\",\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-07\":{\"status\":200,\"requires\":[\"date_start\",\"date_end\",\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-08\":{\"status\":200,\"requires\":[\"coupon_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-09\":{\"status\":200,\"requires\":[\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-10\":{\"status\":200,\"requires\":[\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-11\":{\"status\":400,\"requires\":[\"date_start\",\"date_end\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-12\":{\"status\":204,\"requires\":[\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-05\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-06\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-07\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-08\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-09\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-10\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-11\":{\"status\":201,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-12\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-13\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-14\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-15\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-16\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-05\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-06\":{\"status\":409,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-07\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-08\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-09\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-10\":{\"status\":409,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-11\":{\"status\":200,\"requires\":[\"admin_cancel_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-12\":{\"status\":200,\"requires\":[\"admin_cancel_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true}};",
+          "const id=pm.info.requestName.split(\" \")[0];",
+          "pm.test(id+\" HTTP status\",()=>pm.response.to.have.status(meta[id].status));",
+          "if(pm.response.code===meta[id].status){",
+          "switch(id){",
+          "case 'TC-API-01-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.accessToken).to.be.a('string').and.not.empty;pm.expect(b.user.email.toLowerCase()).to.eql(pm.variables.get('customer_email').toLowerCase());pm.variables.set('customer_token',b.accessToken);pm.variables.set('refresh_token',b.refreshToken);pm.variables.set('customer_id',String(b.user.id)); }); break; }",
+          "case 'TC-API-01-02': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.accessToken).to.be.a('string').and.not.empty;pm.expect(b.user.permissions).to.be.an('array');pm.variables.set('admin_token',b.accessToken); }); break; }",
+          "case 'TC-API-01-03': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
+          "case 'TC-API-01-04': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
+          "case 'TC-API-01-05': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
+          "case 'TC-API-01-06': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
+          "case 'TC-API-01-07': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
+          "case 'TC-API-01-08': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
+          "case 'TC-API-01-09': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.email.toLowerCase()).to.eql(pm.variables.get('customer_email').toLowerCase()); }); break; }",
+          "case 'TC-API-01-12': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.accessToken).to.be.a('string').and.not.empty;pm.variables.set('customer_token',b.accessToken);pm.variables.set('refresh_token',b.refreshToken); }); break; }",
+          "case 'TC-API-01-13': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
+          "case 'TC-API-02-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items).to.be.an('array');pm.expect(b.total).to.be.a('number');pm.expect(b.items.length).to.be.at.most(b.pageSize); }); break; }",
+          "case 'TC-API-03-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b).to.be.an('array'); }); break; }",
+          "case 'TC-API-04-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b).to.be.an('array'); }); break; }",
+          "case 'TC-API-04-02': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items).to.be.an('array');pm.expect(b.total).to.be.a('number');pm.expect(b.items.length).to.be.at.most(b.pageSize); }); break; }",
+          "case 'TC-API-04-03': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b).to.be.an('array').and.not.empty;b.forEach(x=>{pm.expect(x.size).to.be.a('string');pm.expect(x.color).to.be.a('string');pm.expect(x.stock).to.be.at.least(0);}); }); break; }",
+          "case 'TC-API-05-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items).to.be.an('array');pm.expect(b.total).to.be.a('number');pm.expect(b.items.length).to.be.at.most(b.pageSize); }); break; }",
+          "case 'TC-API-06-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items).to.be.an('array').and.not.empty;pm.expect(b.totalCount).to.be.at.least(b.items.length);pm.expect(b.items.length).to.be.at.most(12);b.items.forEach(x=>{pm.expect(x.gender).to.eql('Tre em');pm.expect(x.status).to.eql('active');}); }); break; }",
+          "case 'TC-API-06-02': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); const p=b.items.find(x=>x.sku==='QA-KS-001');pm.expect(p).to.exist;pm.expect(p.name).to.eql('Áo thun cotton bé trai');pm.variables.set('seed_product_id',String(p.id)); }); break; }",
+          "case 'TC-API-06-03': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items).to.have.lengthOf(0);pm.expect(b.totalCount).to.eql(0); }); break; }",
+          "case 'TC-API-06-04': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items).to.be.an('array').and.not.empty;b.items.forEach(x=>pm.expect(x.price).to.be.at.most(200000)); }); break; }",
+          "case 'TC-API-06-05': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items).to.be.an('array').and.not.empty;b.items.forEach((x,i)=>{if(i>0)pm.expect(x.price).to.be.at.least(b.items[i-1].price);}); }); break; }",
+          "case 'TC-API-07-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b).to.be.an('array');b.forEach(x=>{pm.expect(x.quantity).to.be.at.least(1);pm.expect(x.price).to.be.at.least(0);}); }); break; }",
+          "case 'TC-API-08-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b).to.be.an('array'); }); break; }",
+          "case 'TC-API-08-02': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.isValid).to.eql(true);pm.expect(b.discountAmount).to.eql(25800); }); break; }",
+          "case 'TC-API-08-03': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.isValid).to.eql(true);pm.expect(b.discountAmount).to.eql(50000); }); break; }",
+          "case 'TC-API-08-04': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.isValid).to.eql(false);pm.expect(b.discountAmount).to.eql(0); }); break; }",
+          "case 'TC-API-09-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b).to.be.an('array'); }); break; }",
+          "case 'TC-API-10-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items).to.be.an('array');pm.expect(b.total).to.be.a('number');pm.expect(b.items.length).to.be.at.most(b.pageSize); }); break; }",
+          "case 'TC-API-10-03': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); ['total','pending','confirmed','shipping','completed','cancelled','revenue'].forEach(k=>pm.expect(b[k]).to.be.a('number').and.at.least(0)); }); break; }",
+          "case 'TC-API-01-14': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"OTP\"); }); break; }",
+          "case 'TC-API-01-15': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.user.email).to.eql(pm.variables.get('registration_email'));pm.expect(b.accessToken).to.be.a('string').and.not.empty;pm.variables.set('registered_id',String(b.user.id)); }); break; }",
+          "case 'TC-API-02-05': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.be.a('number').and.above(0);pm.variables.set('crud_id',String(b.id));pm.expect(b.gia).to.eql(129000);pm.expect(b.maSanPham).to.eql('QA-FX-PM-'+pm.variables.get('run_id')+'-CRUD'); }); break; }",
+          "case 'TC-API-02-06': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.eql(Number(pm.variables.get('crud_id')));pm.expect(b.gia).to.eql(129000); }); break; }",
+          "case 'TC-API-02-07': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"SKU\"); }); break; }",
+          "case 'TC-API-02-08': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"Giá\"); }); break; }",
+          "case 'TC-API-02-09': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"trẻ em\"); }); break; }",
+          "case 'TC-API-02-10': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"Tên\"); }); break; }",
+          "case 'TC-API-02-11': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"SKU\"); }); break; }",
+          "case 'TC-API-02-12': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"Giá\"); }); break; }",
+          "case 'TC-API-02-13': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.eql(Number(pm.variables.get('crud_id')));pm.expect(b.gia).to.eql(139000); }); break; }",
+          "case 'TC-API-03-04': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.be.a('number').and.above(0);pm.variables.set('category_id',String(b.id)); }); break; }",
+          "case 'TC-API-03-05': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.eql(Number(pm.variables.get('category_id')));pm.expect(b.tenDanhMuc).to.eql('QA PM Edited '+pm.variables.get('run_id')); }); break; }",
+          "case 'TC-API-03-06': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.be.a('number').and.above(0);pm.variables.set('child_category_id',String(b.id));pm.expect(b.danhMucChaId).to.eql(Number(pm.variables.get('category_id'))); }); break; }",
+          "case 'TC-API-03-07': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.error).to.include(\"danh mục con\"); }); break; }",
+          "case 'TC-API-04-05': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b).to.have.lengthOf(2);b.forEach(x=>pm.expect(x.sanPhamId).to.eql(Number(pm.variables.get('fixture_product_id')))); }); break; }",
+          "case 'TC-API-04-06': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.tonKhoTong).to.eql(12);pm.expect(b.tongTuBienThe).to.eql(12); }); break; }",
+          "case 'TC-API-04-07': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.error).to.include(\"âm\"); }); break; }",
+          "case 'TC-API-04-08': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.error).to.include(\"không hợp lệ\"); }); break; }",
+          "case 'TC-API-04-09': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.soLuong).to.eql(10);pm.expect(b.tonKhoTongMoi).to.eql(14); }); break; }",
+          "case 'TC-API-04-10': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.error).to.include(\"Không đủ tồn\"); }); break; }",
+          "case 'TC-API-04-11': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.soLuong).to.eql(12);pm.expect(b.tonKhoTongMoi).to.eql(16); }); break; }",
+          "case 'TC-API-04-12': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.tonKhoTong).to.eql(16);pm.expect(b.tongTuBienThe).to.eql(16); }); break; }",
+          "case 'TC-API-05-04': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.eql(Number(pm.variables.get('other_customer_id')));pm.expect(b.email).to.eql(pm.variables.get('other_email'));pm.expect(b).not.to.have.property('matKhauHash'); }); break; }",
+          "case 'TC-API-05-05': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.trangThai).to.eql(false); }); break; }",
+          "case 'TC-API-05-06': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"vô hiệu\"); }); break; }",
+          "case 'TC-API-05-07': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.trangThai).to.eql(true); }); break; }",
+          "case 'TC-API-05-08': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.user.email).to.eql(pm.variables.get('other_email'));pm.expect(b.accessToken).to.be.a('string').and.not.empty;pm.variables.set('other_token',b.accessToken); }); break; }",
+          "case 'TC-API-06-07': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items.some(x=>x.sku==='QA-KS-009')).to.eql(true);b.items.forEach(x=>pm.expect(x.sizes).to.include('56')); }); break; }",
+          "case 'TC-API-06-08': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items.some(x=>x.sku==='QA-KS-012')).to.eql(true);b.items.forEach(x=>pm.expect(x.colors).to.include('Đen')); }); break; }",
+          "case 'TC-API-06-09': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items.some(x=>x.sku==='QA-KS-012')).to.eql(true);b.items.forEach(x=>{pm.expect(x.sizes).to.include('29');pm.expect(x.colors).to.include('Đen');}); }); break; }",
+          "case 'TC-API-06-10': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items).to.be.an('array').and.not.empty;b.items.forEach((x,i)=>{if(i>0)pm.expect(x.price).to.be.at.most(b.items[i-1].price);}); }); break; }",
+          "case 'TC-API-07-04': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.be.a('number').and.above(0);pm.variables.set('cart_item_id',String(b.id));pm.expect(b.quantity).to.eql(1);pm.expect(b.price).to.eql(129000);pm.expect(b.productId).to.eql(Number(pm.variables.get('fixture_product_id'))); }); break; }",
+          "case 'TC-API-07-05': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.eql(Number(pm.variables.get('cart_item_id')));pm.expect(b.quantity).to.eql(2); }); break; }",
+          "case 'TC-API-07-06': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.be.a('number').and.above(0);pm.variables.set('cart_blue_id',String(b.id));pm.expect(b.color).to.eql(\"Xanh dương\");pm.expect(b.quantity).to.eql(1);pm.expect(b.id).not.to.eql(Number(pm.variables.get('cart_item_id'))); }); break; }",
+          "case 'TC-API-07-07': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.quantity).to.eql(3); }); break; }",
+          "case 'TC-API-07-08': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"lớn hơn 0\"); }); break; }",
+          "case 'TC-API-07-09': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"khả dụng\"); }); break; }",
+          "case 'TC-API-07-10': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"không hợp lệ\"); }); break; }",
+          "case 'TC-API-08-05': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.be.a('number').and.above(0);pm.variables.set('coupon_id',String(b.id));pm.expect(b.giaTri).to.eql(10);pm.expect(b.daSuDung).to.eql(0); }); break; }",
+          "case 'TC-API-08-06': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.error).to.include(\"tồn tại\"); }); break; }",
+          "case 'TC-API-08-07': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.donToiThieu).to.eql(200000); }); break; }",
+          "case 'TC-API-08-08': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.isValid).to.eql(false);pm.expect(b.message).to.include(\"tối thiểu\"); }); break; }",
+          "case 'TC-API-08-09': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.isValid).to.eql(false);pm.expect(b.message).to.include(\"hết hạn\"); }); break; }",
+          "case 'TC-API-08-10': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.isValid).to.eql(false);pm.expect(b.message).to.include(\"hết lượt\"); }); break; }",
+          "case 'TC-API-08-11': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.error).to.include(\"không hợp lệ\"); }); break; }",
+          "case 'TC-API-09-05': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"Giỏ hàng trống\"); }); break; }",
+          "case 'TC-API-09-06': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"Thiếu thông tin\"); }); break; }",
+          "case 'TC-API-09-07': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"Số điện thoại\"); }); break; }",
+          "case 'TC-API-09-08': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"Thiếu thông tin\"); }); break; }",
+          "case 'TC-API-09-09': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"Phương thức thanh toán\"); }); break; }",
+          "case 'TC-API-09-10': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"Mã giảm giá\"); }); break; }",
+          "case 'TC-API-09-11': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.be.a('number').and.above(0);pm.variables.set('order_id',String(b.id));pm.expect(b.subtotal).to.eql(258000);pm.expect(b.shippingFee).to.eql(30000);pm.expect(b.discount).to.eql(25800);pm.expect(b.total).to.eql(262200);pm.expect(b.paymentMethod).to.eql(\"COD\");pm.expect(b.status).to.eql(\"pending\");pm.expect(b.items).to.have.lengthOf(1);pm.expect(b.items[0].productId).to.eql(Number(pm.variables.get('fixture_product_id')));pm.expect(b.items[0].quantity).to.eql(2);pm.expect(b.items[0].price).to.eql(129000); }); break; }",
+          "case 'TC-API-09-12': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"Giỏ hàng trống\"); }); break; }",
+          "case 'TC-API-09-13': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.eql(Number(pm.variables.get('order_id')));pm.expect(b.total).to.eql(262200);pm.expect(b.status).to.eql(\"pending\"); }); break; }",
+          "case 'TC-API-09-14': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b).to.have.lengthOf(0); }); break; }",
+          "case 'TC-API-09-15': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.include(\"hủy\"); }); break; }",
+          "case 'TC-API-09-16': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.eql(Number(pm.variables.get('order_id')));pm.expect(b.status).to.eql(\"cancelled\");pm.expect(b.total).to.eql(262200); }); break; }",
+          "case 'TC-API-10-05': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.eql(Number(pm.variables.get('admin_order_id')));pm.expect(b.trangThai).to.eql(\"pending\"); }); break; }",
+          "case 'TC-API-10-06': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.error).to.include(\"Không thể\"); }); break; }",
+          "case 'TC-API-10-07': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.trangThai).to.eql(\"confirmed\"); }); break; }",
+          "case 'TC-API-10-08': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.trangThai).to.eql(\"shipping\"); }); break; }",
+          "case 'TC-API-10-09': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.trangThai).to.eql(\"completed\"); }); break; }",
+          "case 'TC-API-10-10': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.error).to.include(\"Không thể\"); }); break; }",
+          "case 'TC-API-10-11': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.trangThai).to.eql(\"cancelled\"); }); break; }",
+          "case 'TC-API-10-12': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.eql(Number(pm.variables.get('admin_cancel_id')));pm.expect(b.trangThai).to.eql(\"cancelled\"); }); break; }",
+          "}}",
+          "if(id==='TC-API-01-15'&&pm.response.code===200){const res=await pm.sendRequest({url:pm.variables.get('base_url')+'/api/auth/register',method:'POST',header:{'Content-Type':'application/json'},body:{mode:'raw',raw:pm.variables.replaceIn(pm.request.body.raw)}});pm.test('Email đã tồn tại, không tạo trùng',()=>{pm.expect(res.code).to.eql(400);pm.expect(res.json().message).to.include('Email đã được sử dụng');});}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5155"
+    },
+    {
+      "key": "invalid_token",
+      "value": "invalid-qa-token"
+    },
+    {
+      "key": "seed_product_id",
+      "value": "1"
+    }
+  ]
+}
