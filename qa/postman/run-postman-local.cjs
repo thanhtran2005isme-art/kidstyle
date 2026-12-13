@@ -120,6 +120,15 @@ async function mainRun(){
     const otp=await mockOtp(reg);
     const vals={base_url:base,qa_ready:'yes',run_id:rid,seed_product_id:seed,fixture_category_id:category,fixture_product_id:product.id,variant_id:product.variantId,admin_email:admin.email,admin_password:admin.password,customer_email:main.email,customer_password:main.password,customer_id:main.id,customer_phone:main.phone,other_email:other.email,other_password:other.password,other_customer_id:other.id,registration_email:reg.email,registration_password:reg.password,registration_phone:reg.phone,registration_otp:otp,admin_order_id:adminOrderId,admin_cancel_id:adminCancelId,date_start:new Date(Date.now()-86400000).toISOString(),date_end:new Date(Date.now()+86400000).toISOString()};
     const environment={name:'KidStyle Local Runtime',values:Object.entries(vals).map(([key,value])=>({key,value:String(value),enabled:true}))};
+    // Individual Send regression: start with only local login credentials, no JWT or QA-ready flag.
+    const smokeNames=['TC-API-02-01','TC-API-02-02','TC-API-02-03','TC-API-02-04'];
+    const smokeCollection={...collection,item:collection.item.flatMap(g=>g.item).filter(i=>smokeNames.includes(i.name.split(' ')[0]))};
+    const smokeEnvironment={name:'KidStyle Local',values:environment.values.filter(v=>['base_url','admin_email','admin_password','customer_email','customer_password'].includes(v.key))};
+    const smoke=await new Promise((resolve,reject)=>newman.run({collection:smokeCollection,environment:smokeEnvironment,reporters:[],timeoutRequest:25000,timeoutScript:15000},(err,result)=>err?reject(err):resolve(result)));
+    const smokeExec=smoke.run.executions||[];
+    const smokeEvidence=smokeExec.map(e=>({case:e.item.name,status:e.response?.code??null,assertions:(e.assertions||[]).length,failed:(e.assertions||[]).filter(a=>a.error).length}));
+    console.log('AUTO_AUTH_SMOKE '+JSON.stringify(smokeEvidence));
+    assert(smokeExec.length===4&&smokeEvidence.map(e=>e.status).join(',')==='200,401,403,404'&&smokeEvidence.every(e=>e.assertions>0&&!e.failed)&&!smoke.run.failures.length,'Individual Send auto-auth regression failed');
     console.log('QA fixtures ready; executing 120 local Postman cases: '+rid);
     const summary=await new Promise((resolve,reject)=>{newman.run({collection,environment,reporters:[],timeoutRequest:25000,timeoutScript:15000,delayRequest:60},(err,s)=>err?reject(err):resolve(s));});
     const execs=summary.run.executions||[], failures=summary.run.failures||[];
