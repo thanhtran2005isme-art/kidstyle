@@ -100,7 +100,7 @@ class CustomerAuthChecks extends MarketingChecks {
     ''
   }
   String requestQaOtp(Map a){
-    assert a.email==~ /reg-[a-z0-9]+@kidstyle\.test/
+    assert (a.email==~ /reg-[a-z0-9]+@kidstyle\.test/) || a.email=='customer1@kidstyle.test' // local seed duplicate-email regression only
     assert base.startsWith('http://localhost:')
     assert value(regEmail()).trim().equalsIgnoreCase(a.email)
     click(b('Nhận OTP'))
@@ -146,7 +146,7 @@ class CustomerAuthChecks extends MarketingChecks {
         case 2: submitReg();visible(notice('Vui lòng nhập đầy đủ thông tin'));break
         case 3: enterReg(a,[name:'']);submitReg();visible(notice('Vui lòng nhập đầy đủ thông tin'));break
         case 4: enterReg(a,[email:'abc@']);submitReg();visible(notice('Email không hợp lệ'));break
-        case 5: enterReg(a,[email:'customer1@kidstyle.test']);submitReg();visible(notice('Email đã được sử dụng'));assert seedHash()==fingerprint;assert userCount('customer1@kidstyle.test')==1;break
+        case 5: enterReg(a,[email:'customer1@kidstyle.test']);enterOtpIfRequired([email:'customer1@kidstyle.test']);submitReg();visible(notice('Email đã được sử dụng'));assert seedHash()==fingerprint;assert userCount('customer1@kidstyle.test')==1;break
         case 6: enterReg(a,[phone:'']);submitReg();visible(notice('Vui lòng nhập đầy đủ thông tin'));break
         case 7: enterReg(a,[phone:'123']);submitReg();visible(notice('Số điện thoại không hợp lệ'));break
         case 8: enterReg(a,[password:'Abc123!',confirm:'Abc123!']);submitReg();visible(notice('Mật khẩu cần tối thiểu 8 ký tự'));break
