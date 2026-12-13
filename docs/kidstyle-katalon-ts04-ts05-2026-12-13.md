@@ -25,3 +25,12 @@ Scope: Katalon UI plan pages 11–14, 8 category cases and 12 inventory cases. L
 - Old TS_04 fixture `QA-TS04-CB2C574D` observed in storefront after first run. Exact QA-only cleanup is included in TS_05 precondition; cleanup not yet verified.
 
 Test data: no seed deletion, no real orders/payments; QA receipts/history may be retained for traceability with products hidden from public catalog.
+
+## UI acceptance results — final targeted retest
+- TS_04 full Chrome run `20261213_071909`: 7 PASS / 1 FAIL (TC-04-06, restoring all categories after clearing search).
+- TS_05 full Chrome run `20261213_072252`: 11 PASS / 1 FAIL (TC-05-03, restoring inventory list after clearing search). All stock mutation, invalid quantity, insufficient stock, sold-out, history and customer synchronization cases PASS.
+- Remaining two cases used WebUI.clearText on controlled React search inputs. Updated Katalon CategoryChecks and InventoryChecks to send Ctrl+A and Backspace, assert empty input, then assert restoration of the expected category/product list. No additional website source change was required for these two failures.
+- TC-04-06 individual Chrome retest `20261213_073441`: 1/1 PASS, completed 2026-12-13 07:36:21 ICT.
+- TC-05-03 individual Chrome retest `20261213_073503`: 1/1 PASS, completed 2026-12-13 07:36:25 ICT.
+- Consolidated latest result per test case: TS_04 8/8 PASS; TS_05 12/12 PASS; total 20/20 PASS, zero outstanding failures. This is a combination of full-suite runs and two individual retests, not a new single all-green full-suite execution. Original failed reports are retained.
+- Dependency vulnerability warnings and frontend bundle warning remain outside this functional acceptance. Exact orphan-fixture cleanup precondition ran with passing TC-05-01; no separate post-run database audit was performed.
