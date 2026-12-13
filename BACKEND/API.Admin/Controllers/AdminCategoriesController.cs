@@ -48,6 +48,10 @@ public class AdminCategoriesController(AdminDbContext db) : ControllerBase
     {
         var dm = await db.DanhMuc.FindAsync(id);
         if (dm is null) return NotFound();
+        if (await db.DanhMuc.AnyAsync(c => c.DanhMucChaId == id))
+            return Conflict(new { error = "Không thể xóa danh mục đang có danh mục con." });
+        if (await db.SanPham.AnyAsync(p => p.DanhMucId == id || p.DanhMuc == dm.TenDanhMuc || p.DanhMucPhu == dm.TenDanhMuc))
+            return Conflict(new { error = "Không thể xóa danh mục đang có sản phẩm liên kết." });
         db.DanhMuc.Remove(dm);
         await db.SaveChangesAsync();
         return NoContent();
