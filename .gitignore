@@ -59,3 +59,6 @@ artifacts/
 # Visual Studio
 .vs/
 *.csproj.user
+
+# Persistent local banner uploads (not source code)
+BACKEND/API.Admin/App_Data/banner-images/
