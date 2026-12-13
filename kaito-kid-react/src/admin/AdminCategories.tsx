@@ -230,17 +230,20 @@ export default function AdminCategories() {
   };
 
   const visibleCategories = useMemo(() => {
-    return categories
-      .filter((category) => {
-        const keyword = search.trim().toLowerCase();
+    const keyword = search.trim().toLowerCase();
+    const matches = (category: Category) =>
+      !keyword || [category.name, category.slug, category.description]
+        .some((value) => value.toLowerCase().includes(keyword));
+    const matched = new Set(categories.filter(matches).map((category) => category.id));
+    const visible = new Set(matched);
+    // Keep the parent card of a matching child so the result can actually render.
+    for (const category of categories) {
+      if (matched.has(category.id) && category.parentId) visible.add(category.parentId);
+      if (category.parentId && matched.has(category.parentId)) visible.add(category.id);
+    }
 
-        return (
-          !keyword ||
-          category.name.toLowerCase().includes(keyword) ||
-          category.slug.toLowerCase().includes(keyword) ||
-          category.description.toLowerCase().includes(keyword)
-        );
-      })
+    return categories
+      .filter((category) => visible.has(category.id))
       .sort((leftCategory, rightCategory) => {
         switch (sortBy) {
           case 'name-asc':
@@ -656,7 +659,7 @@ export default function AdminCategories() {
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                                   <button
                                     type="button"
-                                    disabled={childIndex === 0}
+                                    disabled={!!search.trim() || childIndex === 0}
                                     onClick={() => handleReorderChild(category.id, childIndex, 'up')}
                                     style={{ border: 'none', background: 'transparent', color: childIndex === 0 ? '#d1d5db' : '#6366f1', cursor: childIndex === 0 ? 'not-allowed' : 'pointer', padding: '0', fontSize: '10px', lineHeight: 1 }}
                                   >
@@ -664,7 +667,7 @@ export default function AdminCategories() {
                                   </button>
                                   <button
                                     type="button"
-                                    disabled={childIndex === children.length - 1}
+                                    disabled={!!search.trim() || childIndex === children.length - 1}
                                     onClick={() => handleReorderChild(category.id, childIndex, 'down')}
                                     style={{ border: 'none', background: 'transparent', color: childIndex === children.length - 1 ? '#d1d5db' : '#6366f1', cursor: childIndex === children.length - 1 ? 'not-allowed' : 'pointer', padding: '0', fontSize: '10px', lineHeight: 1 }}
                                   >
