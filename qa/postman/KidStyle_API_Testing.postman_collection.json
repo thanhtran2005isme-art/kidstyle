@@ -19,7 +19,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/login",
               "host": [
                 "{{base_url}}"
               ],
@@ -29,14 +28,7 @@
                 "login"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -44,12 +36,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"identifier\": \"{{customer_email}}\",\n  \"password\": \"{{customer_password}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"identifier\": \"{{customer_email}}\",\"password\": \"{{customer_password}}\"}"
             }
           }
         },
@@ -59,7 +46,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/staff/login",
               "host": [
                 "{{base_url}}"
               ],
@@ -70,14 +56,7 @@
                 "login"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -85,12 +64,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"email\": \"{{admin_email}}\",\"password\": \"{{admin_password}}\"}"
             }
           }
         },
@@ -100,7 +74,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/login",
               "host": [
                 "{{base_url}}"
               ],
@@ -110,14 +83,7 @@
                 "login"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -125,12 +91,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"identifier\": \"\",\n  \"password\": \"\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"identifier\": \"\",\"password\": \"\"}"
             }
           }
         },
@@ -140,7 +101,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/login",
               "host": [
                 "{{base_url}}"
               ],
@@ -150,14 +110,7 @@
                 "login"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -165,12 +118,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"identifier\": \"qa-postman-not-found-999@kidstyle.test\",\n  \"password\": \"Invalid-QA-999\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"identifier\": \"qa-postman-not-found-999@kidstyle.test\",\"password\": \"Invalid-QA-999\"}"
             }
           }
         },
@@ -180,7 +128,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/register",
               "host": [
                 "{{base_url}}"
               ],
@@ -190,14 +137,7 @@
                 "register"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -205,12 +145,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"\",\n  \"email\": \"qa-invalid@kidstyle.test\",\n  \"password\": \"QA-Test!123\",\n  \"phone\": \"0900000001\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"name\": \"\",\"email\": \"qa-invalid@kidstyle.test\",\"password\": \"QA-Test!123\",\"phone\": \"0900000001\"}"
             }
           }
         },
@@ -220,7 +155,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/register",
               "host": [
                 "{{base_url}}"
               ],
@@ -230,14 +164,7 @@
                 "register"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -245,12 +172,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"QA Invalid\",\n  \"email\": \"not-email\",\n  \"password\": \"QA-Test!123\",\n  \"phone\": \"0900000001\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"name\": \"QA Invalid\",\"email\": \"not-email\",\"password\": \"QA-Test!123\",\"phone\": \"0900000001\"}"
             }
           }
         },
@@ -260,7 +182,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/register",
               "host": [
                 "{{base_url}}"
               ],
@@ -270,14 +191,7 @@
                 "register"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -285,12 +199,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"QA Invalid\",\n  \"email\": \"qa-invalid@kidstyle.test\",\n  \"password\": \"123\",\n  \"phone\": \"0900000001\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"name\": \"QA Invalid\",\"email\": \"qa-invalid@kidstyle.test\",\"password\": \"123\",\"phone\": \"0900000001\"}"
             }
           }
         },
@@ -300,7 +209,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/register",
               "host": [
                 "{{base_url}}"
               ],
@@ -310,14 +218,7 @@
                 "register"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -325,12 +226,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"QA Invalid\",\n  \"email\": \"qa-invalid@kidstyle.test\",\n  \"password\": \"QA-Test!123\",\n  \"phone\": \"abc\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"name\": \"QA Invalid\",\"email\": \"qa-invalid@kidstyle.test\",\"password\": \"QA-Test!123\",\"phone\": \"abc\"}"
             }
           }
         },
@@ -340,7 +236,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/auth/me",
               "host": [
                 "{{base_url}}"
               ],
@@ -350,14 +245,7 @@
                 "me"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{customer_token}}"
@@ -371,7 +259,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/auth/me",
               "host": [
                 "{{base_url}}"
               ],
@@ -380,16 +267,7 @@
                 "auth",
                 "me"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -398,7 +276,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/auth/me",
               "host": [
                 "{{base_url}}"
               ],
@@ -408,14 +285,7 @@
                 "me"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{invalid_token}}"
@@ -429,7 +299,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/refresh",
               "host": [
                 "{{base_url}}"
               ],
@@ -439,14 +308,7 @@
                 "refresh"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -454,12 +316,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"refreshToken\": \"{{refresh_token}}\"}"
             }
           }
         },
@@ -469,7 +326,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/refresh",
               "host": [
                 "{{base_url}}"
               ],
@@ -479,14 +335,7 @@
                 "refresh"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -494,12 +343,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"refreshToken\": \"invalid-refresh-token\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"refreshToken\": \"invalid-refresh-token\"}"
             }
           }
         },
@@ -508,7 +352,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/register",
               "host": [
                 "{{base_url}}"
               ],
@@ -517,9 +360,6 @@
                 "auth",
                 "register"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -538,7 +378,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/register",
               "host": [
                 "{{base_url}}"
               ],
@@ -547,9 +386,6 @@
                 "auth",
                 "register"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -575,7 +411,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/products?page=1&pageSize=10",
               "host": [
                 "{{base_url}}"
               ],
@@ -595,14 +430,7 @@
                 }
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{admin_token}}"
@@ -616,7 +444,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/products",
               "host": [
                 "{{base_url}}"
               ],
@@ -625,16 +452,7 @@
                 "admin",
                 "products"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -643,7 +461,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/products",
               "host": [
                 "{{base_url}}"
               ],
@@ -653,14 +470,7 @@
                 "products"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{customer_token}}"
@@ -674,7 +484,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/products/999999999",
               "host": [
                 "{{base_url}}"
               ],
@@ -685,14 +494,7 @@
                 "999999999"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{admin_token}}"
@@ -705,7 +507,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/admin/products",
               "host": [
                 "{{base_url}}"
               ],
@@ -714,9 +515,6 @@
                 "admin",
                 "products"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -739,7 +537,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/products/{{crud_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -749,9 +546,6 @@
                 "products",
                 "{{crud_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -766,7 +560,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/admin/products",
               "host": [
                 "{{base_url}}"
               ],
@@ -775,9 +568,6 @@
                 "admin",
                 "products"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -800,7 +590,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/admin/products",
               "host": [
                 "{{base_url}}"
               ],
@@ -809,9 +598,6 @@
                 "admin",
                 "products"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -834,7 +620,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/admin/products",
               "host": [
                 "{{base_url}}"
               ],
@@ -843,9 +628,6 @@
                 "admin",
                 "products"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -868,7 +650,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/admin/products",
               "host": [
                 "{{base_url}}"
               ],
@@ -877,9 +658,6 @@
                 "admin",
                 "products"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -902,7 +680,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/admin/products",
               "host": [
                 "{{base_url}}"
               ],
@@ -911,9 +688,6 @@
                 "admin",
                 "products"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -936,7 +710,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/admin/products",
               "host": [
                 "{{base_url}}"
               ],
@@ -945,9 +718,6 @@
                 "admin",
                 "products"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -970,7 +740,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/products/{{crud_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -980,9 +749,6 @@
                 "products",
                 "{{crud_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1005,7 +771,6 @@
           "request": {
             "method": "DELETE",
             "url": {
-              "raw": "{{base_url}}/api/admin/products/{{crud_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1015,9 +780,6 @@
                 "products",
                 "{{crud_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1032,7 +794,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/products/{{crud_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1042,9 +803,6 @@
                 "products",
                 "{{crud_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1066,7 +824,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/categories",
               "host": [
                 "{{base_url}}"
               ],
@@ -1076,14 +833,7 @@
                 "categories"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{admin_token}}"
@@ -1097,7 +847,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/categories",
               "host": [
                 "{{base_url}}"
               ],
@@ -1106,16 +855,7 @@
                 "admin",
                 "categories"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -1124,7 +864,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/categories",
               "host": [
                 "{{base_url}}"
               ],
@@ -1134,14 +873,7 @@
                 "categories"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{customer_token}}"
@@ -1154,7 +886,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/admin/categories",
               "host": [
                 "{{base_url}}"
               ],
@@ -1163,9 +894,6 @@
                 "admin",
                 "categories"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1188,7 +916,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/categories/{{category_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1198,9 +925,6 @@
                 "categories",
                 "{{category_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1223,7 +947,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/admin/categories",
               "host": [
                 "{{base_url}}"
               ],
@@ -1232,9 +955,6 @@
                 "admin",
                 "categories"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1257,7 +977,6 @@
           "request": {
             "method": "DELETE",
             "url": {
-              "raw": "{{base_url}}/api/admin/categories/{{category_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1267,9 +986,6 @@
                 "categories",
                 "{{category_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1284,7 +1000,6 @@
           "request": {
             "method": "DELETE",
             "url": {
-              "raw": "{{base_url}}/api/admin/categories/{{child_category_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1294,9 +1009,6 @@
                 "categories",
                 "{{child_category_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1318,7 +1030,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/inventory",
               "host": [
                 "{{base_url}}"
               ],
@@ -1328,14 +1039,7 @@
                 "inventory"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{admin_token}}"
@@ -1349,7 +1053,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/inventory/history?page=1&pageSize=10",
               "host": [
                 "{{base_url}}"
               ],
@@ -1370,14 +1073,7 @@
                 }
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{admin_token}}"
@@ -1391,7 +1087,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/products/{{seed_product_id}}/variants",
               "host": [
                 "{{base_url}}"
               ],
@@ -1401,16 +1096,7 @@
                 "{{seed_product_id}}",
                 "variants"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -1419,7 +1105,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/inventory",
               "host": [
                 "{{base_url}}"
               ],
@@ -1428,16 +1113,7 @@
                 "admin",
                 "inventory"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -1445,7 +1121,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/variant-stock?sanPhamId={{fixture_product_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1461,9 +1136,6 @@
                 }
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
               {
                 "key": "Authorization",
@@ -1477,7 +1149,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/variant-stock/by-product/{{fixture_product_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1488,9 +1159,6 @@
                 "by-product",
                 "{{fixture_product_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1505,7 +1173,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/variant-stock/{{variant_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1515,9 +1182,6 @@
                 "variant-stock",
                 "{{variant_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1540,7 +1204,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/variant-stock/{{variant_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1550,9 +1213,6 @@
                 "variant-stock",
                 "{{variant_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1575,7 +1235,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/variant-stock/{{variant_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1585,9 +1244,6 @@
                 "variant-stock",
                 "{{variant_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1610,7 +1266,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/variant-stock/{{variant_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1620,9 +1275,6 @@
                 "variant-stock",
                 "{{variant_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1645,7 +1297,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/variant-stock/{{variant_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1655,9 +1306,6 @@
                 "variant-stock",
                 "{{variant_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1680,7 +1328,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/variant-stock/by-product/{{fixture_product_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1691,9 +1338,6 @@
                 "by-product",
                 "{{fixture_product_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1715,7 +1359,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/customers?page=1&pageSize=10",
               "host": [
                 "{{base_url}}"
               ],
@@ -1735,14 +1378,7 @@
                 }
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{admin_token}}"
@@ -1756,7 +1392,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/customers/999999999",
               "host": [
                 "{{base_url}}"
               ],
@@ -1767,14 +1402,7 @@
                 "999999999"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{admin_token}}"
@@ -1788,7 +1416,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/customers",
               "host": [
                 "{{base_url}}"
               ],
@@ -1798,14 +1425,7 @@
                 "customers"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{customer_token}}"
@@ -1818,7 +1438,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/customers/{{other_customer_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -1828,9 +1447,6 @@
                 "customers",
                 "{{other_customer_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1845,7 +1461,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/customers/{{other_customer_id}}/toggle-status",
               "host": [
                 "{{base_url}}"
               ],
@@ -1856,9 +1471,6 @@
                 "{{other_customer_id}}",
                 "toggle-status"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1873,7 +1485,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/login",
               "host": [
                 "{{base_url}}"
               ],
@@ -1882,9 +1493,6 @@
                 "auth",
                 "login"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1903,7 +1511,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/customers/{{other_customer_id}}/toggle-status",
               "host": [
                 "{{base_url}}"
               ],
@@ -1914,9 +1521,6 @@
                 "{{other_customer_id}}",
                 "toggle-status"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1931,7 +1535,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/auth/login",
               "host": [
                 "{{base_url}}"
               ],
@@ -1940,9 +1543,6 @@
                 "auth",
                 "login"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -1968,7 +1568,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/products?page=1&pageSize=12",
               "host": [
                 "{{base_url}}"
               ],
@@ -1986,16 +1585,7 @@
                   "value": "12"
                 }
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -2004,7 +1594,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/products?search=%C3%81o%20thun%20cotton%20b%C3%A9%20trai",
               "host": [
                 "{{base_url}}"
               ],
@@ -2018,16 +1607,7 @@
                   "value": "Áo thun cotton bé trai"
                 }
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -2036,7 +1616,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/products?search=QA-NOT-FOUND-999",
               "host": [
                 "{{base_url}}"
               ],
@@ -2050,16 +1629,7 @@
                   "value": "QA-NOT-FOUND-999"
                 }
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -2068,7 +1638,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/products?maxPrice=200000&pageSize=100",
               "host": [
                 "{{base_url}}"
               ],
@@ -2086,16 +1655,7 @@
                   "value": "100"
                 }
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -2104,7 +1664,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/products?sortBy=price-asc&pageSize=100",
               "host": [
                 "{{base_url}}"
               ],
@@ -2122,16 +1681,7 @@
                   "value": "100"
                 }
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -2140,7 +1690,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/products/999999999",
               "host": [
                 "{{base_url}}"
               ],
@@ -2149,16 +1698,7 @@
                 "products",
                 "999999999"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -2166,7 +1706,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/products?sizes=56&pageSize=100",
               "host": [
                 "{{base_url}}"
               ],
@@ -2184,11 +1723,7 @@
                   "value": "100"
                 }
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": []
+            }
           }
         },
         {
@@ -2196,7 +1731,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/products?colors=%C4%90en&pageSize=100",
               "host": [
                 "{{base_url}}"
               ],
@@ -2214,11 +1748,7 @@
                   "value": "100"
                 }
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": []
+            }
           }
         },
         {
@@ -2226,7 +1756,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/products?sizes=29&colors=%C4%90en&pageSize=100",
               "host": [
                 "{{base_url}}"
               ],
@@ -2248,11 +1777,7 @@
                   "value": "100"
                 }
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": []
+            }
           }
         },
         {
@@ -2260,7 +1785,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/products?sortBy=price-desc&pageSize=100",
               "host": [
                 "{{base_url}}"
               ],
@@ -2278,11 +1802,7 @@
                   "value": "100"
                 }
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": []
+            }
           }
         }
       ]
@@ -2297,7 +1817,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/cart",
               "host": [
                 "{{base_url}}"
               ],
@@ -2306,14 +1825,7 @@
                 "cart"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{customer_token}}"
@@ -2327,7 +1839,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/cart",
               "host": [
                 "{{base_url}}"
               ],
@@ -2335,16 +1846,7 @@
                 "api",
                 "cart"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -2353,7 +1855,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/cart",
               "host": [
                 "{{base_url}}"
               ],
@@ -2362,14 +1863,7 @@
                 "cart"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -2377,12 +1871,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"productId\": 1,\n  \"size\": \"110\",\n  \"color\": \"Trắng\",\n  \"quantity\": 1\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"productId\": 1,\"size\": \"110\",\"color\": \"Trắng\",\"quantity\": 1}"
             }
           }
         },
@@ -2391,7 +1880,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/cart",
               "host": [
                 "{{base_url}}"
               ],
@@ -2399,9 +1887,6 @@
                 "api",
                 "cart"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2424,7 +1909,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/cart",
               "host": [
                 "{{base_url}}"
               ],
@@ -2432,9 +1916,6 @@
                 "api",
                 "cart"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2457,7 +1938,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/cart",
               "host": [
                 "{{base_url}}"
               ],
@@ -2465,9 +1945,6 @@
                 "api",
                 "cart"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2490,7 +1967,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/cart/{{cart_item_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -2499,9 +1975,6 @@
                 "cart",
                 "{{cart_item_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2524,7 +1997,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/cart/{{cart_item_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -2533,9 +2005,6 @@
                 "cart",
                 "{{cart_item_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2558,7 +2027,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/cart/{{cart_item_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -2567,9 +2035,6 @@
                 "cart",
                 "{{cart_item_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2592,7 +2057,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/cart",
               "host": [
                 "{{base_url}}"
               ],
@@ -2600,9 +2064,6 @@
                 "api",
                 "cart"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2625,7 +2086,6 @@
           "request": {
             "method": "DELETE",
             "url": {
-              "raw": "{{base_url}}/api/cart/{{cart_blue_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -2634,9 +2094,6 @@
                 "cart",
                 "{{cart_blue_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2651,7 +2108,6 @@
           "request": {
             "method": "DELETE",
             "url": {
-              "raw": "{{base_url}}/api/cart",
               "host": [
                 "{{base_url}}"
               ],
@@ -2659,9 +2115,6 @@
                 "api",
                 "cart"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2683,7 +2136,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/coupons",
               "host": [
                 "{{base_url}}"
               ],
@@ -2693,14 +2145,7 @@
                 "coupons"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{admin_token}}"
@@ -2714,7 +2159,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/coupons/validate",
               "host": [
                 "{{base_url}}"
               ],
@@ -2724,14 +2168,7 @@
                 "validate"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{customer_token}}"
@@ -2743,12 +2180,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"code\": \"QA10\",\n  \"orderAmount\": 258000\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"code\": \"QA10\",\"orderAmount\": 258000}"
             }
           }
         },
@@ -2758,7 +2190,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/coupons/validate",
               "host": [
                 "{{base_url}}"
               ],
@@ -2768,14 +2199,7 @@
                 "validate"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{customer_token}}"
@@ -2787,12 +2211,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"code\": \"QA10\",\n  \"orderAmount\": 645000\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"code\": \"QA10\",\"orderAmount\": 645000}"
             }
           }
         },
@@ -2802,7 +2221,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/coupons/validate",
               "host": [
                 "{{base_url}}"
               ],
@@ -2812,14 +2230,7 @@
                 "validate"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{customer_token}}"
@@ -2831,12 +2242,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"code\": \"QA-NOT-FOUND-999\",\n  \"orderAmount\": 258000\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"code\": \"QA-NOT-FOUND-999\",\"orderAmount\": 258000}"
             }
           }
         },
@@ -2845,7 +2251,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/admin/coupons",
               "host": [
                 "{{base_url}}"
               ],
@@ -2854,9 +2259,6 @@
                 "admin",
                 "coupons"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2879,7 +2281,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/admin/coupons",
               "host": [
                 "{{base_url}}"
               ],
@@ -2888,9 +2289,6 @@
                 "admin",
                 "coupons"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2913,7 +2311,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/coupons/{{coupon_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -2923,9 +2320,6 @@
                 "coupons",
                 "{{coupon_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2948,7 +2342,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/coupons/validate",
               "host": [
                 "{{base_url}}"
               ],
@@ -2957,9 +2350,6 @@
                 "coupons",
                 "validate"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -2982,7 +2372,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/coupons/validate",
               "host": [
                 "{{base_url}}"
               ],
@@ -2991,9 +2380,6 @@
                 "coupons",
                 "validate"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3016,7 +2402,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/coupons/validate",
               "host": [
                 "{{base_url}}"
               ],
@@ -3025,9 +2410,6 @@
                 "coupons",
                 "validate"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3050,7 +2432,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/admin/coupons",
               "host": [
                 "{{base_url}}"
               ],
@@ -3059,9 +2440,6 @@
                 "admin",
                 "coupons"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3084,7 +2462,6 @@
           "request": {
             "method": "DELETE",
             "url": {
-              "raw": "{{base_url}}/api/admin/coupons/{{coupon_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -3094,9 +2471,6 @@
                 "coupons",
                 "{{coupon_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3118,7 +2492,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/orders",
               "host": [
                 "{{base_url}}"
               ],
@@ -3127,14 +2500,7 @@
                 "orders"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{customer_token}}"
@@ -3148,7 +2514,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/orders/999999999",
               "host": [
                 "{{base_url}}"
               ],
@@ -3158,14 +2523,7 @@
                 "999999999"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{customer_token}}"
@@ -3179,7 +2537,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/orders",
               "host": [
                 "{{base_url}}"
               ],
@@ -3187,16 +2544,7 @@
                 "api",
                 "orders"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ]
+            }
           }
         },
         {
@@ -3205,7 +2553,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/orders",
               "host": [
                 "{{base_url}}"
               ],
@@ -3214,14 +2561,7 @@
                 "orders"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -3229,12 +2569,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"customerName\": \"QA\",\n  \"customerPhone\": \"0900000001\",\n  \"customerEmail\": \"qa-order@kidstyle.test\",\n  \"customerAddress\": \"QA local\",\n  \"paymentMethod\": \"COD\",\n  \"shippingProvider\": \"mock\",\n  \"shippingServiceCode\": \"standard\",\n  \"shippingFee\": 30000\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\"customerName\": \"QA\",\"customerPhone\": \"0900000001\",\"customerEmail\": \"qa-order@kidstyle.test\",\"customerAddress\": \"QA local\",\"paymentMethod\": \"COD\",\"shippingProvider\": \"mock\",\"shippingServiceCode\": \"standard\",\"shippingFee\": 30000}"
             }
           }
         },
@@ -3243,7 +2578,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/orders",
               "host": [
                 "{{base_url}}"
               ],
@@ -3251,9 +2585,6 @@
                 "api",
                 "orders"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3276,7 +2607,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/orders",
               "host": [
                 "{{base_url}}"
               ],
@@ -3284,9 +2614,6 @@
                 "api",
                 "orders"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3309,7 +2636,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/orders",
               "host": [
                 "{{base_url}}"
               ],
@@ -3317,9 +2643,6 @@
                 "api",
                 "orders"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3342,7 +2665,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/orders",
               "host": [
                 "{{base_url}}"
               ],
@@ -3350,9 +2672,6 @@
                 "api",
                 "orders"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3375,7 +2694,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/orders",
               "host": [
                 "{{base_url}}"
               ],
@@ -3383,9 +2701,6 @@
                 "api",
                 "orders"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3408,7 +2723,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/orders",
               "host": [
                 "{{base_url}}"
               ],
@@ -3416,9 +2730,6 @@
                 "api",
                 "orders"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3441,7 +2752,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/orders",
               "host": [
                 "{{base_url}}"
               ],
@@ -3449,9 +2759,6 @@
                 "api",
                 "orders"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3474,7 +2781,6 @@
           "request": {
             "method": "POST",
             "url": {
-              "raw": "{{base_url}}/api/orders",
               "host": [
                 "{{base_url}}"
               ],
@@ -3482,9 +2788,6 @@
                 "api",
                 "orders"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3507,7 +2810,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/orders/{{order_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -3516,9 +2818,6 @@
                 "orders",
                 "{{order_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3533,7 +2832,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/cart",
               "host": [
                 "{{base_url}}"
               ],
@@ -3541,9 +2839,6 @@
                 "api",
                 "cart"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3558,7 +2853,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/orders/{{order_id}}/cancel",
               "host": [
                 "{{base_url}}"
               ],
@@ -3568,9 +2862,6 @@
                 "{{order_id}}",
                 "cancel"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3585,7 +2876,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/orders/{{order_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -3594,9 +2884,6 @@
                 "orders",
                 "{{order_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3618,7 +2905,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/orders?page=1&pageSize=10",
               "host": [
                 "{{base_url}}"
               ],
@@ -3638,14 +2924,7 @@
                 }
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{admin_token}}"
@@ -3659,7 +2938,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/orders/999999999",
               "host": [
                 "{{base_url}}"
               ],
@@ -3670,14 +2948,7 @@
                 "999999999"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{admin_token}}"
@@ -3691,7 +2962,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/orders/stats",
               "host": [
                 "{{base_url}}"
               ],
@@ -3702,14 +2972,7 @@
                 "stats"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{admin_token}}"
@@ -3723,7 +2986,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/orders",
               "host": [
                 "{{base_url}}"
               ],
@@ -3733,14 +2995,7 @@
                 "orders"
               ]
             },
-            "auth": {
-              "type": "noauth"
-            },
             "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
               {
                 "key": "Authorization",
                 "value": "Bearer {{customer_token}}"
@@ -3753,7 +3008,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/orders/{{admin_order_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -3763,9 +3017,6 @@
                 "orders",
                 "{{admin_order_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3780,7 +3031,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/orders/{{admin_order_id}}/status",
               "host": [
                 "{{base_url}}"
               ],
@@ -3791,9 +3041,6 @@
                 "{{admin_order_id}}",
                 "status"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3816,7 +3063,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/orders/{{admin_order_id}}/status",
               "host": [
                 "{{base_url}}"
               ],
@@ -3827,9 +3073,6 @@
                 "{{admin_order_id}}",
                 "status"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3852,7 +3095,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/orders/{{admin_order_id}}/status",
               "host": [
                 "{{base_url}}"
               ],
@@ -3863,9 +3105,6 @@
                 "{{admin_order_id}}",
                 "status"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3888,7 +3127,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/orders/{{admin_order_id}}/status",
               "host": [
                 "{{base_url}}"
               ],
@@ -3899,9 +3137,6 @@
                 "{{admin_order_id}}",
                 "status"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3924,7 +3159,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/orders/{{admin_order_id}}/status",
               "host": [
                 "{{base_url}}"
               ],
@@ -3935,9 +3169,6 @@
                 "{{admin_order_id}}",
                 "status"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3960,7 +3191,6 @@
           "request": {
             "method": "PUT",
             "url": {
-              "raw": "{{base_url}}/api/admin/orders/{{admin_cancel_id}}/status",
               "host": [
                 "{{base_url}}"
               ],
@@ -3971,9 +3201,6 @@
                 "{{admin_cancel_id}}",
                 "status"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -3996,7 +3223,6 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/api/admin/orders/{{admin_cancel_id}}",
               "host": [
                 "{{base_url}}"
               ],
@@ -4006,9 +3232,6 @@
                 "orders",
                 "{{admin_cancel_id}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             },
             "header": [
               {
@@ -4027,14 +3250,14 @@
       "script": {
         "type": "text/javascript",
         "exec": [
-          "const meta={\"TC-API-01-01\":{\"status\":200,\"requires\":[\"customer_email\",\"customer_password\"]},\"TC-API-01-02\":{\"status\":200,\"requires\":[\"admin_email\",\"admin_password\"]},\"TC-API-01-03\":{\"status\":401,\"requires\":[]},\"TC-API-01-04\":{\"status\":401,\"requires\":[]},\"TC-API-01-05\":{\"status\":400,\"requires\":[]},\"TC-API-01-06\":{\"status\":400,\"requires\":[]},\"TC-API-01-07\":{\"status\":400,\"requires\":[]},\"TC-API-01-08\":{\"status\":400,\"requires\":[]},\"TC-API-01-09\":{\"status\":200,\"requires\":[\"customer_email\",\"customer_token\"]},\"TC-API-01-10\":{\"status\":401,\"requires\":[]},\"TC-API-01-11\":{\"status\":401,\"requires\":[]},\"TC-API-01-12\":{\"status\":200,\"requires\":[\"refresh_token\"]},\"TC-API-01-13\":{\"status\":401,\"requires\":[]},\"TC-API-02-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-02-02\":{\"status\":401,\"requires\":[]},\"TC-API-02-03\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-02-04\":{\"status\":404,\"requires\":[\"admin_token\"]},\"TC-API-03-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-03-02\":{\"status\":401,\"requires\":[]},\"TC-API-03-03\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-04-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-04-02\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-04-03\":{\"status\":200,\"requires\":[\"seed_product_id\"]},\"TC-API-04-04\":{\"status\":401,\"requires\":[]},\"TC-API-05-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-05-02\":{\"status\":404,\"requires\":[\"admin_token\"]},\"TC-API-05-03\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-06-01\":{\"status\":200,\"requires\":[]},\"TC-API-06-02\":{\"status\":200,\"requires\":[]},\"TC-API-06-03\":{\"status\":200,\"requires\":[]},\"TC-API-06-04\":{\"status\":200,\"requires\":[]},\"TC-API-06-05\":{\"status\":200,\"requires\":[]},\"TC-API-06-06\":{\"status\":404,\"requires\":[]},\"TC-API-07-01\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-07-02\":{\"status\":401,\"requires\":[]},\"TC-API-07-03\":{\"status\":401,\"requires\":[]},\"TC-API-08-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-08-02\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-08-03\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-08-04\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-09-01\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-09-02\":{\"status\":404,\"requires\":[\"customer_token\"]},\"TC-API-09-03\":{\"status\":401,\"requires\":[]},\"TC-API-09-04\":{\"status\":401,\"requires\":[]},\"TC-API-10-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-10-02\":{\"status\":404,\"requires\":[\"admin_token\"]},\"TC-API-10-03\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-10-04\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-01-14\":{\"status\":400,\"requires\":[\"registration_email\",\"registration_phone\",\"registration_password\",\"registration_otp\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-01-15\":{\"status\":200,\"requires\":[\"registration_email\",\"registration_phone\",\"registration_password\",\"registration_otp\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-05\":{\"status\":200,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-06\":{\"status\":200,\"requires\":[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-07\":{\"status\":409,\"requires\":[\"fixture_category_id\",\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-08\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-09\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-10\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-11\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-12\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-13\":{\"status\":200,\"requires\":[\"fixture_category_id\",\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-14\":{\"status\":204,\"requires\":[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-15\":{\"status\":404,\"requires\":[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-04\":{\"status\":200,\"requires\":[\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-05\":{\"status\":200,\"requires\":[\"category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-06\":{\"status\":200,\"requires\":[\"category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-07\":{\"status\":409,\"requires\":[\"category_id\",\"child_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-08\":{\"status\":204,\"requires\":[\"child_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-05\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-06\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-07\":{\"status\":400,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-08\":{\"status\":400,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-09\":{\"status\":200,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-10\":{\"status\":400,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-11\":{\"status\":200,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-12\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-04\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-05\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-06\":{\"status\":401,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-07\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-08\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-06-07\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-06-08\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-06-09\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-06-10\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-07-04\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-05\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-06\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-07\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-08\":{\"status\":400,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-09\":{\"status\":400,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-10\":{\"status\":400,\"requires\":[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-11\":{\"status\":204,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_blue_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-12\":{\"status\":204,\"requires\":[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-05\":{\"status\":200,\"requires\":[\"date_start\",\"date_end\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-06\":{\"status\":409,\"requires\":[\"date_start\",\"date_end\",\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-07\":{\"status\":200,\"requires\":[\"date_start\",\"date_end\",\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-08\":{\"status\":200,\"requires\":[\"coupon_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-09\":{\"status\":200,\"requires\":[\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-10\":{\"status\":200,\"requires\":[\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-11\":{\"status\":400,\"requires\":[\"date_start\",\"date_end\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-12\":{\"status\":204,\"requires\":[\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-05\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-06\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-07\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-08\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-09\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-10\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-11\":{\"status\":201,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-12\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-13\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-14\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-15\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-16\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-05\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-06\":{\"status\":409,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-07\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-08\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-09\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-10\":{\"status\":409,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-11\":{\"status\":200,\"requires\":[\"admin_cancel_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-12\":{\"status\":200,\"requires\":[\"admin_cancel_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true}};",
+          "const meta=Object.fromEntries(Object.entries(JSON.parse(pm.collectionVariables.get('qa_specs'))).map(([k,v])=>['TC-API-'+k,{status:v[0],requires:v[1],mutation:!!v[2]}]));",
           "const id=pm.info.requestName.split(\" \")[0];",
           "const spec=meta[id];",
           "const missing=(spec?.requires||[]).filter(k=>!pm.variables.get(k));",
           "const local=pm.variables.get('base_url')==='http://localhost:5155';",
           "const owned=!spec?.mutation||(pm.variables.get('qa_ready')==='yes'&&/^[A-Z0-9]{8}$/.test(pm.variables.get('run_id')||'')&&/^qa-pm-[a-z0-9]+@kidstyle\\.test$/.test(pm.variables.get('customer_email')||''));",
           "if(!local||!owned||missing.length){console.warn('NOT RUN '+id+': local QA variables missing '+missing.join(', '));pm.execution.skipRequest();}",
-          "if(id==='TC-API-09-10'&&local&&owned&&!missing.length){const res=await pm.sendRequest({url:pm.variables.get('base_url')+'/api/cart',method:'POST',header:{Authorization:'Bearer '+pm.variables.get('customer_token'),'Content-Type':'application/json'},body:{mode:'raw',raw:JSON.stringify({productId:Number(pm.variables.get('fixture_product_id')),size:'110',color:'Trắng',quantity:2})}});if(res.code!==200||res.json().quantity!==2)throw new Error('QA cart preparation failed');}"
+          "if(id==='TC-API-09-10'&&local&&owned&&!missing.length){pm.sendRequest({url:pm.variables.get('base_url')+'/api/cart',method:'POST',header:{Authorization:'Bearer '+pm.variables.get('customer_token'),'Content-Type':'application/json'},body:{mode:'raw',raw:JSON.stringify({productId:Number(pm.variables.get('fixture_product_id')),size:'110',color:'Trắng',quantity:2})}},(err,res)=>{if(err||res.code!==200||res.json().quantity!==2)throw new Error('QA cart preparation failed');});}"
         ]
       }
     },
@@ -4043,7 +3266,7 @@
       "script": {
         "type": "text/javascript",
         "exec": [
-          "const meta={\"TC-API-01-01\":{\"status\":200,\"requires\":[\"customer_email\",\"customer_password\"]},\"TC-API-01-02\":{\"status\":200,\"requires\":[\"admin_email\",\"admin_password\"]},\"TC-API-01-03\":{\"status\":401,\"requires\":[]},\"TC-API-01-04\":{\"status\":401,\"requires\":[]},\"TC-API-01-05\":{\"status\":400,\"requires\":[]},\"TC-API-01-06\":{\"status\":400,\"requires\":[]},\"TC-API-01-07\":{\"status\":400,\"requires\":[]},\"TC-API-01-08\":{\"status\":400,\"requires\":[]},\"TC-API-01-09\":{\"status\":200,\"requires\":[\"customer_email\",\"customer_token\"]},\"TC-API-01-10\":{\"status\":401,\"requires\":[]},\"TC-API-01-11\":{\"status\":401,\"requires\":[]},\"TC-API-01-12\":{\"status\":200,\"requires\":[\"refresh_token\"]},\"TC-API-01-13\":{\"status\":401,\"requires\":[]},\"TC-API-02-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-02-02\":{\"status\":401,\"requires\":[]},\"TC-API-02-03\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-02-04\":{\"status\":404,\"requires\":[\"admin_token\"]},\"TC-API-03-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-03-02\":{\"status\":401,\"requires\":[]},\"TC-API-03-03\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-04-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-04-02\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-04-03\":{\"status\":200,\"requires\":[\"seed_product_id\"]},\"TC-API-04-04\":{\"status\":401,\"requires\":[]},\"TC-API-05-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-05-02\":{\"status\":404,\"requires\":[\"admin_token\"]},\"TC-API-05-03\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-06-01\":{\"status\":200,\"requires\":[]},\"TC-API-06-02\":{\"status\":200,\"requires\":[]},\"TC-API-06-03\":{\"status\":200,\"requires\":[]},\"TC-API-06-04\":{\"status\":200,\"requires\":[]},\"TC-API-06-05\":{\"status\":200,\"requires\":[]},\"TC-API-06-06\":{\"status\":404,\"requires\":[]},\"TC-API-07-01\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-07-02\":{\"status\":401,\"requires\":[]},\"TC-API-07-03\":{\"status\":401,\"requires\":[]},\"TC-API-08-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-08-02\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-08-03\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-08-04\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-09-01\":{\"status\":200,\"requires\":[\"customer_token\"]},\"TC-API-09-02\":{\"status\":404,\"requires\":[\"customer_token\"]},\"TC-API-09-03\":{\"status\":401,\"requires\":[]},\"TC-API-09-04\":{\"status\":401,\"requires\":[]},\"TC-API-10-01\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-10-02\":{\"status\":404,\"requires\":[\"admin_token\"]},\"TC-API-10-03\":{\"status\":200,\"requires\":[\"admin_token\"]},\"TC-API-10-04\":{\"status\":403,\"requires\":[\"customer_token\"]},\"TC-API-01-14\":{\"status\":400,\"requires\":[\"registration_email\",\"registration_phone\",\"registration_password\",\"registration_otp\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-01-15\":{\"status\":200,\"requires\":[\"registration_email\",\"registration_phone\",\"registration_password\",\"registration_otp\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-05\":{\"status\":200,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-06\":{\"status\":200,\"requires\":[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-07\":{\"status\":409,\"requires\":[\"fixture_category_id\",\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-08\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-09\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-10\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-11\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-12\":{\"status\":400,\"requires\":[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-13\":{\"status\":200,\"requires\":[\"fixture_category_id\",\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-14\":{\"status\":204,\"requires\":[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-02-15\":{\"status\":404,\"requires\":[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-04\":{\"status\":200,\"requires\":[\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-05\":{\"status\":200,\"requires\":[\"category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-06\":{\"status\":200,\"requires\":[\"category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-07\":{\"status\":409,\"requires\":[\"category_id\",\"child_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-03-08\":{\"status\":204,\"requires\":[\"child_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-05\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-06\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-07\":{\"status\":400,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-08\":{\"status\":400,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-09\":{\"status\":200,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-10\":{\"status\":400,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-11\":{\"status\":200,\"requires\":[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-04-12\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-04\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-05\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-06\":{\"status\":401,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-07\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-05-08\":{\"status\":200,\"requires\":[\"other_customer_id\",\"other_email\",\"other_password\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-06-07\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-06-08\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-06-09\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-06-10\":{\"status\":200,\"requires\":[],\"mutation\":false},\"TC-API-07-04\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-05\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-06\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-07\":{\"status\":200,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-08\":{\"status\":400,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-09\":{\"status\":400,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-10\":{\"status\":400,\"requires\":[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-11\":{\"status\":204,\"requires\":[\"fixture_product_id\",\"customer_email\",\"cart_blue_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-07-12\":{\"status\":204,\"requires\":[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-05\":{\"status\":200,\"requires\":[\"date_start\",\"date_end\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-06\":{\"status\":409,\"requires\":[\"date_start\",\"date_end\",\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-07\":{\"status\":200,\"requires\":[\"date_start\",\"date_end\",\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-08\":{\"status\":200,\"requires\":[\"coupon_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-09\":{\"status\":200,\"requires\":[\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-10\":{\"status\":200,\"requires\":[\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-11\":{\"status\":400,\"requires\":[\"date_start\",\"date_end\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-08-12\":{\"status\":204,\"requires\":[\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-05\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-06\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-07\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-08\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-09\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-10\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-11\":{\"status\":201,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-12\":{\"status\":400,\"requires\":[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-13\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-14\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-15\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-09-16\":{\"status\":200,\"requires\":[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-05\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-06\":{\"status\":409,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-07\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-08\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-09\":{\"status\":200,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-10\":{\"status\":409,\"requires\":[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-11\":{\"status\":200,\"requires\":[\"admin_cancel_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true},\"TC-API-10-12\":{\"status\":200,\"requires\":[\"admin_cancel_id\",\"admin_token\",\"qa_ready\",\"run_id\"],\"mutation\":true}};",
+          "const meta=Object.fromEntries(Object.entries(JSON.parse(pm.collectionVariables.get('qa_specs'))).map(([k,v])=>['TC-API-'+k,{status:v[0],requires:v[1],mutation:!!v[2]}]));",
           "const id=pm.info.requestName.split(\" \")[0];",
           "pm.test(id+\" HTTP status\",()=>pm.response.to.have.status(meta[id].status));",
           "if(pm.response.code===meta[id].status){",
@@ -4145,7 +3368,7 @@
           "case 'TC-API-10-11': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.trangThai).to.eql(\"cancelled\"); }); break; }",
           "case 'TC-API-10-12': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.id).to.eql(Number(pm.variables.get('admin_cancel_id')));pm.expect(b.trangThai).to.eql(\"cancelled\"); }); break; }",
           "}}",
-          "if(id==='TC-API-01-15'&&pm.response.code===200){const res=await pm.sendRequest({url:pm.variables.get('base_url')+'/api/auth/register',method:'POST',header:{'Content-Type':'application/json'},body:{mode:'raw',raw:pm.variables.replaceIn(pm.request.body.raw)}});pm.test('Email đã tồn tại, không tạo trùng',()=>{pm.expect(res.code).to.eql(400);pm.expect(res.json().message).to.include('Email đã được sử dụng');});}"
+          "if(id==='TC-API-01-15'&&pm.response.code===200){pm.sendRequest({url:pm.variables.get('base_url')+'/api/auth/register',method:'POST',header:{'Content-Type':'application/json'},body:{mode:'raw',raw:pm.variables.replaceIn(pm.request.body.raw)}},(err,res)=>{pm.test('Email đã tồn tại, không tạo trùng',()=>{pm.expect(err).to.not.exist;pm.expect(res.code).to.eql(400);pm.expect(res.json().message).to.include('Email đã được sử dụng');});});}"
         ]
       }
     }
@@ -4162,6 +3385,10 @@
     {
       "key": "seed_product_id",
       "value": "1"
+    },
+    {
+      "key": "qa_specs",
+      "value": "{\"01-01\":[200,[\"customer_email\",\"customer_password\"],0],\"01-02\":[200,[\"admin_email\",\"admin_password\"],0],\"01-03\":[401,[],0],\"01-04\":[401,[],0],\"01-05\":[400,[],0],\"01-06\":[400,[],0],\"01-07\":[400,[],0],\"01-08\":[400,[],0],\"01-09\":[200,[\"customer_email\",\"customer_token\"],0],\"01-10\":[401,[],0],\"01-11\":[401,[],0],\"01-12\":[200,[\"refresh_token\"],0],\"01-13\":[401,[],0],\"02-01\":[200,[\"admin_token\"],0],\"02-02\":[401,[],0],\"02-03\":[403,[\"customer_token\"],0],\"02-04\":[404,[\"admin_token\"],0],\"03-01\":[200,[\"admin_token\"],0],\"03-02\":[401,[],0],\"03-03\":[403,[\"customer_token\"],0],\"04-01\":[200,[\"admin_token\"],0],\"04-02\":[200,[\"admin_token\"],0],\"04-03\":[200,[\"seed_product_id\"],0],\"04-04\":[401,[],0],\"05-01\":[200,[\"admin_token\"],0],\"05-02\":[404,[\"admin_token\"],0],\"05-03\":[403,[\"customer_token\"],0],\"06-01\":[200,[],0],\"06-02\":[200,[],0],\"06-03\":[200,[],0],\"06-04\":[200,[],0],\"06-05\":[200,[],0],\"06-06\":[404,[],0],\"07-01\":[200,[\"customer_token\"],0],\"07-02\":[401,[],0],\"07-03\":[401,[],0],\"08-01\":[200,[\"admin_token\"],0],\"08-02\":[200,[\"customer_token\"],0],\"08-03\":[200,[\"customer_token\"],0],\"08-04\":[200,[\"customer_token\"],0],\"09-01\":[200,[\"customer_token\"],0],\"09-02\":[404,[\"customer_token\"],0],\"09-03\":[401,[],0],\"09-04\":[401,[],0],\"10-01\":[200,[\"admin_token\"],0],\"10-02\":[404,[\"admin_token\"],0],\"10-03\":[200,[\"admin_token\"],0],\"10-04\":[403,[\"customer_token\"],0],\"01-14\":[400,[\"registration_email\",\"registration_phone\",\"registration_password\",\"registration_otp\",\"qa_ready\",\"run_id\"],1],\"01-15\":[200,[\"registration_email\",\"registration_phone\",\"registration_password\",\"registration_otp\",\"qa_ready\",\"run_id\"],1],\"02-05\":[200,[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"02-06\":[200,[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"02-07\":[409,[\"fixture_category_id\",\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"02-08\":[400,[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"02-09\":[400,[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"02-10\":[400,[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"02-11\":[400,[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"02-12\":[400,[\"fixture_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"02-13\":[200,[\"fixture_category_id\",\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"02-14\":[204,[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"02-15\":[404,[\"crud_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"03-04\":[200,[\"admin_token\",\"qa_ready\",\"run_id\"],1],\"03-05\":[200,[\"category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"03-06\":[200,[\"category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"03-07\":[409,[\"category_id\",\"child_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"03-08\":[204,[\"child_category_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"04-05\":[200,[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"04-06\":[200,[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"04-07\":[400,[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"04-08\":[400,[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"04-09\":[200,[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"04-10\":[400,[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"04-11\":[200,[\"variant_id\",\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"04-12\":[200,[\"fixture_product_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"05-04\":[200,[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"05-05\":[200,[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"05-06\":[401,[\"other_customer_id\",\"other_email\",\"other_password\",\"qa_ready\",\"run_id\"],1],\"05-07\":[200,[\"other_customer_id\",\"other_email\",\"other_password\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"05-08\":[200,[\"other_customer_id\",\"other_email\",\"other_password\",\"qa_ready\",\"run_id\"],1],\"06-07\":[200,[],0],\"06-08\":[200,[],0],\"06-09\":[200,[],0],\"06-10\":[200,[],0],\"07-04\":[200,[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"07-05\":[200,[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"07-06\":[200,[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"07-07\":[200,[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"07-08\":[400,[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"07-09\":[400,[\"fixture_product_id\",\"customer_email\",\"cart_item_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"07-10\":[400,[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"07-11\":[204,[\"fixture_product_id\",\"customer_email\",\"cart_blue_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"07-12\":[204,[\"fixture_product_id\",\"customer_email\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"08-05\":[200,[\"date_start\",\"date_end\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"08-06\":[409,[\"date_start\",\"date_end\",\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"08-07\":[200,[\"date_start\",\"date_end\",\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"08-08\":[200,[\"coupon_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"08-09\":[200,[\"customer_token\",\"qa_ready\",\"run_id\"],1],\"08-10\":[200,[\"customer_token\",\"qa_ready\",\"run_id\"],1],\"08-11\":[400,[\"date_start\",\"date_end\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"08-12\":[204,[\"coupon_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"09-05\":[400,[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"09-06\":[400,[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"09-07\":[400,[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"09-08\":[400,[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"09-09\":[400,[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"09-10\":[400,[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"09-11\":[201,[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"09-12\":[400,[\"customer_email\",\"customer_phone\",\"fixture_product_id\",\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"09-13\":[200,[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"09-14\":[200,[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"09-15\":[200,[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"09-16\":[200,[\"order_id\",\"customer_token\",\"qa_ready\",\"run_id\"],1],\"10-05\":[200,[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"10-06\":[409,[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"10-07\":[200,[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"10-08\":[200,[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"10-09\":[200,[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"10-10\":[409,[\"admin_order_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"10-11\":[200,[\"admin_cancel_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1],\"10-12\":[200,[\"admin_cancel_id\",\"admin_token\",\"qa_ready\",\"run_id\"],1]}"
     }
   ]
 }
