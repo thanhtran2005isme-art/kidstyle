@@ -99,6 +99,27 @@ class CustomerAuthChecks extends MarketingChecks {
     KeywordUtil.markErrorAndStop('BLOCKED [ĐK]: không tìm thấy link đúng tài khoản QA trong email mock local.')
     ''
   }
+  String requestQaOtp(Map a){
+    assert a.email==~ /reg-[a-z0-9]+@kidstyle\.test/
+    assert base.startsWith('http://localhost:')
+    assert value(regEmail()).trim().equalsIgnoreCase(a.email)
+    click(b('Nhận OTP'))
+    visible(x("//div[contains(normalize-space(.),'Đã gửi OTP tới') and strong]"))
+    File f=mockLog()
+    for(int i=0;i<12;i++){
+      def messages=f.getText('UTF-8').split('====== EMAIL \\(mock\\) ======').findAll{part->part.readLines().any{line->line.trim()=="To     : "+a.email}}
+      for(String msg:messages.reverse()){
+        def match=(msg =~ /(?s)>\s*([1-9][0-9]{5})\s*<\/div>/)
+        if(match.find())return match.group(1)
+      }
+      W.delay(1)
+    }
+    KeywordUtil.markErrorAndStop('BLOCKED [ĐK]: Không nhận được OTP cho email QA từ mock local.')
+    ''
+  }
+  void enterOtpIfRequired(Map a){
+    if(W.verifyElementPresent(b('Nhận OTP'),2,FH.OPTIONAL))type(ph('6 chữ số'),requestQaOtp(a))
+  }
   void verifyRegistration(Map a){
     visible(notice('Đăng ký thành công'));visible(identifier())
     assert userCount(a.email)==1
@@ -121,7 +142,7 @@ class CustomerAuthChecks extends MarketingChecks {
     try{
       registrationPage()
       switch(tc){
-        case 1: enterReg(a);submitReg();verifyRegistration(a);break
+        case 1: enterReg(a);enterOtpIfRequired(a);submitReg();verifyRegistration(a);break
         case 2: submitReg();visible(notice('Vui lòng nhập đầy đủ thông tin'));break
         case 3: enterReg(a,[name:'']);submitReg();visible(notice('Vui lòng nhập đầy đủ thông tin'));break
         case 4: enterReg(a,[email:'abc@']);submitReg();visible(notice('Email không hợp lệ'));break
@@ -131,13 +152,21 @@ class CustomerAuthChecks extends MarketingChecks {
         case 8: enterReg(a,[password:'Abc123!',confirm:'Abc123!']);submitReg();visible(notice('Mật khẩu cần tối thiểu 8 ký tự'));break
         case 9: enterReg(a,[confirm:'QA-other!123']);submitReg();visible(notice('Mật khẩu xác nhận không khớp'));break
         case 10: enterReg(a,[:],false);submitReg();visible(notice('Vui lòng đồng ý điều khoản sử dụng'));break
-        case 11: enterReg(a,[name:'  '+a.name+'  ',email:a.email.toUpperCase()]);submitReg();verifyRegistration(a);break
+        case 11: enterReg(a,[name:'  '+a.name+'  ',email:a.email.toUpperCase()]);enterOtpIfRequired(a);submitReg();verifyRegistration(a);break
         case 12:
           if(!W.verifyElementPresent(b('Nhận OTP'),2,FH.OPTIONAL)){W.takeScreenshot();KeywordUtil.markErrorAndStop('BLOCKED [ĐK]: VITE_REQUIRE_OTP_REGISTER không bật, không có nút nhận OTP.')}
-          KeywordUtil.markErrorAndStop('BLOCKED [ĐK]: OTP đang bật nhưng chưa xác nhận hộp thư QA và cấu hình OTP đồng bộ.');break
+          enterReg(a)
+          String otp=requestQaOtp(a)
+          type(ph('6 chữ số'),'000000');submitReg()
+          visible(notice('Mã OTP không đúng hoặc đã hết hạn'));visible(regName())
+          assert userCount(a.email)==0 && totalUsers()==before
+          W.takeScreenshot()
+          type(ph('6 chữ số'),otp);submitReg();verifyRegistration(a)
+          assert sql("SELECT EmailDaXacThuc FROM NguoiDung WHERE Email="+q(a.email)+";")=='1'
+          break
         default: assert false:'Unknown TS16'
       }
-      if(tc in [1,11]){assert totalUsers()==before+1L}
+      if(tc in [1,11,12]){assert totalUsers()==before+1L}
       else{visible(regName());assert userCount(a.email)==0;assert totalUsers()==before}
       assert seedHash()==fingerprint
       W.takeScreenshot()
