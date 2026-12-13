@@ -16,3 +16,8 @@ SQL verified original 12 QA-KS seed products and 72 seed variant records; curren
 - 20261213_155207: all 30 recorded ERROR before execution due to SWTError: No more handles; no website assertions executed. Isolated 20261213_155428 could not execute.
 - After Katalon session recovery, TC18-01 20261213_160652 revealed a Groovy SQL regex anchor compilation error. First patch 140d73f did not resolve it; restored correct literal in 6920b0a. 20261213_160858 revealed inherited filter method signature collision; fixed in 00b1d1e by renaming catalogFilter. 
 - TC18-01 20261213_160948 PASS 1/1 after both corrections; original 12 seed rows plus actual active child catalog reconciled. Full 30-case run 20261213_161025 submitted, pending report. Cumulative confirmed PASS 181/280, 2 conditional BLOCKED, 29 not accepted yet, 68 unimplemented.
+
+## Final acceptance
+- Full run 20261213_161025 completed at 16:14:25 ICT: 29/30 PASS, 1 ERROR, 0 FAIL, duration 239.259s. TS18-01–17 and all TS19-01–12 passed. TC18-18 stopped before page reconciliation because SQL rows used numeric IDs but QaFixtures returned a string ID; the fixture was present in SQL.
+- 6efd50b: compare the numeric fixture ID and exact owned SKU, retaining all pagination, page size, ordered ID, duplicate and return-page checks. Targeted retest 20261213_161556 completed PASS 1/1, 0 FAIL/ERROR. Consolidated TS18 18/18 PASS, TS19 12/12 PASS from latest per-case evidence, not a fresh full-suite rerun after the final keyword fix.
+- Total accepted 210/280 PASS (75%), 2 conditional BLOCKED (TC12-04, TC16-12), 68 not implemented. Authored 212/280 across 19/25 planned suites. Next TS20 cart (14 cases), TS21 checkout/payment (18 cases).
