@@ -73,6 +73,10 @@ class CouponChecks extends MarketingChecks {
     click(b('Lưu coupon'));W.waitForElementNotPresent(css('.marketing-modal'),60);W.verifyElementNotPresent(css('.marketing-modal'),2)
     findCoupon(key);visible(cr(key));assert W.findWebElements(cr(key),5).size()==1
   }
+  void seedForCoupon(String key,String kind,int val,int min=100000,int limit=100){
+    QaFixtures.coupon(key,kind,val,min,limit)
+    go('/admin/coupons',cs());findCoupon(key);visible(cr(key))
+  }
   void openEdit(String key){findCoupon(key);click(action(key,'Chỉnh sửa'));visible(cf('Ma coupon'))}
   void verifyForm(String key,String kind,String val,int min,int limit){
     go('/admin/coupons',cs());openEdit(key);W.verifyEqual(value(cf('Ma coupon')),key);W.verifyEqual(value(cf('Loai giảm giá','select')),kind)
@@ -141,18 +145,18 @@ class CouponChecks extends MarketingChecks {
           assert err.contains(tc==4?'Cần nhập':tc==5?'đã tồn tại':tc==8?'Ngày hết hạn':'Giá trị giảm giá không hợp lệ')
           W.takeScreenshot();click(css('.marketing-modal .modal-close'));W.waitForElementNotPresent(css('.marketing-modal'),60);findCoupon(key);W.verifyElementNotPresent(cr(key),2);break
         case 9:
-          attempted=true;QaFixtures.coupon(key,'percent',15);openEdit(key);rawNumber(cf('Giá trị'),'20');rawNumber(cf('Don tối thiểu'),'200000');click(b('Lưu coupon'));W.waitForElementNotPresent(css('.marketing-modal'),60)
+          attempted=true;seedForCoupon(key,'percent',15);openEdit(key);rawNumber(cf('Giá trị'),'20');rawNumber(cf('Don tối thiểu'),'200000');click(b('Lưu coupon'));W.waitForElementNotPresent(css('.marketing-modal'),60)
           verifyForm(key,'percent','20',200000,100);assert cell(key,'.marketing-value-cell').contains('20%');break
         case 10:
-          attempted=true;QaFixtures.coupon(key,'fixed',20000,100000,1);p=prepareProduct();a=QaFixtures.account(newAccount());loginQA(a)
+          attempted=true;seedForCoupon(key,'fixed',20000,100000,1);p=prepareProduct();a=QaFixtures.account(newAccount());loginQA(a)
           order=submitWithCoupon(a,p,key);findCoupon(key);W.verifyEqual(cell(key,'.marketing-progress-cell strong'),'1/1');assert W.findWebElement(cr(key),5).findElement(By.cssSelector('.marketing-status-pill')).getAttribute('class').contains('exhausted')
           rejectCheckoutCoupon(a,p,key,'Mã giảm giá đã hết lượt sử dụng');findCoupon(key);W.verifyEqual(cell(key,'.marketing-progress-cell strong'),'1/1');break
         case 11:
-          attempted=true;QaFixtures.coupon(key,'percent',15);findCoupon(key);click(action(key,'Tạm dừng / tiếp tục'));visible(x("//tr[.//strong[normalize-space(.)='"+key+"']]//span[contains(@class,'marketing-status-pill') and contains(@class,'paused')]"))
+          attempted=true;seedForCoupon(key,'percent',15);findCoupon(key);click(action(key,'Tạm dừng / tiếp tục'));visible(x("//tr[.//strong[normalize-space(.)='"+key+"']]//span[contains(@class,'marketing-status-pill') and contains(@class,'paused')]"))
           findCoupon(key);assert cell(key,'.marketing-status-pill').equalsIgnoreCase('Tạm dừng')
           p=prepareProduct();a=QaFixtures.account(newAccount());loginQA(a);rejectCheckoutCoupon(a,p,key,'Mã giảm giá không tồn tại');break
         case 12:
-          attempted=true;QaFixtures.coupon(key,'fixed',20000);ordersPage();def before=W.getText(css('.orders-overview-card:first-child strong'));deleteCoupon(key);attempted=false
+          attempted=true;seedForCoupon(key,'fixed',20000);ordersPage();def before=W.getText(css('.orders-overview-card:first-child strong'));deleteCoupon(key);attempted=false
           ordersPage();W.verifyEqual(W.getText(css('.orders-overview-card:first-child strong')),before);break
         default: assert false:'Unknown TS10 case'
       }
