@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { PiCheckCircleFill, PiXCircleFill, PiSpinnerGapBold } from 'react-icons/pi';
 import { authApi } from '../services/api/authApi';
@@ -11,13 +11,21 @@ export default function VerifyEmail() {
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
   const [message, setMessage] = useState('');
 
+  // One request per token in this component, including StrictMode effect replay.
+  const verification = useRef<{ token: string; request: ReturnType<typeof authApi.verifyEmail> } | null>(null);
   useEffect(() => {
     if (!token) {
       setStatus('error');
       setMessage('Link không hợp lệ.');
       return;
     }
-    void authApi.verifyEmail(token).then((r) => {
+    setStatus('loading');
+    if (verification.current?.token !== token) {
+      verification.current = { token, request: authApi.verifyEmail(token) };
+    }
+    let active = true;
+    void verification.current.request.then((r) => {
+      if (!active) return;
       if (r.success && r.data) {
         setStatus('success');
         setMessage(r.data.message);
@@ -25,7 +33,10 @@ export default function VerifyEmail() {
         setStatus('error');
         setMessage(r.error || 'Xác thực thất bại');
       }
+    }).catch(() => {
+      if (active) { setStatus('error'); setMessage('Không thể xác thực email. Vui lòng thử lại.'); }
     });
+    return () => { active = false; };
   }, [token]);
 
   return (
