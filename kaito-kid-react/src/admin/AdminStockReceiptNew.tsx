@@ -123,11 +123,11 @@ export default function AdminStockReceiptNew() {
       return;
     }
     for (const line of lines) {
-      if (line.soLuong <= 0) {
-        notify({ tone: 'error', message: `Sản phẩm "${line.tenSanPham}" có số lượng <= 0.` });
+      if (!Number.isSafeInteger(line.soLuong) || line.soLuong <= 0 || line.soLuong > 2147483647) {
+        notify({ tone: 'error', message: `Sản phẩm "${line.tenSanPham}" có số lượng không hợp lệ. Số lượng phải là số nguyên lớn hơn 0.` });
         return;
       }
-      if (line.donGiaNhap < 0) {
+      if (!Number.isFinite(line.donGiaNhap) || line.donGiaNhap < 0) {
         notify({ tone: 'error', message: `Sản phẩm "${line.tenSanPham}" có đơn giá âm.` });
         return;
       }
@@ -327,7 +327,7 @@ export default function AdminStockReceiptNew() {
                         type="number"
                         min="1"
                         value={line.soLuong}
-                        onChange={(e) => updateLine(line.uid, { soLuong: Math.max(1, Number(e.target.value) || 1) })}
+                        onChange={(e) => updateLine(line.uid, { soLuong: Number(e.target.value) })}
                         style={{ width: 70, padding: 6, border: '1px solid #e2e8f0', borderRadius: 4, fontSize: 13, textAlign: 'center' }}
                       />
                     </td>
@@ -337,7 +337,7 @@ export default function AdminStockReceiptNew() {
                         min="0"
                         step="1000"
                         value={line.donGiaNhap}
-                        onChange={(e) => updateLine(line.uid, { donGiaNhap: Math.max(0, Number(e.target.value) || 0) })}
+                        onChange={(e) => updateLine(line.uid, { donGiaNhap: Number(e.target.value) })}
                         style={{ width: 110, padding: 6, border: '1px solid #e2e8f0', borderRadius: 4, fontSize: 13, textAlign: 'right' }}
                       />
                     </td>
