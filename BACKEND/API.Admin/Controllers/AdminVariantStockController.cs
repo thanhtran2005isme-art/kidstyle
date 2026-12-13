@@ -96,7 +96,13 @@ public class AdminVariantStockController(AdminDbContext db) : ControllerBase
     public async Task<IActionResult> AdjustVariant(int id, [FromBody] AdjustVariantDTO dto)
     {
         if (dto.SoLuong < 0) return BadRequest(new { error = "Số lượng không được âm." });
+        var mode = dto.LoaiThayDoi ?? "set";
+        if (mode is not ("import" or "export" or "set"))
+            return BadRequest(new { error = "Loại điều chỉnh không hợp lệ." });
+        if (mode != "set" && dto.SoLuong == 0)
+            return BadRequest(new { error = "Số lượng phải lớn hơn 0." });
 
+        await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         var v = await db.TonKhoBienThe.FindAsync(id);
         if (v is null) return NotFound();
 
@@ -104,33 +110,45 @@ public class AdminVariantStockController(AdminDbContext db) : ControllerBase
         if (sp is null) return NotFound(new { error = "Sản phẩm không tồn tại." });
 
         var oldQty = v.SoLuong;
-        var diff = dto.SoLuong - oldQty;
+        if (mode == "export" && dto.SoLuong > oldQty)
+            return BadRequest(new { error = "Không đủ tồn kho biến thể." });
+        if (mode == "import" && dto.SoLuong > int.MaxValue - oldQty)
+            return BadRequest(new { error = "Số lượng vượt giới hạn." });
+        var newQty = mode == "import" ? oldQty + dto.SoLuong :
+                     mode == "export" ? oldQty - dto.SoLuong : dto.SoLuong;
+        var diff = newQty - oldQty;
+        var variantTotal = await db.TonKhoBienThe.Where(x => x.SanPhamId == sp.Id).SumAsync(x => (long)x.SoLuong);
+        if (variantTotal != sp.TonKho)
+            return Conflict(new { error = "Tồn tổng đang lệch biến thể. Cần đối soát trước khi điều chỉnh." });
+        var newTotal = variantTotal + diff;
+        if (newTotal < 0 || newTotal > int.MaxValue)
+            return BadRequest(new { error = "Tồn tổng không hợp lệ." });
 
-        v.SoLuong = dto.SoLuong;
+        v.SoLuong = newQty;
         v.NgayCapNhat = DateTime.UtcNow;
 
-        // Cập nhật tồn tổng SP
         var tonKhoTruoc = sp.TonKho;
-        sp.TonKho = Math.Max(0, sp.TonKho + diff);
+        sp.TonKho = (int)newTotal;
         sp.NgayCapNhat = DateTime.UtcNow;
-        if (sp.TonKho == 0) sp.TrangThai = "out-of-stock";
-        else if (sp.TrangThai == "out-of-stock") sp.TrangThai = "active";
+        if (sp.TonKho == 0 && sp.TrangThai == "active") sp.TrangThai = "out-of-stock";
+        else if (sp.TonKho > 0 && sp.TrangThai == "out-of-stock") sp.TrangThai = "active";
 
         var adminName = User.FindFirstValue(ClaimTypes.Name) ?? "Admin";
         db.TonKhoLichSu.Add(new TonKhoLichSu
         {
             SanPhamId = v.SanPhamId,
             TenSanPham = sp.TenSanPham,
-            LoaiThayDoi = "set",
-            SoLuong = Math.Abs(diff),
+            LoaiThayDoi = mode,
+            SoLuong = mode == "set" ? Math.Abs(diff) : dto.SoLuong,
             TonKhoTruoc = tonKhoTruoc,
             TonKhoSau = sp.TonKho,
-            GhiChu = $"Điều chỉnh kiểm kê - Size {v.KichCo} / Màu {v.MauSac}: {oldQty} → {dto.SoLuong}" +
+            GhiChu = $"Điều chỉnh kiểm kê - Size {v.KichCo} / Màu {v.MauSac}: {oldQty} → {newQty}" +
                     (!string.IsNullOrEmpty(dto.LyDo) ? $" - Lý do: {dto.LyDo}" : ""),
             NguoiThucHien = adminName
         });
 
         await db.SaveChangesAsync();
+        await transaction.CommitAsync();
         return Ok(new
         {
             v.Id, v.SanPhamId, v.KichCo, v.MauSac, v.SoLuong,
@@ -144,4 +162,5 @@ public class AdjustVariantDTO
     /// <summary>Số lượng tồn mới (đặt lại tuyệt đối)</summary>
     public int SoLuong { get; set; }
     public string? LyDo { get; set; }
+    public string? LoaiThayDoi { get; set; } = "set";
 }
