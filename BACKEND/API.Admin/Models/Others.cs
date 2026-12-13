@@ -279,6 +279,7 @@ public class TonKhoBienThe
     public string MauSac { get; set; } = string.Empty;
     public int SoLuong { get; set; }
     public int SoLuongDaBan { get; set; }
+    public int SoLuongDaGiu { get; set; }
     [Column(TypeName = "decimal(18,0)")] public decimal? GiaVonTrungBinh { get; set; }
     public DateTime NgayTao { get; set; } = DateTime.UtcNow;
     public DateTime? NgayCapNhat { get; set; }
