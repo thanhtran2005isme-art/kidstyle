@@ -18,6 +18,8 @@ public class OrderService(
     {
         if (string.IsNullOrWhiteSpace(dto.CustomerName) || string.IsNullOrWhiteSpace(dto.CustomerPhone) || string.IsNullOrWhiteSpace(dto.CustomerAddress) || string.IsNullOrWhiteSpace(dto.CustomerEmail))
             throw new InvalidOperationException("Thiếu thông tin giao hàng.");
+        if (!System.Text.RegularExpressions.Regex.IsMatch(dto.CustomerPhone.Trim(), @"^[0-9]{10,11}$"))
+            throw new InvalidOperationException("Số điện thoại không hợp lệ.");
         var payment = dto.PaymentMethod?.Trim().ToUpperInvariant();
         if (payment is not ("COD" or "ATM")) throw new InvalidOperationException("Phương thức thanh toán không hợp lệ.");
         if (!string.IsNullOrEmpty(dto.ShippingProvider) && dto.ShippingProvider != "mock")
