@@ -11,3 +11,8 @@ Source: KidStyle_280_TestCase_Katalon_25_Nhom(1).docx pages 31–35. TS14 staff 
 
 ## Deployment / execution
 Windows pulled 8510feb, frontend build PASS (bundle warning), backend rebuilt and all local services listening; gateway/public product API/frontend HTTP 200. Session ddf9c95d-5323-4a7a-ad0a-f355687d6b59. TS14 full Chrome execution 20261213_142506 started 14:25:06 ICT. TS15 pending sequential execution, no final results yet.
+
+## Initial TS14 results and retest
+- TS14 20261213_142506 completed 14:31:23 ICT: 10/16 PASS, 6 ERROR, 0 FAIL. Cases 02/05/07/08 had stale references while the debounced staff search refreshed its table, 06 checked row count before the search settled, 15 attempted visibility of the hidden native checkbox inside a styled switch. All role restriction/change, profile, settings persistence and invalid email cases passed.
+- 34cf0ef: wait for exactly one matching filtered row with expected role/name/state, verify persistence via SQL, avoid retaining stale WebElements, and assert COD native checked state after its visible switch renders. No expected business assertions removed.
+- Created TS_14_StaffSettings_Retest (02,05,06,07,08,15) and TSC_TS14_Retest_TS15 with verified SEQUENTIAL execution mode. Collection 20261213_143948 started 14:39:48 ICT, includes all six retest cases followed by all eight TS15 cases. Final results pending. Cumulative confirmed PASS 143/280, 1 conditional BLOCKED, 14 newly authored cases await acceptance.
