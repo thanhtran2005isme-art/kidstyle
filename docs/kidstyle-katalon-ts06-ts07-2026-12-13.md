@@ -10,3 +10,9 @@ Source corrections:
 Windows: fast-forward pull to a04bab9; backend build PASS (0 errors, 22 warnings); frontend build PASS (bundle warning); local gateway health, products API, frontend HTTP 200; existing backend regression project 15/15 PASS.
 
 Katalon TS_06 full run started: `20261213_075536`. At this checkpoint no final result. TS_07 membership confirmed, 12 cases; execution pending. Do not claim PASS without actual report.
+
+## Execution evidence
+- TS_06 full run `20261213_075536` (local JUnit report): 7/8 PASS; TC-06-08 failed on repeated navigation during setup, before deletion. SupplierChecks now avoids redundant same-route navigation, resets search via UI and verifies loaded elements.
+- TC-06-08 retest `20261213_081010`: PASS, completed 08:13:04 ICT. Consolidated TS_06: 8/8 PASS.
+- TS_07 full Chrome run `20261213_081017`: 10/12 PASS; failed TC-07-07 and TC-07-08. Negative input was silently converted to positive (actual 1 vs -1 and 5000 vs -5000). Positive receipts, zero/empty rejection, optional supplier, search, cancellation and repeated cancellation all passed.
+- `bf068e9`: preserve raw numeric input text and explicitly validate quantity/cost before converting to numeric payload. Windows fast-forward pull and frontend build passed. Targeted Chrome retests `20261213_082521` and `20261213_082524` started, final outcome pending.
