@@ -37,7 +37,7 @@ public class OtpService(
             throw new InvalidOperationException($"Vui lòng đợi {wait} giây trước khi gửi lại OTP.");
         }
 
-        var code = Random.Shared.Next(100_000, 999_999).ToString();
+        var code = System.Security.Cryptography.RandomNumberGenerator.GetInt32(100_000, 1_000_000).ToString();
         db.OtpCodes.Add(new OtpCode
         {
             Identifier = identifier,
