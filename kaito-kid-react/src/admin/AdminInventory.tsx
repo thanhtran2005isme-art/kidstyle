@@ -1,8 +1,8 @@
-// Trang Tồn kho - chỉ là dashboard theo dõi sau khi có Phiếu nhập + NCC riêng
-// Không nhập/xuất trực tiếp ở đây nữa - phải qua phiếu nhập (ChiTietPhieuNhap) hoặc đơn hàng
+// Trang tồn kho: theo dõi và kiểm kê biến thể; nghiệp vụ nhập hàng thương mại vẫn qua phiếu nhập.
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AdminIcon from '../components/admin/AdminIcon';
+import { useStaffAuth } from '../context/StaffAuthContext';
 import { inventoryApi, variantStockApi, type ProductVariantSummary } from '../services/api';
 import {
   INVENTORY_UPDATED_EVENT,
@@ -13,6 +13,7 @@ import type { Product } from '../types';
 
 type StockLevel = 'out' | 'low' | 'watch' | 'stable';
 type StockFilter = 'all' | StockLevel;
+type AdjustmentMode = 'import' | 'export' | 'set';
 
 function formatDateTime(value?: string): string {
   if (!value) return 'Chưa cập nhật';
@@ -47,6 +48,14 @@ function getStockProgress(stock: number, settings: InventoryAlertSettings): numb
 }
 
 export default function AdminInventory() {
+  const { hasPermission } = useStaffAuth();
+  const canAdjust = hasPermission('inventory.manage');
+  const [adjustVariantId, setAdjustVariantId] = useState<number | null>(null);
+  const [adjustMode, setAdjustMode] = useState<AdjustmentMode>('set');
+  const [adjustAmount, setAdjustAmount] = useState('');
+  const [adjustReason, setAdjustReason] = useState('');
+  const [adjustError, setAdjustError] = useState('');
+  const [adjustBusy, setAdjustBusy] = useState(false);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -103,6 +112,8 @@ export default function AdminInventory() {
 
   const openVariantsModal = async (product: Product) => {
     setShowVariantsFor(product);
+    setAdjustVariantId(null);
+    setAdjustError('');
     setVariantsData(null);
     setLoadingVariants(true);
     const r = await variantStockApi.getByProduct(product.id);
@@ -111,8 +122,51 @@ export default function AdminInventory() {
   };
 
   const closeVariantsModal = () => {
+    if (adjustBusy) return;
+    setAdjustVariantId(null);
     setShowVariantsFor(null);
     setVariantsData(null);
+  };
+
+  const selectedVariant = variantsData?.variants.find(v => v.id === adjustVariantId);
+  const beginAdjustment = (id: number) => {
+    setAdjustVariantId(id);
+    setAdjustMode('set');
+    setAdjustAmount('');
+    setAdjustReason('');
+    setAdjustError('');
+  };
+  const saveAdjustment = async () => {
+    if (!canAdjust || !selectedVariant || !showVariantsFor || adjustBusy) return;
+    const amount = Number(adjustAmount);
+    if (!adjustAmount.trim() || !Number.isSafeInteger(amount) || amount < 0 || amount > 2147483647) {
+      setAdjustError('Số lượng phải là số nguyên không âm trong giới hạn cho phép.'); return;
+    }
+    if (adjustMode !== 'set' && amount === 0) {
+      setAdjustError('Số lượng phải lớn hơn 0.'); return;
+    }
+    if (adjustMode === 'export' && amount > selectedVariant.soLuong) {
+      setAdjustError('Không đủ tồn kho biến thể.'); return;
+    }
+    if (!adjustReason.trim()) {
+      setAdjustError('Vui lòng nhập lý do điều chỉnh.'); return;
+    }
+    setAdjustBusy(true);
+    setAdjustError('');
+    try {
+      const result = await variantStockApi.adjustVariant(selectedVariant.id, amount, adjustReason.trim(), adjustMode);
+      if (!result.success) { setAdjustError(result.error || 'Không thể điều chỉnh tồn kho.'); return; }
+      const updated = await variantStockApi.getByProduct(showVariantsFor.id);
+      if (updated.success && updated.data) {
+        setVariantsData(updated.data);
+        setShowVariantsFor(p => p ? { ...p, stock: updated.data!.tonKhoTong } : p);
+      } else {
+        // The adjustment succeeded; do not invite a duplicate submit on refresh failure.
+        setVariantsData(null);
+      }
+      setAdjustVariantId(null);
+      await loadInventory();
+    } finally { setAdjustBusy(false); }
   };
 
   return (
@@ -352,6 +406,7 @@ export default function AdminInventory() {
                       <th style={{ padding: 10, textAlign: 'center', fontSize: 13 }}>Tồn</th>
                       <th style={{ padding: 10, textAlign: 'center', fontSize: 13 }}>Đã bán</th>
                       <th style={{ padding: 10, textAlign: 'right', fontSize: 13 }}>Giá vốn TB</th>
+                      {canAdjust && <th>Thao tác</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -366,10 +421,34 @@ export default function AdminInventory() {
                         <td style={{ padding: 10, textAlign: 'right', fontSize: 13, color: '#475569' }}>
                           {v.giaVonTrungBinh ? new Intl.NumberFormat('vi-VN').format(v.giaVonTrungBinh) + 'đ' : '—'}
                         </td>
+                        {canAdjust && <td><button type="button" className="inventory-ops-btn is-secondary is-small" disabled={adjustBusy} onClick={() => beginAdjustment(v.id)}>Điều chỉnh</button></td>}
                       </tr>
                     ))}
                   </tbody>
                 </table>
+                {canAdjust && selectedVariant && (
+                  <section aria-label="Điều chỉnh tồn biến thể" style={{ marginTop: 16, padding: 16, border: '1px solid #cbd5e1', borderRadius: 8 }}>
+                    <h3>Điều chỉnh tồn biến thể</h3>
+                    <p>{selectedVariant.kichCo} / {selectedVariant.mauSac} · Tồn hiện tại: {selectedVariant.soLuong}</p>
+                    <div style={{ display: 'grid', gap: 8 }}>
+                      <label htmlFor="stock-adjust-mode">Loại điều chỉnh</label>
+                      <select id="stock-adjust-mode" disabled={adjustBusy} value={adjustMode} onChange={e => { setAdjustMode(e.target.value as AdjustmentMode); setAdjustError(''); }}>
+                        <option value="import">Nhập / tăng tồn kiểm kê</option>
+                        <option value="export">Xuất / giảm tồn kiểm kê</option>
+                        <option value="set">Đặt tồn tuyệt đối</option>
+                      </select>
+                      <label htmlFor="stock-adjust-amount">Số lượng</label>
+                      <input id="stock-adjust-amount" type="number" step="1" min="0" value={adjustAmount} disabled={adjustBusy} onChange={e => setAdjustAmount(e.target.value)} />
+                      <label htmlFor="stock-adjust-reason">Lý do điều chỉnh</label>
+                      <input id="stock-adjust-reason" value={adjustReason} disabled={adjustBusy} onChange={e => setAdjustReason(e.target.value)} />
+                      {adjustError && <p role="alert" style={{ color: '#b91c1c' }}>{adjustError}</p>}
+                      <div style={{ display: 'flex', gap: 8 }}>
+                        <button type="button" className="inventory-ops-btn is-ghost" disabled={adjustBusy} onClick={() => setAdjustVariantId(null)}>Hủy</button>
+                        <button type="button" className="inventory-ops-btn is-primary" disabled={adjustBusy} onClick={() => void saveAdjustment()}>{adjustBusy ? 'Đang lưu...' : 'Lưu điều chỉnh'}</button>
+                      </div>
+                    </div>
+                  </section>
+                )}
               </>
             )}
 
