@@ -16,6 +16,7 @@ interface CouponFormState {
   description: string;
   discountType: CouponDiscountType;
   discountValue: number;
+  discountInput?: string;
   maxDiscount?: number;
   minOrder: number;
   quantity: number;
@@ -178,11 +179,15 @@ export default function AdminCoupons() {
       return;
     }
 
-    if (new Date(form.endDate).getTime() < new Date(form.startDate).getTime()) {
+    if (!form.startDate || new Date(form.endDate).getTime() <= new Date(form.startDate).getTime()) {
       setError('Ngày hết hạn phải sau ngày bắt đầu.');
       return;
     }
 
+    if (!/^\d+(?:\.\d+)?$/.test(form.discountInput ?? String(form.discountValue)) || !Number.isFinite(form.discountValue) || form.discountValue <= 0 || (form.discountType === 'percent' && form.discountValue > 100)) {
+      setError('Giá trị giảm giá không hợp lệ. Phần trăm phải lớn hơn 0 và không vượt 100%.');
+      return;
+    }
     const normalizedCode = form.code.trim().toUpperCase();
     const duplicateCode = coupons.find((coupon) => coupon.code === normalizedCode && coupon.id !== editId);
 
@@ -194,7 +199,7 @@ export default function AdminCoupons() {
     const payload = {
       maCoupon: normalizedCode,
       loaiGiamGia: form.discountType,
-      giaTri: Math.max(0, form.discountValue),
+      giaTri: form.discountValue,
       donToiThieu: form.minOrder > 0 ? form.minOrder : undefined,
       giamToiDa: form.discountType === 'percent' && (form.maxDiscount || 0) > 0 ? form.maxDiscount : undefined,
       soLuotDung: Math.max(0, form.quantity),
@@ -561,10 +566,10 @@ export default function AdminCoupons() {
                       <label className="form-label">Giá trị</label>
                       <input
                         className="form-control"
-                        type="number"
-                        min={0}
-                        value={form.discountValue}
-                        onChange={(event) => setForm((current) => ({ ...current, discountValue: Number(event.target.value) || 0 }))}
+                        type="text"
+                        inputMode="decimal"
+                        value={form.discountInput ?? String(form.discountValue)}
+                        onChange={(event) => setForm((current) => ({ ...current, discountInput: event.target.value, discountValue: Number(event.target.value) || 0 }))}
                       />
                     </div>
                   </div>
