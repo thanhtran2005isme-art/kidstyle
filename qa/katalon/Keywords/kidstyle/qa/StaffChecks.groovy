@@ -46,7 +46,7 @@ class StaffChecks extends MarketingChecks {
     W.closeBrowser();W.openBrowser('');W.maximizeWindow();W.navigateToUrl(base+'/admin/login');visible(ph('Email quản trị'))
     type(ph('Email quản trị'),a.email);type(css('#staff-password'),a.password);click(css("form button[type='submit']"))
     if(blocked){visible(x("//*[not(*) and contains(normalize-space(.),'không còn hoạt động')]"));W.verifyEqual(W.getUrl(),base+'/admin/login');W.navigateToUrl(base+'/admin/staff');visible(ph('Email quản trị'))}
-    else{visible(css('.admin-wrapper'));W.verifyMatch(W.getUrl(),'.*/admin/dashboard.*',true);assert W.getText(css('.sidebar-footer .admin-name')).contains(a.name)}
+    else{visible(css('.admin-wrapper'));W.verifyMatch(W.getUrl(),'.*/admin/dashboard.*',true);visible(x("//div[contains(@class,'sidebar-footer')]//span[contains(@class,'admin-name') and normalize-space(.)='"+a.name+"']"));W.verifyEqual(W.getText(css('.sidebar-footer .admin-name')),a.name)}
   }
   TestObject roleCard(String role){x("//div[contains(@class,'sm-role-card') and .//div[@class='sm-role-code' and normalize-space(.)='"+role+"']]")}
   void rolePage(){go('/admin/roles',css('.sm-role-grid'));visible(css('.sm-role-card'))}
