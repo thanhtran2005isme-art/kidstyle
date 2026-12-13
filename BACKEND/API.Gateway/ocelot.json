@@ -1,6 +1,13 @@
 {
   "Routes": [
     {
+      "UpstreamPathTemplate": "/api/banner-images/{name}",
+      "UpstreamHttpMethod": ["GET", "OPTIONS"],
+      "DownstreamPathTemplate": "/api/banner-images/{name}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{"Host": "localhost", "Port": 5089}]
+    },
+    {
       "UpstreamPathTemplate": "/api/auth/{everything}",
       "UpstreamHttpMethod": [
         "GET",
