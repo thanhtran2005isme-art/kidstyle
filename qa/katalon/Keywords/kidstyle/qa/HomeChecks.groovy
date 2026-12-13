@@ -65,10 +65,15 @@ class HomeChecks extends MarketingChecks {
           ['terms','privacy','shopping','returns'].each{slug->home();def link=css("footer a[href='/pages/"+slug+"']");W.scrollToElement(link,10);click(link);W.verifyEqual(W.getUrl(),base+'/pages/'+slug);visible(css('article h1'));assert W.getText(css('article')).length()>100;assert !W.getText(css('article h1')).contains('Không tìm thấy');W.takeScreenshot()};break
         case 8:
           home();def d=DriverFactory.getWebDriver();def cdp=d.getClass().getMethod('executeCdpCommand',String,Map)
-          cdp.invoke(d,'Emulation.setDeviceMetricsOverride',[width:375,height:720,deviceScaleFactor:1,mobile:true]);W.delay(1);assert W.executeJavaScript("return innerWidth===375 && innerHeight===720",[])
+          cdp.invoke(d,'Emulation.setDeviceMetricsOverride',[width:375,height:720,screenWidth:375,screenHeight:720,deviceScaleFactor:1,mobile:true])
+          W.refresh();visible(css('.home-page'));visible(css('.main-header .mobile-menu-btn'))
+          def metrics=W.executeJavaScript("return {innerW:innerWidth,innerH:innerHeight,clientW:document.documentElement.clientWidth,clientH:document.documentElement.clientHeight,screenW:screen.width,screenH:screen.height,visualW:visualViewport.width,visualH:visualViewport.height,scrollW:document.documentElement.scrollWidth}",[])
+          W.comment('Mobile viewport: '+metrics)
+          assert metrics.screenW==375 && metrics.screenH==720 && metrics.clientW==375 && metrics.clientH==720:'Unexpected mobile viewport '+metrics
+          assert metrics.scrollW<=375+1:'Homepage horizontal overflow '+metrics
           categoryMenu('Áo bé trai',true);checkCatalog("(DanhMuc='Áo bé trai' OR DanhMucPhu='Áo bé trai')")
-          W.verifyElementNotPresent(css('.mobile-drawer.open'),2);assert W.executeJavaScript("return document.documentElement.scrollWidth<=innerWidth+1 && document.body.style.overflow!=='hidden'",[])
-          click(css('.main-header .mobile-menu-btn'));visible(css('.mobile-drawer.open'));click(css('.mobile-drawer-close'));W.verifyElementNotPresent(css('.mobile-drawer.open'),2);W.executeJavaScript("window.scrollTo(0, Math.min(600,document.documentElement.scrollHeight))",[]);assert W.executeJavaScript("return scrollY>0 && document.documentElement.scrollWidth<=innerWidth+1",[]);W.takeScreenshot();cdp.invoke(d,'Emulation.clearDeviceMetricsOverride',[:]);break
+          W.verifyElementNotPresent(css('.mobile-drawer.open'),2);assert W.executeJavaScript("return document.documentElement.scrollWidth<=375+1 && document.documentElement.clientWidth===375 && document.body.style.overflow!=='hidden'",[])
+          click(css('.main-header .mobile-menu-btn'));visible(css('.mobile-drawer.open'));click(css('.mobile-drawer-close'));W.verifyElementNotPresent(css('.mobile-drawer.open'),2);W.executeJavaScript("window.scrollTo(0, Math.min(600,document.documentElement.scrollHeight))",[]);assert W.executeJavaScript("return scrollY>0 && document.documentElement.scrollWidth<=375+1 && document.documentElement.clientWidth===375",[]);W.takeScreenshot();cdp.invoke(d,'Emulation.clearDeviceMetricsOverride',[:]);break
         default: assert false:'Unknown TS15'
       }
       W.takeScreenshot()
