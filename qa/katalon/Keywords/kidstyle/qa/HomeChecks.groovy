@@ -5,7 +5,6 @@ import com.kms.katalon.core.model.FailureHandling as FH
 import com.kms.katalon.core.testobject.TestObject
 import com.kms.katalon.core.webui.driver.DriverFactory
 import org.openqa.selenium.By
-import org.openqa.selenium.chrome.ChromeDriver
 
 class HomeChecks extends MarketingChecks {
   final String img='/images/qa/banner-ts12.png'
@@ -65,11 +64,11 @@ class HomeChecks extends MarketingChecks {
         case 7:
           ['terms','privacy','shopping','returns'].each{slug->home();def link=css("footer a[href='/pages/"+slug+"']");W.scrollToElement(link,10);click(link);W.verifyEqual(W.getUrl(),base+'/pages/'+slug);visible(css('article h1'));assert W.getText(css('article')).length()>100;assert !W.getText(css('article h1')).contains('Không tìm thấy');W.takeScreenshot()};break
         case 8:
-          home();def d=DriverFactory.getWebDriver();assert d instanceof ChromeDriver
-          d.executeCdpCommand('Emulation.setDeviceMetricsOverride',[width:375,height:720,deviceScaleFactor:1,mobile:true]);W.delay(1);assert W.executeJavaScript("return innerWidth===375 && innerHeight===720",[])
+          home();def d=DriverFactory.getWebDriver();def cdp=d.getClass().getMethod('executeCdpCommand',String,Map)
+          cdp.invoke(d,'Emulation.setDeviceMetricsOverride',[width:375,height:720,deviceScaleFactor:1,mobile:true]);W.delay(1);assert W.executeJavaScript("return innerWidth===375 && innerHeight===720",[])
           categoryMenu('Áo bé trai',true);checkCatalog("(DanhMuc='Áo bé trai' OR DanhMucPhu='Áo bé trai')")
           W.verifyElementNotPresent(css('.mobile-drawer.open'),2);assert W.executeJavaScript("return document.documentElement.scrollWidth<=innerWidth+1 && document.body.style.overflow!=='hidden'",[])
-          click(css('.main-header .mobile-menu-btn'));visible(css('.mobile-drawer.open'));click(css('.mobile-drawer-close'));W.verifyElementNotPresent(css('.mobile-drawer.open'),2);W.executeJavaScript("window.scrollTo(0, Math.min(600,document.documentElement.scrollHeight))",[]);assert W.executeJavaScript("return scrollY>0 && document.documentElement.scrollWidth<=innerWidth+1",[]);W.takeScreenshot();d.executeCdpCommand('Emulation.clearDeviceMetricsOverride',[:]);break
+          click(css('.main-header .mobile-menu-btn'));visible(css('.mobile-drawer.open'));click(css('.mobile-drawer-close'));W.verifyElementNotPresent(css('.mobile-drawer.open'),2);W.executeJavaScript("window.scrollTo(0, Math.min(600,document.documentElement.scrollHeight))",[]);assert W.executeJavaScript("return scrollY>0 && document.documentElement.scrollWidth<=innerWidth+1",[]);W.takeScreenshot();cdp.invoke(d,'Emulation.clearDeviceMetricsOverride',[:]);break
         default: assert false:'Unknown TS15'
       }
       W.takeScreenshot()
