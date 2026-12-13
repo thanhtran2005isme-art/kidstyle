@@ -102,6 +102,8 @@ export function normalizeBannerItem(
     position: normalizeText(rawBanner?.position) || 'homepage',
     order: normalizedOrder,
     status: rawBanner?.status === 'inactive' ? 'inactive' : 'active',
+    startDate: rawBanner?.startDate || undefined,
+    endDate: rawBanner?.endDate || undefined,
     type,
   };
 }
