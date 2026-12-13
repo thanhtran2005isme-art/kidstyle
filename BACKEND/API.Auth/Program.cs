@@ -31,7 +31,7 @@ builder.Services.AddScoped<IStaffAuthService, StaffAuthService>();
 
 // Email: ConsoleEmailService nếu Brevo:ApiKey rỗng → mock log ra console
 var brevoKey = builder.Configuration["Email:Brevo:ApiKey"];
-if (!string.IsNullOrWhiteSpace(brevoKey))
+if (!builder.Environment.IsDevelopment() && !string.IsNullOrWhiteSpace(brevoKey))
 {
     builder.Services.AddHttpClient<IEmailService, BrevoEmailService>();
 }
