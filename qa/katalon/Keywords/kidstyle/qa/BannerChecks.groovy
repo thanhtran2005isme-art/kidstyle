@@ -71,12 +71,28 @@ class BannerChecks extends MarketingChecks {
           create(name,false);click(b('Lưu banner'));visible(x("//*[contains(@class,'admin-ui-toast') and contains(normalize-space(.),'hình ảnh banner')]"));visible(field('URL hình ảnh'));assert count(name)==0;W.takeScreenshot();click(b('Hủy'));page();W.verifyElementNotPresent(card(name),2);break
         case 4:
           create(name,false)
-          if(!W.verifyElementPresent(css('.admin-page-dialog-overlay input[type=file]'),2,FH.OPTIONAL)){
-            W.takeScreenshot();KeywordUtil.markErrorAndStop('BLOCKED [ĐK]: banner hiện chỉ hỗ trợ URL hình ảnh, không có widget upload để chọn tệp .txt.')
-          }else{
-            File f=File.createTempFile('kidstyle-banner-invalid-','.txt')
-            try{f.setText('QA invalid image','UTF-8');W.uploadFile(css('.admin-page-dialog-overlay input[type=file]'),f.absolutePath);click(b('Lưu banner'));visible(css('.admin-page-dialog-overlay'));assert count(name)==0}finally{f.delete()}
-          };break
+          def upload=css('#banner-image-file')
+          visible(upload)
+          long before=Long.parseLong(QaFixtures.sql("SELECT COUNT(*) FROM Banner;"))
+          File bad=File.createTempFile('kidstyle-banner-invalid-','.txt')
+          File fake=File.createTempFile('kidstyle-banner-invalid-','.png')
+          try{
+            bad.setText('QA invalid image','UTF-8');fake.setText('QA text disguised as PNG','UTF-8')
+            W.uploadFile(upload,bad.absolutePath)
+            visible(x("//p[contains(@class,'banner-upload-error') and contains(normalize-space(.),'Định dạng không hỗ trợ')]"))
+            assert value(field('URL hình ảnh'))==''
+            assert !W.findWebElement(b('Lưu banner'),5).isEnabled()
+            assert count(name)==0
+            W.takeScreenshot()
+            W.uploadFile(upload,fake.absolutePath)
+            visible(x("//p[contains(@class,'banner-upload-error') and contains(normalize-space(.),'Nội dung tệp không phải ảnh hợp lệ')]"))
+            assert !W.findWebElement(b('Lưu banner'),5).isEnabled()
+            assert count(name)==0
+            assert Long.parseLong(QaFixtures.sql("SELECT COUNT(*) FROM Banner;"))==before
+            W.takeScreenshot()
+            click(b('Hủy'));page();W.verifyElementNotPresent(card(name),2)
+          }finally{bad.delete();fake.delete()}
+          break
         case 5:
           seed(name);String id=bannerId(name);page();visible(card(name));click(buttonAt(name,5));type(field('Tiêu đề'),edited);type(field('Link nut chinh'),sale);saveBanner()
           verifyBanner(edited,'active',sale);W.verifyEqual(bannerId(edited),id);assert count(name)==0;break
