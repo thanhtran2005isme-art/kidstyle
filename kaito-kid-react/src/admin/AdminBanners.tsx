@@ -1,3 +1,4 @@
+import AdminPageDialog from '../components/admin/AdminPageDialog';
 import { useEffect, useMemo, useState } from 'react';
 import { useAdminUi } from '../components/admin/AdminUiProvider';
 import { bannerApi, type BannerDTO } from '../services/api';
@@ -154,11 +155,17 @@ export default function AdminBanners() {
       const result = await bannerApi.update(editingBannerId, payload);
       if (result.success) {
         setMsg('Đã cập nhật banner.');
+      } else {
+        notify({ tone: 'error', message: result.error || 'Không thể lưu banner.' });
+        return;
       }
     } else {
       const result = await bannerApi.create(payload);
       if (result.success) {
         setMsg('Đã thêm banner mới.');
+      } else {
+        notify({ tone: 'error', message: result.error || 'Không thể lưu banner.' });
+        return;
       }
     }
 
@@ -247,17 +254,14 @@ export default function AdminBanners() {
     persistBanners(buildOrderedList(banners, activeTab, ordered.map((banner) => banner.id)));
   };
 
-  const toggleStatus = (bannerId: number) => {
-    persistBanners(
-      banners.map((banner) =>
-        banner.id === bannerId
-          ? {
-              ...banner,
-              status: banner.status === 'active' ? 'inactive' : 'active',
-            }
-          : banner,
-      ),
-    );
+  const toggleStatus = async (bannerId: number) => {
+    const banner = banners.find(item => item.id === bannerId);
+    if (!banner) return;
+    const next: BannerItem = { ...banner, status: banner.status === 'active' ? 'inactive' : 'active' };
+    const result = await bannerApi.update(bannerId, await saveBannerToBackend(next));
+    if (!result.success) { notify({ tone: 'error', message: result.error || 'Không thể đổi trạng thái banner.' }); return; }
+    setBanners(current => current.map(item => item.id === bannerId ? next : item));
+    setMsg('Đã cập nhật trạng thái banner.');
   };
 
   return (
@@ -404,7 +408,7 @@ export default function AdminBanners() {
       </div>
 
       {showForm && (
-        <div className="modal active" onClick={closeForm}>
+        <AdminPageDialog onClose={closeForm} label={editingBannerId ? "Chỉnh sửa banner" : "Thêm banner mới"}>
           <div className="modal-dialog modal-lg" onClick={(event) => event.stopPropagation()}>
             <div className="modal-content">
               <div className="modal-header">
@@ -667,7 +671,7 @@ export default function AdminBanners() {
               </div>
             </div>
           </div>
-        </div>
+        </AdminPageDialog>
       )}
     </div>
   );
