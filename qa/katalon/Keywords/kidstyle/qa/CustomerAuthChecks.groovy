@@ -68,7 +68,11 @@ class CustomerAuthChecks extends MarketingChecks {
     W.waitForElementNotPresent(password(),20)
     profile(a)
   }
-  void logout(){visible(b('Đăng xuất'));click(b('Đăng xuất'));visible(identifier())}
+  void logout(){
+    def target=x("//section[./h1[normalize-space(.)='Tài khoản của tôi']]/button[normalize-space(.)='Đăng xuất']")
+    visible(target);W.scrollToElement(target,10);click(target);visible(identifier())
+    W.verifyMatch(W.getUrl(),'.*/login(?:[?#].*)?$',true)
+  }
   void rejected(String message){
     visible(notice(message));visible(identifier());W.takeScreenshot()
     W.navigateToUrl(base+'/account');visible(identifier());W.verifyMatch(W.getUrl(),'.*/login(?:[?#].*)?$',true)
