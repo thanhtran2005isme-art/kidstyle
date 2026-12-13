@@ -12,7 +12,9 @@ import {
 } from '../services/api';
 import type { Product } from '../types';
 
-interface ReceiptLine extends CreateStockReceiptItemPayload {
+interface ReceiptLine extends Omit<CreateStockReceiptItemPayload, 'soLuong' | 'donGiaNhap'> {
+  soLuong: string;
+  donGiaNhap: string;
   uid: string;
   tenSanPham: string;
   hinhAnh?: string;
@@ -76,11 +78,11 @@ export default function AdminStockReceiptNew() {
   }, [products, pickerSearch]);
 
   const tongGiaTri = useMemo(
-    () => lines.reduce((sum, l) => sum + l.soLuong * l.donGiaNhap, 0),
+    () => lines.reduce((sum, l) => sum + (Number(l.soLuong) || 0) * (Number(l.donGiaNhap) || 0), 0),
     [lines]
   );
   const tongSoLuong = useMemo(
-    () => lines.reduce((sum, l) => sum + l.soLuong, 0),
+    () => lines.reduce((sum, l) => sum + (Number(l.soLuong) || 0), 0),
     [lines]
   );
 
@@ -94,8 +96,8 @@ export default function AdminStockReceiptNew() {
       availableColors: product.colors || [],
       kichCo: product.sizes?.[0] || '',
       mauSac: product.colors?.[0] || '',
-      soLuong: 1,
-      donGiaNhap: 0,
+      soLuong: '1',
+      donGiaNhap: '0',
       ghiChu: '',
     };
     setLines((prev) => [...prev, newLine]);
@@ -123,11 +125,11 @@ export default function AdminStockReceiptNew() {
       return;
     }
     for (const line of lines) {
-      if (!Number.isSafeInteger(line.soLuong) || line.soLuong <= 0 || line.soLuong > 2147483647) {
+      if (!/^\d+$/.test(line.soLuong.trim()) || !Number.isSafeInteger(Number(line.soLuong)) || Number(line.soLuong) <= 0 || Number(line.soLuong) > 2147483647) {
         notify({ tone: 'error', message: `Sản phẩm "${line.tenSanPham}" có số lượng không hợp lệ. Số lượng phải là số nguyên lớn hơn 0.` });
         return;
       }
-      if (!Number.isFinite(line.donGiaNhap) || line.donGiaNhap < 0) {
+      if (!/^\d+(?:\.\d+)?$/.test(line.donGiaNhap.trim()) || !Number.isFinite(Number(line.donGiaNhap)) || Number(line.donGiaNhap) < 0) {
         notify({ tone: 'error', message: `Sản phẩm "${line.tenSanPham}" có đơn giá âm.` });
         return;
       }
@@ -144,8 +146,8 @@ export default function AdminStockReceiptNew() {
         sanPhamId: l.sanPhamId,
         kichCo: l.kichCo || undefined,
         mauSac: l.mauSac || undefined,
-        soLuong: l.soLuong,
-        donGiaNhap: l.donGiaNhap,
+        soLuong: Number(l.soLuong),
+        donGiaNhap: Number(l.donGiaNhap),
         ghiChu: l.ghiChu || undefined,
       })),
     });
@@ -324,25 +326,26 @@ export default function AdminStockReceiptNew() {
                     </td>
                     <td style={{ padding: 8, textAlign: 'center' }}>
                       <input
-                        type="number"
-                        min="1"
+                        type="text"
+                        inputMode="numeric"
+                        aria-label={`Số lượng dòng ${idx + 1}`}
                         value={line.soLuong}
-                        onChange={(e) => updateLine(line.uid, { soLuong: Number(e.target.value) })}
+                        onChange={(e) => updateLine(line.uid, { soLuong: e.target.value })}
                         style={{ width: 70, padding: 6, border: '1px solid #e2e8f0', borderRadius: 4, fontSize: 13, textAlign: 'center' }}
                       />
                     </td>
                     <td style={{ padding: 8, textAlign: 'right' }}>
                       <input
-                        type="number"
-                        min="0"
-                        step="1000"
+                        type="text"
+                        inputMode="decimal"
+                        aria-label={`Đơn giá dòng ${idx + 1}`}
                         value={line.donGiaNhap}
-                        onChange={(e) => updateLine(line.uid, { donGiaNhap: Number(e.target.value) })}
+                        onChange={(e) => updateLine(line.uid, { donGiaNhap: e.target.value })}
                         style={{ width: 110, padding: 6, border: '1px solid #e2e8f0', borderRadius: 4, fontSize: 13, textAlign: 'right' }}
                       />
                     </td>
                     <td style={{ padding: 8, textAlign: 'right', fontSize: 13, fontWeight: 600, color: '#0f172a' }}>
-                      {formatCurrency(line.soLuong * line.donGiaNhap)}
+                      {formatCurrency((Number(line.soLuong) || 0) * (Number(line.donGiaNhap) || 0))}
                     </td>
                     <td style={{ padding: 8, textAlign: 'center' }}>
                       <button onClick={() => duplicateLine(line.uid)} className="btn-ghost" title="Nhân bản dòng">
