@@ -6,6 +6,8 @@ export interface ReviewDTO {
   sanPhamId: number;
   nguoiDungId: number;
   tenKhachHang: string;
+  tenSanPham?: string;
+  email?: string;
   donHangId: number;
   soSao: number;
   noiDung: string;
