@@ -17,3 +17,7 @@ Initial UI evidence:
 - TS_09 full run 20261213_085153: 5/8 PASS (TC09-01..05); TC09-06..08 failed on same registration setup checkbox before actual target action.
 - Katalon fix: click visible checkbox wrapper, assert checkbox selected; keep actual registration and checkout.
 - Retests launched: TC08-01 20261213_090021, TC09-07 20261213_090144, TC09-08 20261213_090148. Final outcomes not yet verified. TS08 suite created; full execution pending.
+
+## Registration setup follow-up
+- Retests 20261213_090021 / 20261213_090144 / 20261213_090148: ERROR, visible wrapper click hit the terms link, checkbox remained unchecked. Actual CSS hid both native checkbox and custom checkmark. Corrected in a07554f: native checkbox visible; Katalon restored direct check and asserts selected. Windows pull and frontend build passed. Existing original errors retained.
+- Full Chrome runs of TS_08 and TS_09 after CSS fix: 20261213_090500 / 20261213_090504. Current final result not yet available. Full suites share database; if TC08-11 revenue delta is affected by concurrent order completion, retest it individually.
