@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import AdminIcon from '../components/admin/AdminIcon';
 import { useAdminUi } from '../components/admin/AdminUiProvider';
-import { orderService } from '../services/orderService';
+import { orderApi } from '../services/api';
 import { productService } from '../services/productService';
 import { customerApi } from '../services/api';
 import type { CustomerDTO } from '../services/api/customerApi';
@@ -99,7 +99,22 @@ export default function AdminCustomers() {
   // Fetch customers from backend
   useEffect(() => {
     fetchCustomers();
-    setOrders(orderService.getAll());
+    void (async () => {
+      try {
+        const first = await orderApi.getOrders({ pageSize: 100 });
+        const all: any[] = [...first.items];
+        for (let page = 2; (page - 1) * first.pageSize < first.total; page++) {
+          const next = await orderApi.getOrders({ page, pageSize: first.pageSize });
+          all.push(...next.items);
+        }
+        setOrders(all.map((d) => ({
+          id: d.maDonHang, customer: { name: d.tenNguoiNhan, phone: d.soDienThoai, email: d.email, address: d.diaChiGiao },
+          items: (d.chiTiet || []).map((i: any) => ({ id: i.id, productId: i.sanPhamId, name: i.tenSanPham, price: i.donGia, image: i.hinhAnhSP, size: i.kichCo, color: i.mauSac, quantity: i.soLuong })),
+          total: d.tongTien, subtotal: d.tamTinh, shippingFee: d.phiVanChuyen, discount: d.giamGia,
+          paymentMethod: d.phuongThucThanhToan, status: d.trangThai, createdAt: d.ngayTao, updatedAt: d.ngayCapNhat,
+        })));
+      } catch { toast.error('Không thể tải lịch sử đơn hàng khách hàng'); }
+    })();
     setProducts(productService.getAll());
     setProfiles(readStoredCustomerProfiles());
   }, []);
@@ -256,9 +271,9 @@ export default function AdminCustomers() {
 
   const handleDelete = async (customer: CustomerSummary) => {
     const accepted = await confirm({
-      title: 'Khóa tài khoản khách hàng',
-      message: `Tài khoản ${customer.name} sẽ bị khóa (inactive). Bạn có thể mở khóa lại sau.`,
-      confirmLabel: 'Khóa tài khoản',
+      title: customer.isActive ? 'Khóa tài khoản khách hàng' : 'Mở khóa tài khoản khách hàng',
+      message: customer.isActive ? `Tài khoản ${customer.name} sẽ bị khóa (inactive). Bạn có thể mở khóa lại sau.` : `Mở khóa tài khoản ${customer.name}?`,
+      confirmLabel: customer.isActive ? 'Khóa tài khoản' : 'Mở khóa tài khoản',
       tone: 'danger',
       icon: 'fa-user-slash',
     });
@@ -392,6 +407,7 @@ export default function AdminCustomers() {
                       <div className="customers-roster-copy">
                         <div className="customers-roster-topline">
                           <h3>{customer.name}</h3>
+                          <span className="customer-account-status">{customer.isActive === undefined ? 'Khách vãng lai' : customer.isActive ? 'Hoạt động' : 'Ngừng hoạt động'}</span>
                           <div className="customers-pill-row">
                             <span className={`customer-tier-pill ${customer.tier}`}>{TIER_LABELS[customer.tier]}</span>
                             <span className={`customer-care-pill ${customer.careStatus}`}>{getCareLabel(customer.careStatus)}</span>
@@ -414,7 +430,7 @@ export default function AdminCustomers() {
                             <strong>{customer.orderCount}</strong>
                           </div>
                           <div>
-                            <span>Đơn hợp lệ</span>
+                            <span>Đơn hoàn thành</span>
                             <strong>{customer.completedOrders}</strong>
                           </div>
                           <div>
@@ -447,7 +463,7 @@ export default function AdminCustomers() {
                         void handleDelete(customer);
                       }}>
                         <AdminIcon name="fa-ban" />
-                        <span>Khóa</span>
+                        <span>{customer.isActive ? 'Khóa' : 'Mở khóa'}</span>
                       </button>
                     </div>
                   </article>
@@ -465,6 +481,7 @@ export default function AdminCustomers() {
                 <div className="customers-dossier-copy">
                   <span className="customers-overline">Hồ sơ khách hàng</span>
                   <h2>{selectedCustomer.name}</h2>
+                  <span className="customer-account-status">{selectedCustomer.isActive === undefined ? 'Khách vãng lai' : selectedCustomer.isActive ? 'Hoạt động' : 'Ngừng hoạt động'}</span>
                   <p>{selectedCustomer.email} • {selectedCustomer.phone || 'Chưa có số điện thoại'}</p>
                   <div className="customers-pill-row">
                     <span className={`customer-tier-pill ${selectedCustomer.tier}`}>{TIER_LABELS[selectedCustomer.tier]}</span>
@@ -541,7 +558,7 @@ export default function AdminCustomers() {
                   </button>
                   <button type="button" className="customers-ghost-btn is-danger" onClick={() => void handleDelete(selectedCustomer)}>
                     <AdminIcon name="fa-ban" />
-                    <span>Khóa khách hàng</span>
+                    <span>{selectedCustomer.isActive ? 'Khóa khách hàng' : 'Mở khóa khách hàng'}</span>
                   </button>
                 </div>
               </section>
