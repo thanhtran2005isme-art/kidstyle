@@ -40,7 +40,8 @@ class QaFixtures {
   static Map account(Map a){
     guard();assert a.email==~ /qa-order-[a-z0-9]+@kidstyle\.test/;assert a.password.startsWith('QA-Test!')
     // bcrypt generated locally for this synthetic account; no existing credentials read.
-    String hash=run(['C:/xampp/php/php.exe','-r','echo password_hash($argv[1], PASSWORD_BCRYPT, ["cost"=>12]);',a.password])
+    String encoded=a.password.toString().getBytes('UTF-8').encodeBase64().toString()
+    String hash=run(['C:/xampp/php/php.exe'],"<?php echo password_hash(base64_decode('"+encoded+"'), PASSWORD_BCRYPT, array('cost'=>12));")
     assert hash.startsWith('$2')
     String id=sql("INSERT INTO NguoiDung(HoTen,Email,MatKhauHash,SoDienThoai,VaiTro,TrangThai,EmailDaXacThuc) VALUES (${q(a.name)},${q(a.email)},${q(hash)},${q(a.phone)},'user',1,1); SELECT LAST_INSERT_ID();")
     assert id==~ /[1-9][0-9]*/;a+[id:id]
