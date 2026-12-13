@@ -19,3 +19,9 @@ Windows fast-forward pull to 1b10c8f; backend rebuilt and local services restart
 - TS12 20261213_140045: completed 14:03:59 ICT, 7/8 PASS, 0 FAIL, 1 ERROR (conditional TC12-04 BLOCKED because upload widget is absent). All available banner functions passed in one execution, including homepage display, click, hide, deletion/fallback. Do not count TC12-04 as PASS.
 - 57f52e5 adds reproducible local image generator BACKEND/scripts/prepare-katalon-banner-fixture.ps1; Windows verified PNG HTTP 200 image/png. The generated PNG is a local untracked QA artifact, not a real banner image.
 - TS13 full suite 20261213_140424 started 14:04:24 ICT after TS12 ended. Final report pending. Cumulative confirmed 125/280 (118 previous + 7 TS12); implemented 134/280.
+
+## Final acceptance, 2026-12-13
+- TS13 full run 20261213_140424 completed 14:10:55 ICT: 8/8 PASS, 0 FAIL, 0 ERROR, 0 skipped/incomplete, duration 390.557 seconds (~6m31s). TC13-01 through TC13-08 all passed in the same execution, including database reconciliation, invalid date input, order-status comparison, product quantity and actual order completion followed by refreshed revenue.
+- TS12 full run 20261213_140045: 7/8 PASS, 0 FAIL, 1 ERROR representing TC12-04 conditional BLOCKED (upload widget absent). Do not count this as PASS; no new upload functionality added because the plan explicitly conditions the test on an existing upload widget.
+- TS12–TS13 consolidated 15/16 PASS, one conditional BLOCKED. Cumulative authored 134/280 (47.86%); accepted PASS 133/280 (47.50%), with historical PASS preserved for TS01–11. TS13 accepted in full, TS12 applicable cases accepted only. Full post-refactor regression of earlier 118 cases still not performed.
+- Next original suite TS14 (16 staff/settings cases); preserve Super Admin and use isolated QA accounts.
