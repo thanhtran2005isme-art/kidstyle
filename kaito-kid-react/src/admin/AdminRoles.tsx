@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 // Trang Quản lý Vai trò & Quyền (/admin/roles)
 // - Lưới thẻ vai trò (tên, mã, mô tả, số NV, số quyền, badge mặc định/trạng thái)
 // - Tạo/sửa vai trò kèm Ma trận quyền nhóm theo Nhom (group select-all + indeterminate)
@@ -239,7 +240,7 @@ export default function AdminRoles() {
       )}
 
       {/* ===== Modal tạo/sửa vai trò ===== */}
-      {showForm && (
+      {showForm && createPortal(
         <div className="sm-modal-overlay" onClick={() => setShowForm(false)}>
           <div className="sm-modal wide" role="dialog" aria-modal="true" aria-labelledby="sm-role-form-title" onClick={(e) => e.stopPropagation()}>
             <div className="sm-modal-header">
@@ -321,7 +322,7 @@ export default function AdminRoles() {
               </div>
             </form>
           </div>
-        </div>
+        </div>, document.body
       )}
     </div>
   );
