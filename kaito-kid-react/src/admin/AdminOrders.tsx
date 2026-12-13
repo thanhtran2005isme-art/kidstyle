@@ -213,14 +213,15 @@ export default function AdminOrders() {
   const reload = async () => {
     try {
       setLoading(true);
-      console.log('Fetching orders from API...');
-      const response = await orderApi.getOrders({});
-      console.log('API Response:', response);
+      const response = await orderApi.getOrders({ pageSize: 100 });
+      for (let page = 2; (page - 1) * response.pageSize < response.total; page++) {
+        const next = await orderApi.getOrders({ page, pageSize: response.pageSize });
+        response.items.push(...next.items);
+      }
       
       // Map backend Vietnamese properties to frontend English properties
       const allOrders = (response.items || [])
         .map((order: any) => {
-          console.log('Mapping order:', order);
           const mappedOrder = {
             id: order.maDonHang || order.id?.toString() || '',
             numericId: order.id, // Keep numeric ID for API calls
@@ -250,13 +251,12 @@ export default function AdminOrders() {
             createdAt: order.ngayTao,
             updatedAt: order.ngayCapNhat
           };
-          console.log('Mapped order status:', mappedOrder.status, 'Valid?', ['pending', 'confirmed', 'shipping', 'completed', 'cancelled'].includes(mappedOrder.status));
           return mappedOrder;
         })
         .sort((leftOrder, rightOrder) => new Date(rightOrder.createdAt).getTime() - new Date(leftOrder.createdAt).getTime());
       
-      console.log('Mapped orders:', allOrders);
       setOrders(allOrders);
+      setSelected((current) => current ? allOrders.find((o) => o.id === current.id) || null : null);
     } catch (error) {
       console.error('Failed to fetch orders:', error);
       toast.error('Không thể tải danh sách đơn hàng');
@@ -347,16 +347,12 @@ export default function AdminOrders() {
         return;
       }
       
+      if (!getQuickTransitions(order.status).includes(status)) return;
       await orderApi.updateOrderStatus(order.numericId.toString(), { trangThai: status });
       toast.success('Cập nhật trạng thái thành công');
       await reload();
       
-      if (selected?.id === id) {
-        const updatedOrder = orders.find(o => o.id === id);
-        if (updatedOrder) {
-          setSelected(updatedOrder);
-        }
-      }
+
     } catch (error) {
       console.error('Failed to update status:', error);
       toast.error('Không thể cập nhật trạng thái');
@@ -663,7 +659,7 @@ export default function AdminOrders() {
                           value={order.status}
                           onChange={(event) => updateStatus(order.id, event.target.value as OrderDTO['status'])}
                         >
-                          {STATUS_OPTIONS.map((option) => (
+                          {STATUS_OPTIONS.filter(option => option.value === order.status || getQuickTransitions(order.status).includes(option.value)).map((option) => (
                             <option key={option.value} value={option.value}>
                               {option.label}
                             </option>
@@ -768,7 +764,7 @@ export default function AdminOrders() {
                       value={selected.status}
                       onChange={(event) => updateStatus(selected.id, event.target.value as OrderDTO['status'])}
                     >
-                      {STATUS_OPTIONS.map((option) => (
+                      {STATUS_OPTIONS.filter(option => option.value === selected.status || getQuickTransitions(selected.status).includes(option.value)).map((option) => (
                         <option key={option.value} value={option.value}>
                           {option.label}
                         </option>
