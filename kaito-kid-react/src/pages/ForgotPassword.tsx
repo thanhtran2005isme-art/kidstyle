@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { PiEnvelopeFill, PiArrowLeftBold, PiCheckCircleFill } from 'react-icons/pi';
 import { authApi } from '../services/api/authApi';
 import toast from 'react-hot-toast';
+import { validateEmail } from '../utils/validation';
 
 import '../styles/auth-pages.css';
 
@@ -18,6 +19,7 @@ export default function ForgotPassword() {
       toast.error('Vui lòng nhập email');
       return;
     }
+    if (!validateEmail(email.trim())) { toast.error('Email không hợp lệ'); return; }
     setLoading(true);
     const r = await authApi.forgotPassword(email.trim().toLowerCase());
     setLoading(false);
@@ -54,7 +56,7 @@ export default function ForgotPassword() {
             <p className="auth-page-desc">
               Nhập email đã đăng ký, chúng tôi sẽ gửi link đặt lại mật khẩu.
             </p>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} noValidate>
               <label className="auth-page-label">Email</label>
               <div className="auth-page-input-wrap">
                 <PiEnvelopeFill className="auth-page-input-icon" />
