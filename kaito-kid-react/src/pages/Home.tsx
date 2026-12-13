@@ -34,7 +34,7 @@ export default function Home() {
   return <div className="home-page">
     <Seo title="KidStyle - Thời trang trẻ em" description="Quần áo, giày dép và phụ kiện trẻ em." canonical="/" />
     <section style={{ margin: '0 auto', maxWidth: 1440, padding: '16px 20px' }}>
-      <Link to={safeCatalogLink(banner?.link)}><img src={banner?.image || '/kidstyle-catalog.svg'} alt={banner?.title || 'Thời trang cho bé'} style={{ display: 'block', width: '100%', maxHeight: 480, objectFit: 'cover', borderRadius: 12 }} /></Link>
+      <Link to={safeCatalogLink(banner?.link)}><img src={banner?.image || '/kidstyle-catalog.svg'} alt={banner?.title || 'Thời trang cho bé'} onError={(event) => { const img = event.currentTarget; if (!img.src.endsWith('/kidstyle-catalog.svg')) img.src = '/kidstyle-catalog.svg'; }} style={{ display: 'block', width: '100%', maxHeight: 480, objectFit: 'cover', borderRadius: 12 }} /></Link>
     </section>
     <section style={{ maxWidth: 1200, margin: '0 auto', padding: '24px 20px' }}>
       <h2>Danh mục sản phẩm</h2>
