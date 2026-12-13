@@ -1,0 +1,16 @@
+# KidStyle QA — TS_12 / TS_13 (2026-12-13)
+
+Source: KidStyle_280_TestCase_Katalon_25_Nhom(1).docx pages 27–30. TS12 8 banner cases; TS13 8 statistics/report cases. Original IDs preserved, total authored cases 134/280. Use isolated local fixtures, not repetitive UI setup.
+
+## TS12
+BannerChecks creates/deletes only exact unique QA Banner titles with /images/qa/banner-ts12.png. Dedicated 640x240 PNG generated locally in public/images/qa; no existing image replaced. Case 12-02 creates through UI; 12-05/07/08 use fixtures and actual edit/disable/delete UI. Homepage checks verify the rendered image and link, and fallback after removal. Case 12-04 is conditional [ĐK]: current banner editor accepts URL only, has no upload widget, so mark explicitly BLOCKED (Katalon ERROR) if absent, not PASS. No upload subsystem added outside test scope.
+
+Fixes: e5e83b0 persists banner toggle to backend, displays save errors, uses AdminPageDialog; b0858f8 preserves date fields; e615ab8 validates required fields/type/status/date and length at API; 329503f fallback image on homepage.
+
+## TS13
+ReportChecks seeds independent QA orders with explicit UTC timestamps, compares UI totals and status counts against SQL for the same calendar-day interval, and cross-checks order list. Only the actual completion action is performed through order UI in TC13-08. Retain synthetic transactions for audit, cancel pending test orders at cleanup and hide QA products.
+
+Fixes: 264dc67 consistent explicit date bounds and actual completed item quantities and line revenue, deterministic top product sorting; 00570aa/e3e4312 report client/custom date filter and validation, load errors, all-status order count, quantity and status detail table; 2b8e0fb order date filter normalized to local calendar. Revenue definition remains completed orders by creation date. Product revenue is gross line revenue, not order-level net revenue after discount/shipping. Existing unrelated report categories and new customer/trend metrics not expanded by this change.
+
+## Deployment
+Windows fast-forward pull to 1b10c8f; backend rebuilt and local services restarted via session 9b2d1a89-5367-496b-abb2-084c85a4155c. Gateway, public product API and frontend HTTP 200. Frontend build PASS (bundle-size warning). BannerChecks and ReportChecks versioned in qa/katalon/Keywords/kidstyle/qa. Created 8 cases in each original suite. TS12 first full Chrome run 20261213_140045, TS13 to run separately to reduce resource contention. No new UI PASS claimed until reports finish. Previous cumulative acceptance 118/280; 134/280 implemented.
