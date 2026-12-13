@@ -96,6 +96,9 @@ public class AuthService(
             throw new UnauthorizedAccessException("Tài khoản hoặc mật khẩu không đúng");
         }
 
+        if (!user.IsActive)
+            throw new UnauthorizedAccessException("Tài khoản đã bị vô hiệu hóa.");
+
         // Check lockout
         if (user.LockedUntil.HasValue && user.LockedUntil.Value > DateTime.UtcNow)
         {
