@@ -23,6 +23,10 @@ public class AuthService(
     private int MaxFailedAttempts => int.Parse(config["Auth:MaxFailedAttempts"] ?? "5");
     private int LockoutMinutes => int.Parse(config["Auth:LockoutMinutes"] ?? "15");
 
+    public static bool IsValidEmail(string? email) =>
+        !string.IsNullOrWhiteSpace(email) &&
+        System.Text.RegularExpressions.Regex.IsMatch(email.Trim(), @"^[^\s@]+@[^\s@]+\.[^\s@]+$");
+
     // ============ REGISTER ============
     public async Task<TokenDTO> RegisterAsync(RegisterDTO dto)
     {
@@ -33,10 +37,14 @@ public class AuthService(
         }
 
         if (string.IsNullOrWhiteSpace(dto.Name)) throw new InvalidOperationException("Tên không được để trống");
-        if (string.IsNullOrWhiteSpace(dto.Password) || dto.Password.Length < 6)
-            throw new InvalidOperationException("Mật khẩu phải có ít nhất 6 ký tự");
+        if (string.IsNullOrWhiteSpace(dto.Password) || dto.Password.Length < 8)
+            throw new InvalidOperationException("Mật khẩu phải có ít nhất 8 ký tự");
+        if (!IsValidEmail(dto.Email)) throw new InvalidOperationException("Email không hợp lệ");
+        var phone = System.Text.RegularExpressions.Regex.Replace(dto.Phone ?? "", @"\s", "");
+        if (!System.Text.RegularExpressions.Regex.IsMatch(phone, @"^[0-9]{10,11}$"))
+            throw new InvalidOperationException("Số điện thoại không hợp lệ (10-11 số)");
 
-        var emailLower = dto.Email.Trim().ToLower();
+        var emailLower = dto.Email.Trim().ToLowerInvariant();
         if (await db.Users.AnyAsync(u => u.Email == emailLower))
             throw new InvalidOperationException("Email đã được sử dụng");
 
@@ -53,7 +61,7 @@ public class AuthService(
             Name = dto.Name.Trim(),
             Email = emailLower,
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
-            Phone = dto.Phone?.Trim(),
+            Phone = phone,
             Role = "user",
             EmailVerified = RequireOtp,
             Provider = "local",
@@ -240,8 +248,8 @@ public class AuthService(
 
     public async Task ResetPasswordAsync(string token, string newPassword)
     {
-        if (string.IsNullOrWhiteSpace(newPassword) || newPassword.Length < 6)
-            throw new InvalidOperationException("Mật khẩu mới phải có ít nhất 6 ký tự");
+        if (string.IsNullOrWhiteSpace(newPassword) || newPassword.Length < 8)
+            throw new InvalidOperationException("Mật khẩu mới phải có ít nhất 8 ký tự");
 
         var record = await db.PasswordResetTokens
             .FirstOrDefaultAsync(r => r.Token == token && r.UsedAt == null && r.ExpiresAt > DateTime.UtcNow);
