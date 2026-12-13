@@ -21,7 +21,17 @@ class CartCheckoutChecks extends DetailChecks {
     detail(v.id as long);chooseColor(v.color)
     long stock=available(v.id as long,v.size,v.color);assert stock>=v.qty
     chooseSize(v.size,stock)
-    for(int j=1;j<v.qty;j++)click(x("//div[contains(@class,'pd-qty')]/button[normalize-space(.)='+']"))
+    // For bulk setup use the actual quantity field; plus-button behavior is covered in TS19/20.
+    if(v.qty>2){
+      W.scrollToElement(qty(),10)
+      W.sendKeys(qty(),org.openqa.selenium.Keys.chord(org.openqa.selenium.Keys.CONTROL,'a'))
+      W.sendKeys(qty(),v.qty.toString())
+    }else{
+      for(int j=1;j<v.qty;j++){
+        click(x("//div[contains(@class,'pd-qty')]/button[normalize-space(.)='+']"))
+        W.verifyEqual(value(qty()),(j+1).toString())
+      }
+    }
     W.verifyEqual(value(qty()),v.qty.toString());click(css('.pd-actions .pd-add-cart'))
     visible(x("//*[not(*) and contains(normalize-space(.),'Đã thêm "+v.qty+" sản phẩm vào giỏ')]"))
   }
