@@ -19,8 +19,22 @@ public class AdminReviewsController(AdminDbContext db) : ControllerBase
         if (!string.IsNullOrEmpty(status)) q = q.Where(d => d.TrangThai == status);
         var total = await q.CountAsync();
         var items = await q.OrderByDescending(d => d.NgayTao)
-            .Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+            .Skip((page - 1) * pageSize).Take(pageSize)
+            .Select(d => new {
+                d.Id, d.SanPhamId, d.NguoiDungId, d.TenKhachHang, d.DonHangId, d.SoSao, d.NoiDung,
+                d.TrangThai, d.PhanHoiAdmin, d.NgayTao,
+                TenSanPham = db.SanPham.Where(p => p.Id == d.SanPhamId).Select(p => p.TenSanPham).FirstOrDefault(),
+                Email = db.NguoiDung.Where(u => u.Id == d.NguoiDungId).Select(u => u.Email).FirstOrDefault()
+            }).ToListAsync();
         return Ok(new { items, total, page, pageSize });
+    }
+
+    private async Task RefreshRating(int productId)
+    {
+        var product = await db.SanPham.FindAsync(productId);
+        if (product == null) return;
+        product.DiemDanhGia = Math.Round(await db.DanhGia.Where(r => r.SanPhamId == productId && r.TrangThai == "approved").AverageAsync(r => (double?)r.SoSao) ?? 0, 1);
+        await db.SaveChangesAsync();
     }
 
     [HttpPut("{id}/approve")]
@@ -29,8 +43,11 @@ public class AdminReviewsController(AdminDbContext db) : ControllerBase
     {
         var dg = await db.DanhGia.FindAsync(id);
         if (dg is null) return NotFound();
+        await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         dg.TrangThai = "approved";
         await db.SaveChangesAsync();
+        await RefreshRating(dg.SanPhamId);
+        await transaction.CommitAsync();
         return Ok(dg);
     }
 
@@ -40,8 +57,11 @@ public class AdminReviewsController(AdminDbContext db) : ControllerBase
     {
         var dg = await db.DanhGia.FindAsync(id);
         if (dg is null) return NotFound();
+        await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         dg.TrangThai = "rejected";
         await db.SaveChangesAsync();
+        await RefreshRating(dg.SanPhamId);
+        await transaction.CommitAsync();
         return Ok(dg);
     }
 
@@ -62,7 +82,9 @@ public class AdminReviewsController(AdminDbContext db) : ControllerBase
     {
         var dg = await db.DanhGia.FindAsync(id);
         if (dg is null) return NotFound();
-        db.DanhGia.Remove(dg); await db.SaveChangesAsync(); return NoContent();
+        await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+        db.DanhGia.Remove(dg); await db.SaveChangesAsync();
+        await RefreshRating(dg.SanPhamId); await transaction.CommitAsync(); return NoContent();
     }
 }
 
