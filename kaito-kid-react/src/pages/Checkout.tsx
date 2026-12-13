@@ -7,7 +7,7 @@
 //   <PaymentStep />         — step 3 QR + countdown
 //   <OrderCompleted />      — step 4
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -28,7 +28,7 @@ import { EMPTY_ADDRESS_FORM, type BankAccount, type CheckoutAddressForm } from '
 type PaymentMethod = 'atm' | 'cod';
 
 export default function Checkout() {
-  const { cart, subtotal, clearCart } = useCart();
+  const { cart, subtotal, refreshCart } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -44,6 +44,7 @@ export default function Checkout() {
   const [couponDiscount, setCouponDiscount] = useState(0);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const submittingRef = useRef(false);
   const [showReview, setShowReview] = useState(false);
 
   // Bank accounts (for QR step)
@@ -164,9 +165,10 @@ export default function Checkout() {
   const validateForm = (): string | null => {
     if (!addressForm.name.trim()) return 'Vui lòng nhập họ tên';
     if (!addressForm.phone.trim()) return 'Vui lòng nhập số điện thoại';
+    if (!/^[0-9]{10,11}$/.test(addressForm.phone.trim())) return 'Số điện thoại không hợp lệ';
     if (!addressForm.street.trim()) return 'Vui lòng nhập địa chỉ';
     if (!addressForm.city || !addressForm.district) return 'Vui lòng chọn tỉnh/quận';
-    if (!selectedShipping) return 'Vui lòng chọn đơn vị vận chuyển';
+    if (shippingLoading || !selectedShipping) return 'Vui lòng chọn đơn vị vận chuyển';
     return null;
   };
 
@@ -186,6 +188,10 @@ export default function Checkout() {
 
   /** Sau khi user bấm "Xác nhận đặt hàng" trong review modal. */
   const handleConfirmOrder = async () => {
+    if (submittingRef.current) return;
+    const err = validateForm();
+    if (err) { setError(err); setShowReview(false); return; }
+    submittingRef.current = true;
     setError('');
     setSubmitting(true);
     try {
@@ -221,7 +227,8 @@ export default function Checkout() {
         });
       }
 
-      await clearCart();
+      // Order endpoint consumes the cart atomically; do not delete unrelated new rows.
+      await refreshCart();
       setShowReview(false);
       setPendingOrder(orderInfo);
 
@@ -236,6 +243,7 @@ export default function Checkout() {
       setError(msg);
       setShowReview(false);
     } finally {
+      submittingRef.current = false;
       setSubmitting(false);
     }
   };
@@ -313,6 +321,7 @@ export default function Checkout() {
 
         {/* RIGHT */}
         <OrderSummaryBox
+          items={cart}
           subtotal={subtotal}
           shippingFee={shippingFee}
           couponCode={appliedCoupon}
@@ -323,6 +332,7 @@ export default function Checkout() {
           promoInput={promoInput}
           onPromoInputChange={setPromoInput}
           onApplyCoupon={applyCoupon}
+          onRemoveCoupon={() => { setAppliedCoupon(null); setCouponDiscount(0); setPromoInput(''); setError(''); sessionStorage.removeItem('kk_pending_coupon'); }}
           submitting={submitting}
           onSubmit={handleOpenReview}
           submitLabel="XEM LẠI ĐƠN"
