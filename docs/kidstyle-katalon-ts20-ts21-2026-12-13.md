@@ -12,3 +12,8 @@ Source: KidStyle_280_TestCase_Katalon_25_Nhom(1).docx pages 45–50. TS20 cart 1
 - TC20-02 20261213_163001 PASS 1/1.
 - TC21-16 20261213_163054 PASS 1/1, includes cancellation and restoration assertions.
 - Full sequential run 20261213_163241 submitted 16:32:41 ICT. Final report pending. Cumulative accepted 212/280 PASS (including two smoke cases), 2 conditional BLOCKED, 30 await acceptance, 36 not implemented.
+
+## Final acceptance
+- Full sequential execution 20261213_163241 completed 16:42:56 ICT: 31/32 PASS, 1 ERROR, 0 FAIL, duration 615.196s. TS20 14/14 PASS; TS21 17/18 PASS, including COD and duplicate confirmation. TC21-13 stopped during bulk cart preparation on the second plus-button clickability wait; SQL confirmed P1 size 110/white stock 6, held 0, QA10 maximum 50,000 and used count 0 after run. This did not establish a coupon defect, and the repeated clickability cause was not conclusively isolated.
+- 4cc6c52: prepare bulk quantity using the actual product quantity input, retaining exact quantity, cart subtotal, shipping and discount-cap assertions; add verification after each small-quantity plus click. Targeted TC21-13 execution 20261213_164458 PASS 1/1, 0 ERROR/FAIL. Subtotal 645,000, shipping 30,000, cap 50,000, total 625,000. No order placed for coupon-cap case.
+- Consolidated latest per-case evidence: TS20 14/14 PASS, TS21 18/18 PASS, not a fresh full-suite rerun after final keyword change. Total accepted 242/280 PASS (86.43%), 2 conditional BLOCKED (TC12-04, TC16-12), 36 not implemented. Authored 244/280 across 21/25 planned suites. Next TS22 (10) and TS23 (12).
