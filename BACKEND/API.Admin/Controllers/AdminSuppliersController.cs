@@ -59,10 +59,15 @@ public class AdminSuppliersController(AdminDbContext db) : ControllerBase
         if (string.IsNullOrWhiteSpace(dto.TenNhaCungCap))
             return BadRequest(new { error = "Tên nhà cung cấp không được để trống." });
 
+        var code = string.IsNullOrWhiteSpace(dto.MaNhaCungCap) ? null : dto.MaNhaCungCap.Trim().ToUpperInvariant();
+        await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+        if (code != null && await db.NhaCungCap.AnyAsync(s => s.MaNhaCungCap != null && s.MaNhaCungCap.ToUpper() == code))
+            return Conflict(new { error = "Mã nhà cung cấp đã tồn tại." });
+
         var supplier = new NhaCungCap
         {
             TenNhaCungCap = dto.TenNhaCungCap.Trim(),
-            MaNhaCungCap = dto.MaNhaCungCap?.Trim(),
+            MaNhaCungCap = code,
             NguoiLienHe = dto.NguoiLienHe?.Trim(),
             SoDienThoai = dto.SoDienThoai?.Trim(),
             Email = dto.Email?.Trim(),
@@ -73,6 +78,7 @@ public class AdminSuppliersController(AdminDbContext db) : ControllerBase
         };
         db.NhaCungCap.Add(supplier);
         await db.SaveChangesAsync();
+        await transaction.CommitAsync();
         return CreatedAtAction(nameof(GetById), new { id = supplier.Id }, supplier);
     }
 
@@ -80,11 +86,17 @@ public class AdminSuppliersController(AdminDbContext db) : ControllerBase
     [HasPermission("suppliers.manage")]
     public async Task<IActionResult> Update(int id, [FromBody] CreateSupplierDTO dto)
     {
+        if (string.IsNullOrWhiteSpace(dto.TenNhaCungCap))
+            return BadRequest(new { error = "Tên nhà cung cấp không được để trống." });
+        var code = string.IsNullOrWhiteSpace(dto.MaNhaCungCap) ? null : dto.MaNhaCungCap.Trim().ToUpperInvariant();
+        await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         var s = await db.NhaCungCap.FindAsync(id);
         if (s is null) return NotFound();
+        if (code != null && await db.NhaCungCap.AnyAsync(x => x.Id != id && x.MaNhaCungCap != null && x.MaNhaCungCap.ToUpper() == code))
+            return Conflict(new { error = "Mã nhà cung cấp đã tồn tại." });
 
         s.TenNhaCungCap = dto.TenNhaCungCap.Trim();
-        s.MaNhaCungCap = dto.MaNhaCungCap?.Trim();
+        s.MaNhaCungCap = code;
         s.NguoiLienHe = dto.NguoiLienHe?.Trim();
         s.SoDienThoai = dto.SoDienThoai?.Trim();
         s.Email = dto.Email?.Trim();
@@ -94,6 +106,7 @@ public class AdminSuppliersController(AdminDbContext db) : ControllerBase
         s.TrangThai = dto.TrangThai;
         s.NgayCapNhat = DateTime.UtcNow;
         await db.SaveChangesAsync();
+        await transaction.CommitAsync();
         return Ok(s);
     }
 
