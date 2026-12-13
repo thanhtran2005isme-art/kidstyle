@@ -39,6 +39,11 @@ public class AdminSettingsController(AdminDbContext db) : ControllerBase
     {
         foreach (var s in settings)
         {
+            if (s.MaCauHinh == "storeEmail" && !string.IsNullOrWhiteSpace(s.GiaTri) && !System.Net.Mail.MailAddress.TryCreate(s.GiaTri.Trim(), out _))
+                return BadRequest(new { error = "Email liên hệ không hợp lệ." });
+        }
+        foreach (var s in settings)
+        {
             var existing = await db.CauHinhCuaHang.FirstOrDefaultAsync(c => c.MaCauHinh == s.MaCauHinh);
             if (existing is not null)
             {
