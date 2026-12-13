@@ -21,3 +21,9 @@ Initial UI evidence:
 ## Registration setup follow-up
 - Retests 20261213_090021 / 20261213_090144 / 20261213_090148: ERROR, visible wrapper click hit the terms link, checkbox remained unchecked. Actual CSS hid both native checkbox and custom checkmark. Corrected in a07554f: native checkbox visible; Katalon restored direct check and asserts selected. Windows pull and frontend build passed. Existing original errors retained.
 - Full Chrome runs of TS_08 and TS_09 after CSS fix: 20261213_090500 / 20261213_090504. Current final result not yet available. Full suites share database; if TC08-11 revenue delta is affected by concurrent order completion, retest it individually.
+
+## Full suite results and final targeted retest
+- TS_08 full run 20261213_090500: 16/16 PASS, completed 09:42:49 ICT.
+- TS_09 full run 20261213_090504: 7/8 PASS, completed 09:17:25 ICT. TC09-07 failed at OrderChecks.groovy:32: expected .login-required-box, but /orders is protected by ProtectedRoute and redirects unauthenticated users to /login. The disabled-account login error was already verified before that step.
+- Corrected Katalon assertion to require /login redirect, visible login form, and absence of order page/user details; no production source change needed for this issue. Retest 20261213_112710 hit a temporary Groovy compilation error during keyword editing; fixed duplicated source and malformed line, retest 20261213_112842 launched. Preserve initial failed and error results.
+- Backend full regression: 18/18 PASS (no-build). Awaiting final TC09-07 result, consolidated UI count currently 23/24 PASS.
