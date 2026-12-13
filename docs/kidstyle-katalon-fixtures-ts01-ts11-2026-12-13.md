@@ -1,0 +1,24 @@
+# KidStyle: fixture-based Katalon optimization — 13 December 2026
+
+Scope: 11 existing suites, 118 original cases. TS01 authentication assertions unchanged. TS02–TS11 setup paths refactored where redundant UI setup was used. Do not treat historical PASS as post-refactor PASS.
+
+## Design
+- Local QA-only MySQL 127.0.0.1:3306/kidstyle through existing XAMPP executable; refuse unexpected seed database (QA-KS-001 and QA-NCC-01 guards).
+- Unique QA-FX-* product and supplier keys, synthetic qa-order-* customer addresses, isolated order and review fixtures. BCrypt generated locally from synthetic passwords. No production API, no existing account credentials, no modification of admin records.
+- SQL fixtures are preparation, not replacements for the operation under test. UI creates products/categories/suppliers/receipts/coupons in creation cases and checks their invalid inputs. Inventory adjustment, order status transition, coupon apply/rejection, lock/unlock, review moderation/reply/delete all remain UI actions.
+- Independent product fixtures for TS03 edit scenarios; use draft records for filtering. Category filter checks both named seed records and all returned rows matching category, no longer assumes exactly two catalog entries when additional QA fixtures exist.
+- TS02-03 generates a pending order after dashboard baseline, TS02-04 generates shipping order and completes it through UI, no externally supplied order code needed.
+- TS05 initializes six units without UI receipt; TS07 creation tests still submit actual receipt UI, search/cancel tests seed receipt plus stock/history.
+- TS08 seeds initial order states and stock/coupon counters; detail TC08-08 keeps real checkout on required seed product QA-KS-001. TC09-07/08 still test actual customer login in new browser. TS10-10/11 retain checkout verification; TS11 creates completed orders and review fixtures without going through customer checkout.
+- Teardown removes unreferenced fixture products/reviews and suppliers where appropriate, otherwise retains synthetic order/receipt/history records and hides fixture products for audit. Not a database-wide reset. Original seed QA10 may be incremented during TS08-14 setup then must be restored by actual cancellation. Avoid concurrent runs of suites that compare global counts.
+- Per-case admin login remains to preserve browser isolation and reuse existing credential configuration; no session-sharing optimization yet. No application production source changes in this refactor.
+
+## Implementation
+Versioned keyword snapshots under qa/katalon/Keywords/kidstyle/qa and two TS02 scripts under qa/katalon/scripts/TS_02_Dashboard. Actual Katalon project scripts edited in place. Fixture helper commits f329fc6, 39f214e, d65145a.
+
+## Execution
+- Pre-refactor TS11 20261213_130137: 2 PASS, 1 ERROR (product setup), 1 incomplete, 2 not run.
+- Refactor TS11 20261213_132127: MariaDB collation setup error (1267); fixed explicit collation and transaction guard.
+- 20261213_132341: six setup errors from PHP CLI quoting (exit 255); switched to stdin PHP bcrypt generator.
+- 20261213_132559: third execution started 13:25:59 ICT; final report pending.
+- Created TS_Regression_Fixtures_01_10 with 15 existing representative cases, to run sequentially after TS11. Full 118-case regression pending. No measured full-suite speedup yet.
