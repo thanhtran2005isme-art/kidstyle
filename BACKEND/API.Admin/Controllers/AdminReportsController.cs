@@ -27,34 +27,45 @@ public class AdminReportsController(AdminDbContext db) : ControllerBase
         return Ok(new { totalProducts, totalOrders, totalCustomers, totalRevenue, pendingOrders, lowStockProducts, pendingReviews });
     }
 
+    private static bool TryRange(int days, DateTime? from, DateTime? to, out DateTime start, out DateTime end)
+    {
+        end = to?.ToUniversalTime() ?? DateTime.UtcNow;
+        start = from?.ToUniversalTime() ?? end.AddDays(-Math.Clamp(days, 1, 366));
+        return from.HasValue == to.HasValue && start < end;
+    }
+
     /// <summary>Doanh thu theo ngày (30 ngày gần nhất)</summary>
     [HttpGet("revenue")]
     [HasPermission("reports.view")]
-    public async Task<IActionResult> Revenue([FromQuery] int days = 30)
+    public async Task<IActionResult> Revenue([FromQuery] int days = 30, [FromQuery] DateTime? from = null, [FromQuery] DateTime? to = null)
     {
-        var fromDate = DateTime.UtcNow.AddDays(-days);
+        if (!TryRange(days, from, to, out var fromDate, out var toDate)) return BadRequest(new { error = "Khoảng ngày không hợp lệ." });
         var data = await db.DonHang
-            .Where(d => d.TrangThai == "completed" && d.NgayTao >= fromDate)
+            .Where(d => d.TrangThai == "completed" && d.NgayTao >= fromDate && d.NgayTao < toDate)
             .GroupBy(d => d.NgayTao.Date)
             .Select(g => new { date = g.Key, revenue = g.Sum(d => d.TongTien), orders = g.Count() })
             .OrderBy(x => x.date)
             .ToListAsync();
-        return Ok(data);
+        var sold = await db.ChiTietDonHang
+            .Where(ct => db.DonHang.Any(d => d.Id == ct.DonHangId && d.TrangThai == "completed" && d.NgayTao >= fromDate && d.NgayTao < toDate))
+            .Join(db.DonHang, ct => ct.DonHangId, d => d.Id, (ct, d) => new { d.NgayTao, ct.SoLuong })
+            .GroupBy(x => x.NgayTao.Date).Select(g => new { date = g.Key, quantity = g.Sum(x => x.SoLuong) }).ToListAsync();
+        return Ok(data.Select(d => new { d.date, d.revenue, d.orders, itemsSold = sold.FirstOrDefault(s => s.date == d.date)?.quantity ?? 0 }));
     }
 
     /// <summary>Top sản phẩm bán chạy</summary>
     [HttpGet("top-products")]
     [HasPermission("reports.view")]
-    public async Task<IActionResult> TopProducts([FromQuery] int count = 10, [FromQuery] int days = 30)
+    public async Task<IActionResult> TopProducts([FromQuery] int count = 10, [FromQuery] int days = 30, [FromQuery] DateTime? from = null, [FromQuery] DateTime? to = null)
     {
         // Lấy sản phẩm có đơn completed trong kỳ
-        var fromDate = DateTime.UtcNow.AddDays(-days);
+        if (!TryRange(days, from, to, out var fromDate, out var toDate)) return BadRequest(new { error = "Khoảng ngày không hợp lệ." });
         var productSales = await db.ChiTietDonHang
-            .Where(ct => db.DonHang.Any(d => d.Id == ct.DonHangId && d.TrangThai == "completed" && d.NgayTao >= fromDate))
+            .Where(ct => db.DonHang.Any(d => d.Id == ct.DonHangId && d.TrangThai == "completed" && d.NgayTao >= fromDate && d.NgayTao < toDate))
             .GroupBy(ct => ct.SanPhamId)
-            .Select(g => new { SanPhamId = g.Key, SoLuong = g.Sum(ct => ct.SoLuong) })
-            .OrderByDescending(x => x.SoLuong)
-            .Take(count)
+            .Select(g => new { SanPhamId = g.Key, SoLuong = g.Sum(ct => ct.SoLuong), DoanhThu = g.Sum(ct => ct.SoLuong * ct.DonGia), TenSanPham = g.Max(ct => ct.TenSanPham) })
+            .OrderByDescending(x => x.SoLuong).ThenByDescending(x => x.DoanhThu).ThenBy(x => x.SanPhamId)
+            .Take(Math.Clamp(count, 1, 500))
             .ToListAsync();
 
         var productIds = productSales.Select(x => x.SanPhamId).ToList();
@@ -64,11 +75,12 @@ public class AdminReportsController(AdminDbContext db) : ControllerBase
             var p = products.FirstOrDefault(x => x.Id == ps.SanPhamId);
             return new { 
                 Id = ps.SanPhamId, 
-                TenSanPham = p?.TenSanPham ?? "", 
+                TenSanPham = p?.TenSanPham ?? ps.TenSanPham, 
                 MaSanPham = p?.MaSanPham ?? "", 
                 HinhAnh = p?.HinhAnh ?? "", 
                 Gia = p?.Gia ?? 0, 
-                SoLuongDaBan = ps.SoLuong, 
+                SoLuongDaBan = ps.SoLuong,
+                DoanhThu = ps.DoanhThu, 
                 TonKho = p?.TonKho ?? 0 
             };
         }).ToList();
@@ -85,11 +97,11 @@ public class AdminReportsController(AdminDbContext db) : ControllerBase
     /// <summary>Thống kê đơn hàng theo trạng thái</summary>
     [HttpGet("order-stats")]
     [HasPermission("reports.view")]
-    public async Task<IActionResult> OrderStats([FromQuery] int days = 30)
+    public async Task<IActionResult> OrderStats([FromQuery] int days = 30, [FromQuery] DateTime? from = null, [FromQuery] DateTime? to = null)
     {
-        var fromDate = DateTime.UtcNow.AddDays(-days);
+        if (!TryRange(days, from, to, out var fromDate, out var toDate)) return BadRequest(new { error = "Khoảng ngày không hợp lệ." });
         var stats = await db.DonHang
-            .Where(d => d.NgayTao >= fromDate)
+            .Where(d => d.NgayTao >= fromDate && d.NgayTao < toDate)
             .GroupBy(d => d.TrangThai)
             .Select(g => new { status = g.Key, count = g.Count(), total = g.Sum(d => d.TongTien) })
             .ToListAsync();
