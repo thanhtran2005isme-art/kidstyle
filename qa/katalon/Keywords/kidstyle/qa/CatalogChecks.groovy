@@ -10,7 +10,7 @@ class CatalogChecks extends MarketingChecks {
   String q(Object v){QaFixtures.q(v)}
   String scope="p.TrangThai='active' AND p.GioiTinh='Tre em'"
   String seed="p.MaSanPham REGEXP '^QA-KS-[0-9]{3}\$'"
-  TestObject filter(String title){x("//aside[contains(@class,'plp-sidebar')]//button[normalize-space(.)='"+title+"']")}
+  TestObject catalogFilter(String title){x("//aside[contains(@class,'plp-sidebar')]//button[normalize-space(.)='"+title+"']")}
   TestObject radio(String title){x("//aside[contains(@class,'plp-sidebar')]//label[span[normalize-space(.)='"+title+"']]")}
   TestObject sort(){css("select[aria-label='Sắp xếp sản phẩm']")}
   TestObject pageSize(){css("select[aria-label='Số sản phẩm mỗi trang']")}
@@ -64,7 +64,7 @@ class CatalogChecks extends MarketingChecks {
     type(t,key);W.sendKeys(t,Keys.ENTER.toString())
     visible(x("//p[normalize-space(.)='Kết quả tìm kiếm: "+key+"']"))
   }
-  void choose(String title){click(filter(title));W.verifyEqual(W.getAttribute(filter(title),'aria-pressed'),'true')}
+  void choose(String title){click(catalogFilter(title));W.verifyEqual(W.getAttribute(catalogFilter(title),'aria-pressed'),'true')}
   void choosePrice(String title){visible(radio(title));W.scrollToElement(radio(title),10);click(radio(title));assert W.findWebElement(x("//aside[contains(@class,'plp-sidebar')]//label[span[normalize-space(.)='"+title+"']]/input"),5).isSelected()}
   @Keyword
   void runCatalog(int tc){
@@ -91,7 +91,7 @@ class CatalogChecks extends MarketingChecks {
         case 12: choose('29');choose('Đen');rows=expected(variant(['29'],['Đen']));baseline(rows,1,['QA-KS-012']);verifyCatalog(rows);break
         case 13: choose('56');choose('Đen');rows=expected(variant(['56'],['Đen']));assert !rows;verifyCatalog(rows);break
         case 14: choose('56');choose('29');rows=expected(variant(['56','29']));baseline(rows,2,['QA-KS-009','QA-KS-012']);verifyCatalog(rows);break
-        case 15: choose('56');choose('Đen');waitPage(expected(variant(['56'],['Đen'])));click(b('Xóa lọc'));rows=expected();baseline(rows,12);verifyCatalog(rows);W.verifyEqual(W.getAttribute(filter('56'),'aria-pressed'),'false');W.verifyEqual(W.getAttribute(filter('Đen'),'aria-pressed'),'false');break
+        case 15: choose('56');choose('Đen');waitPage(expected(variant(['56'],['Đen'])));click(b('Xóa lọc'));rows=expected();baseline(rows,12);verifyCatalog(rows);W.verifyEqual(W.getAttribute(catalogFilter('56'),'aria-pressed'),'false');W.verifyEqual(W.getAttribute(catalogFilter('Đen'),'aria-pressed'),'false');break
         case 16: W.selectOptionByValue(pageSize(),'12',false);W.selectOptionByValue(sort(),'price-asc',false);rows=expected('1=1','price-asc');baseline(rows,12);assert seedRows(rows).first().price==119000;verifyCatalog(rows,12);break
         case 17: W.selectOptionByValue(pageSize(),'12',false);W.selectOptionByValue(sort(),'price-desc',false);rows=expected('1=1','price-desc');baseline(rows,12);assert seedRows(rows).first().price==329000;verifyCatalog(rows,12);break
         case 18: W.selectOptionByValue(pageSize(),'12',false);rows=expected();baseline(rows,12);assert rows.size()>=13;assert rows.any{it.id==extra.id};verifyCatalog(rows,12,true);break
