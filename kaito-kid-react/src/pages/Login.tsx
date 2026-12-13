@@ -324,11 +324,11 @@ export default function Login({ initialTab = 'login' }: { initialTab?: Tab }) {
       toast.error('Vui lòng nhập đầy đủ thông tin');
       return;
     }
-    if (!validateEmail(regEmail)) {
+    if (!validateEmail(regEmail.trim())) {
       toast.error('Email không hợp lệ');
       return;
     }
-    if (!validatePhone(regPhone)) {
+    if (!validatePhone(regPhone.trim())) {
       toast.error('Số điện thoại không hợp lệ (10-11 số)');
       return;
     }
@@ -354,7 +354,7 @@ export default function Login({ initialTab = 'login' }: { initialTab?: Tab }) {
     const r = await register({
       name: regName.trim(),
       email: regEmail.trim().toLowerCase(),
-      phone: regPhone.trim(),
+      phone: regPhone.replace(/\s/g, ''),
       password: regPassword,
       recaptchaToken,
       otpCode: otpCode.trim() || undefined,
