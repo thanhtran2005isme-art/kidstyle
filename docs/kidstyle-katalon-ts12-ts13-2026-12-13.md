@@ -14,3 +14,8 @@ Fixes: 264dc67 consistent explicit date bounds and actual completed item quantit
 
 ## Deployment
 Windows fast-forward pull to 1b10c8f; backend rebuilt and local services restarted via session 9b2d1a89-5367-496b-abb2-084c85a4155c. Gateway, public product API and frontend HTTP 200. Frontend build PASS (bundle-size warning). BannerChecks and ReportChecks versioned in qa/katalon/Keywords/kidstyle/qa. Created 8 cases in each original suite. TS12 first full Chrome run 20261213_140045, TS13 to run separately to reduce resource contention. No new UI PASS claimed until reports finish. Previous cumulative acceptance 118/280; 134/280 implemented.
+
+## TS12 initial acceptance and TS13 sequential execution
+- TS12 20261213_140045: completed 14:03:59 ICT, 7/8 PASS, 0 FAIL, 1 ERROR (conditional TC12-04 BLOCKED because upload widget is absent). All available banner functions passed in one execution, including homepage display, click, hide, deletion/fallback. Do not count TC12-04 as PASS.
+- 57f52e5 adds reproducible local image generator BACKEND/scripts/prepare-katalon-banner-fixture.ps1; Windows verified PNG HTTP 200 image/png. The generated PNG is a local untracked QA artifact, not a real banner image.
+- TS13 full suite 20261213_140424 started 14:04:24 ICT after TS12 ended. Final report pending. Cumulative confirmed 125/280 (118 previous + 7 TS12); implemented 134/280.
