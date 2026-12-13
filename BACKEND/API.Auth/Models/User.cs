@@ -12,6 +12,7 @@ public class User
     [Column("SoDienThoai")] public string? Phone { get; set; }
     [Column("AnhDaiDien")] public string? Avatar { get; set; }
     [Column("VaiTro")] public string Role { get; set; } = "user";
+    [Column("TrangThai")] public bool IsActive { get; set; } = true;
     [Column("RefreshToken")] public string? RefreshToken { get; set; }
     [Column("RefreshTokenExpiry")] public DateTime? RefreshTokenExpiry { get; set; }
     [Column("EmailDaXacThuc")] public bool EmailVerified { get; set; }
