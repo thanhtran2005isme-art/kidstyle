@@ -1,3 +1,4 @@
+import AdminPageDialog from '../components/admin/AdminPageDialog';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAdminUi } from '../components/admin/AdminUiProvider';
@@ -495,7 +496,7 @@ export default function AdminReviews() {
       </div>
 
       {selectedReview ? (
-        <div className="modal active" onClick={() => setSelectedReviewId(null)}>
+        <AdminPageDialog onClose={() => setSelectedReviewId(null)} label="Chi tiết đánh giá">
           <div className="modal-dialog modal-lg reviews-modal" onClick={(event) => event.stopPropagation()}>
             <div className="modal-content">
               <div className="modal-header">
@@ -610,7 +611,7 @@ export default function AdminReviews() {
               </div>
             </div>
           </div>
-        </div>
+        </AdminPageDialog>
       ) : null}
     </div>
   );
