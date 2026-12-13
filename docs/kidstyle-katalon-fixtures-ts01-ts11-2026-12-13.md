@@ -22,3 +22,7 @@ Versioned keyword snapshots under qa/katalon/Keywords/kidstyle/qa and two TS02 s
 - 20261213_132341: six setup errors from PHP CLI quoting (exit 255); switched to stdin PHP bcrypt generator.
 - 20261213_132559: third execution started 13:25:59 ICT; final report pending.
 - Created TS_Regression_Fixtures_01_10 with 15 existing representative cases, to run sequentially after TS11. Full 118-case regression pending. No measured full-suite speedup yet.
+
+## TS11 optimized acceptance
+- Full TS11 20261213_132559: 6/6 PASS; completed ~13:28:40 ICT. Duration approximately 161s (2m41s). All review cases completed on one run with isolated SQL setup, no browser purchase/registration/stock receipt setup. Historical 20261213_130137 had 2 PASS and was interrupted after ~12 minutes. Do not calculate exact speedup from that incomplete run.
+- TS_Regression_Fixtures_01_10 started 13:29:05 ICT, execution 20261213_132905. 15 existing representative cases; final result pending. No full post-refactor regression of 118 cases yet.
