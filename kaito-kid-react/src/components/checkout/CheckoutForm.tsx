@@ -139,7 +139,7 @@ export default function CheckoutForm({ isLoggedIn, value, onChange, error }: Pro
         </>
       )}
 
-      {isLoggedIn && (
+      {isLoggedIn && provinces.length > 0 && (
         <AddressBookSelector
           selectedId={selectedAddressId}
           onSelect={(a) => void fillFromAddress(a)}
