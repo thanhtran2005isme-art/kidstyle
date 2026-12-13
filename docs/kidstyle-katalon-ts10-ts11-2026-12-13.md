@@ -23,3 +23,7 @@ Full Chrome executions started 11:37 ICT: TS_10 20261213_113751; TS_11 20261213_
 - TS10 retest 20261213_123941: 6/7 PASS (02,03,05,09,10,12). TC10-11 ERROR due to CSS-uppercase text 'TẠM DỪNG' compared case-sensitively with 'Tạm dừng', before customer checkout assertion. Consolidated 11/12 PASS.
 - User reported modal clipped behind sidebar. Root cause: main-content stacking context z-index 1 vs sidebar 1000, and conflicting global .modal max-width/transform/overflow rules. Commits eb18ac4, 1ab3738, 8ffc97d, 0052e9b: portal Coupon/Review dialog to admin-wrapper, reset overlay styles, responsive single scrolling body and fixed header/footer. Windows pull and frontend build PASS. Scope limited to these two page dialogs; other admin modals not verified.
 - CouponChecks fixes case-insensitive label check (still checks paused class and actual checkout rejection) and adds browser geometry/elementFromPoint checks for 1024x900 and 480x850 windows. TC10-11 retest 20261213_125617 running. TS11 awaits sequential rerun. New backend regression tests still unverified.
+
+## TS10 final targeted acceptance
+- TC10-11 20261213_125617: 1/1 PASS, completed 12:59:12 ICT. Includes modal viewport and hit-test assertions at 1024x900 and 480x850 window sizes, paused coupon status, checkout rejection, and QA cleanup. Consolidated TS10: 12/12 PASS. Original failures retained; not a new full-suite run after modal fix.
+- TS11 full sequential retest 20261213_130137 started at 13:01:37 ICT. No final result yet.
