@@ -26,6 +26,17 @@ class ProductChecks {
     void found(String key){visible(row(key))}
     void missing(String key){W.verifyElementNotPresent(row(key),2);visible(o('lbl_Empty'))}
     List rows(){W.findWebElements(o('tbl_Rows'),5)}
+    List filteredCatalog(){
+      List result=[]
+      def next=css('.products-list-footer .pagination button:last-child')
+      for(int page=1;page<=100;page++){
+        visible(o('tbl_Rows'))
+        result.addAll(rows().collect{[text:it.text,status:it.findElement(org.openqa.selenium.By.cssSelector('.status-badge')).getAttribute('class')]})
+        if(!W.findWebElement(next,5).isEnabled())return result
+        click(next);visible(x("//div[contains(@class,'products-list-footer')]//button[contains(@class,'active') and normalize-space(.)='"+(page+1)+"']"))
+      }
+      assert false:'Catalog pagination exceeded 100 pages'
+    }
     void one(String key,String name,long price){found(key);W.verifyEqual(rows().size(),1);W.verifyElementText(x("//tr[.//span[normalize-space(.)='SKU: "+key+"']]//strong[contains(@class,'product-name-cell')]"),name);W.verifyEqual(num(x("//tr[.//span[normalize-space(.)='SKU: "+key+"']]//div[contains(@class,'product-price-stack')]/strong")),price)}
     void add(){list();click(o('lnk_Add'));visible(o('txt_Name'))}
     void chip(String kind,String v,boolean selected=true){def t=x("//button[contains(@class,'builder-"+kind+"-chip') and normalize-space(.)='"+v+"']");visible(t);if(W.getAttribute(t,'class').split(' ').contains('active')!=selected)click(t)}
@@ -64,10 +75,9 @@ class ProductChecks {
             list();long total=num(o('lbl_Total'))
             try{
               W.selectOptionByLabel(o('sel_Category'),'Áo bé trai',false)
-              found('QA-KS-001');found('QA-KS-002')
-              W.verifyElementNotPresent(row(other),2)
-              assert rows().size()>=2
-              assert rows().every{it.text.contains('Áo bé trai')}
+              def matches=filteredCatalog();assert matches.any{it.text.contains('SKU: QA-KS-001')} && matches.any{it.text.contains('SKU: QA-KS-002')}
+              assert matches.every{it.text.contains('Áo bé trai') && !it.text.contains('SKU: '+other)}
+              assert matches.size()>=2
               W.selectOptionByValue(o('sel_Category'),'all',false)
               W.verifyEqual(num(o('lbl_Total')),total)
               search(other);found(other)
@@ -75,8 +85,8 @@ class ProductChecks {
             break
           case 6:
             String draft='QA-FX-TS03-DRAFT-'+QaFixtures.tag()
-            fixture=QaFixtures.product(draft,'QA TS03 draft',0,100000,'draft');list();search(draft);found(draft);search('');W.selectOptionByValue(o('sel_Status'),'draft',false);found(draft);assert rows().every{it.findElement(org.openqa.selenium.By.cssSelector('.status-badge')).getAttribute('class').split(' ').contains('draft')}
-            W.selectOptionByValue(o('sel_Status'),'active',false);visible(o('tbl_Rows'));assert rows().every{it.findElement(org.openqa.selenium.By.cssSelector('.status-badge')).getAttribute('class').split(' ').contains('active')};W.verifyElementNotPresent(row(draft),2);break
+            fixture=QaFixtures.product(draft,'QA TS03 draft',0,100000,'draft');list();search(draft);found(draft);search('');W.selectOptionByValue(o('sel_Status'),'draft',false);def drafts=filteredCatalog();assert drafts.any{it.text.contains('SKU: '+draft)};assert drafts.every{it.status.split(' ').contains('draft')}
+            W.selectOptionByValue(o('sel_Status'),'active',false);def active=filteredCatalog();assert active.every{it.status.split(' ').contains('active') && !it.text.contains('SKU: '+draft)};break
           case 7: form(sku);save();search(sku);one(sku,'Áo QA',100000);edit();W.verifyEqual(value(o('txt_Name')),'Áo QA');W.verifyEqual(value(o('txt_Price')),'100000');visible(x("//button[contains(@class,'builder-size-chip active') and normalize-space(.)='110']"));visible(x("//button[contains(@class,'builder-color-chip active') and normalize-space(.)='Trắng']"));break
           case 8: form('QA-TS03-NONAME','');reject('QA-TS03-NONAME','tên sản phẩm');break
           case 9: form('QA-TS03-NOCAT','QA thiếu danh mục','100000',false);reject('QA-TS03-NOCAT','danh mục');break
