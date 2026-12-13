@@ -94,7 +94,7 @@ class CatalogChecks extends MarketingChecks {
         case 15: choose('56');choose('Đen');waitPage(expected(variant(['56'],['Đen'])));click(b('Xóa lọc'));rows=expected();baseline(rows,12);verifyCatalog(rows);W.verifyEqual(W.getAttribute(catalogFilter('56'),'aria-pressed'),'false');W.verifyEqual(W.getAttribute(catalogFilter('Đen'),'aria-pressed'),'false');break
         case 16: W.selectOptionByValue(pageSize(),'12',false);W.selectOptionByValue(sort(),'price-asc',false);rows=expected('1=1','price-asc');baseline(rows,12);assert seedRows(rows).first().price==119000;verifyCatalog(rows,12);break
         case 17: W.selectOptionByValue(pageSize(),'12',false);W.selectOptionByValue(sort(),'price-desc',false);rows=expected('1=1','price-desc');baseline(rows,12);assert seedRows(rows).first().price==329000;verifyCatalog(rows,12);break
-        case 18: W.selectOptionByValue(pageSize(),'12',false);rows=expected();baseline(rows,12);assert rows.size()>=13;assert rows.any{it.id==extra.id};verifyCatalog(rows,12,true);break
+        case 18: W.selectOptionByValue(pageSize(),'12',false);rows=expected();baseline(rows,12);assert rows.size()>=13;assert rows.any{it.id==Long.parseLong(extra.id.toString()) && it.sku==extra.key};verifyCatalog(rows,12,true);break
         default: assert false:'Unknown TS18'
       }
     }finally{try{QaFixtures.hide(extra);if(extra)QaFixtures.removeProduct(extra)}finally{W.closeBrowser()}}
