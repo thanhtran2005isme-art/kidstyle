@@ -25,3 +25,6 @@ Windows fast-forward pull to 1b10c8f; backend rebuilt and local services restart
 - TS12 full run 20261213_140045: 7/8 PASS, 0 FAIL, 1 ERROR representing TC12-04 conditional BLOCKED (upload widget absent). Do not count this as PASS; no new upload functionality added because the plan explicitly conditions the test on an existing upload widget.
 - TS12–TS13 consolidated 15/16 PASS, one conditional BLOCKED. Cumulative authored 134/280 (47.86%); accepted PASS 133/280 (47.50%), with historical PASS preserved for TS01–11. TS13 accepted in full, TS12 applicable cases accepted only. Full post-refactor regression of earlier 118 cases still not performed.
 - Next original suite TS14 (16 staff/settings cases); preserve Super Admin and use isolated QA accounts.
+
+## Conditional case resolved (2026-12-13)
+- TC12-04 was previously BLOCKED because there was no upload widget. Implemented authenticated local banner upload (PNG/JPG/JPEG/WebP, up to 5 MB, file signature/content type checks, generated storage names and constrained public image route). TC12-04 20261213_165338 PASS: TXT and text disguised as PNG rejected, no banner row created. TC12-02 20261213_165547 PASS: valid PNG uploaded, persisted and rendered. TS12 consolidated 8/8 PASS; TS13 unchanged. Full suite not rerun after upload change.
