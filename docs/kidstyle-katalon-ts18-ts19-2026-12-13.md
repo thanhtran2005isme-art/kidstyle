@@ -11,3 +11,8 @@ SQL verified original 12 QA-KS seed products and 72 seed variant records; curren
 - cf22eb6 CatalogChecks and 96d83a1 DetailChecks keyword snapshots. 18 and 12 local test cases; ordinary combined TS_18_19_Sequential uses identical original IDs in order.
 - Windows pulled f930fa6, frontend build PASS (existing large bundle warning), Vite dev server already running on localhost:5173. No backend change required.
 - Initial execution 20261213_155207 started 15:52:07 ICT. No new PASS counted until final report. Prior blocked cases unchanged (TC12-04 and TC16-12).
+
+## Environment recovery and initial regression
+- 20261213_155207: all 30 recorded ERROR before execution due to SWTError: No more handles; no website assertions executed. Isolated 20261213_155428 could not execute.
+- After Katalon session recovery, TC18-01 20261213_160652 revealed a Groovy SQL regex anchor compilation error. First patch 140d73f did not resolve it; restored correct literal in 6920b0a. 20261213_160858 revealed inherited filter method signature collision; fixed in 00b1d1e by renaming catalogFilter. 
+- TC18-01 20261213_160948 PASS 1/1 after both corrections; original 12 seed rows plus actual active child catalog reconciled. Full 30-case run 20261213_161025 submitted, pending report. Cumulative confirmed PASS 181/280, 2 conditional BLOCKED, 29 not accepted yet, 68 unimplemented.
