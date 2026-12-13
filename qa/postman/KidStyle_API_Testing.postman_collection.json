@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "735f6e97-c5b1-4944-8833-4396e039acdc",
     "name": "KidStyle_API_Testing",
-    "description": "120 ca / 10 nhóm. Chỉ QA localhost. Runtime fixtures: qa/postman runner. Không chứa credentials/JWT. Chưa nghiệm thu. Send riêng: nhập thông tin đăng nhập vào local Value của KidStyle Local; chạy TC-API-01-01/02 để giữ JWT local. Newman giữ nguyên token runtime.",
+    "description": "120 ca / 10 nhóm. Chỉ QA localhost. Runtime fixtures: qa/postman runner. Không chứa credentials/JWT. Chưa nghiệm thu. Send riêng: nhập thông tin đăng nhập vào local Value của KidStyle Local; chạy TC-API-01-01/02 để giữ JWT local. Newman giữ nguyên token runtime. API có JWT tự đăng nhập khi token thiếu hoặc hết hạn. Các ca không JWT/sai JWT không tự đăng nhập. Fixture guard không thay đổi.",
     "schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -3253,11 +3253,23 @@
           "const meta=Object.fromEntries(Object.entries(JSON.parse(pm.collectionVariables.get('qa_specs'))).map(([k,v])=>['TC-API-'+k,{status:v[0],requires:v[1],mutation:!!v[2]}]));",
           "const id=pm.info.requestName.split(\" \")[0];",
           "const spec=meta[id];",
-          "const missing=(spec?.requires||[]).filter(k=>!pm.variables.get(k));",
           "const local=pm.variables.get('base_url')==='http://localhost:5155';",
           "const owned=!spec?.mutation||(pm.variables.get('qa_ready')==='yes'&&/^[A-Z0-9]{8}$/.test(pm.variables.get('run_id')||'')&&/^qa-pm-[a-z0-9]+@kidstyle\\.test$/.test(pm.variables.get('customer_email')||''));",
-          "if(!local||!owned||missing.length){console.error('NOT RUN '+id+': '+(!local?'Chỉ hỗ trợ localhost:5155':!owned?'Cần fixture QA từ runner local':'Thiếu biến: '+missing.join(', ')+'; hãy chọn KidStyle Local và đăng nhập API_01 trước.'));pm.execution.skipRequest();}",
-          "if(id==='TC-API-09-10'&&local&&owned&&!missing.length){pm.sendRequest({url:pm.variables.get('base_url')+'/api/cart',method:'POST',header:{Authorization:'Bearer '+pm.variables.get('customer_token'),'Content-Type':'application/json'},body:{mode:'raw',raw:JSON.stringify({productId:Number(pm.variables.get('fixture_product_id')),size:'110',color:'Trắng',quantity:2})}},(err,res)=>{if(err||res.code!==200||res.json().quantity!==2)throw new Error('QA cart preparation failed');});}"
+          "function stop(reason){console.error('NOT RUN '+id+': '+reason);pm.execution.skipRequest();}",
+          "function saveLocal(k,v){pm.variables.set(k,v);if(pm.variables.get('qa_ready')!=='yes'&&pm.environment.name==='KidStyle Local')pm.environment.set(k,v);}",
+          "function usable(token){if(!token)return false;try{const payload=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');const decoded=JSON.parse(atob(payload.padEnd(Math.ceil(payload.length/4)*4,'=')));return typeof decoded.exp==='number'&&decoded.exp>Date.now()/1000+30;}catch(e){return false;}}",
+          "function proceed(){const missing=(spec.requires||[]).filter(k=>!pm.variables.get(k));if(missing.length){stop('Thiếu biến: '+missing.join(', '));return;}if(id==='TC-API-09-10'){pm.sendRequest({url:pm.variables.get('base_url')+'/api/cart',method:'POST',header:{Authorization:'Bearer '+pm.variables.get('customer_token'),'Content-Type':'application/json'},body:{mode:'raw',raw:JSON.stringify({productId:Number(pm.variables.get('fixture_product_id')),size:'110',color:'Trắng',quantity:2})}},(err,res)=>{if(err||res.code!==200||res.json().quantity!==2)stop('QA cart preparation failed');});}}",
+          "if(!spec||!local||!owned){stop(!local?'Chỉ hỗ trợ localhost:5155':!owned?'Cần fixture QA từ runner local':'Test Case chưa có cấu hình');}else{",
+          "const authKey=(spec.requires||[]).find(k=>k==='admin_token'||k==='customer_token');",
+          "if(authKey&&!usable(pm.variables.get(authKey))){",
+          "const role=authKey==='admin_token'?'admin':'customer';const email=pm.variables.get(role+'_email'),password=pm.variables.get(role+'_password');",
+          "if(!email||!password){stop('Thiếu '+role+'_email hoặc '+role+'_password trong KidStyle Local');}else{",
+          "pm.sendRequest({url:pm.variables.get('base_url')+(role==='admin'?'/api/auth/staff/login':'/api/auth/login'),method:'POST',header:{'Content-Type':'application/json'},body:{mode:'raw',raw:JSON.stringify(role==='admin'?{email,password}:{identifier:email,password})}},(err,res)=>{",
+          "if(err||!res||res.code!==200){stop('Tự đăng nhập '+role+' thất bại (HTTP '+(res?.code||'network')+'). Kiểm tra tài khoản, mật khẩu và Desktop Agent.');return;}",
+          "let b;try{b=res.json();}catch(e){stop('Phản hồi đăng nhập không phải JSON');return;}if(!b.accessToken){stop('Phản hồi đăng nhập không có JWT');return;}",
+          "saveLocal(authKey,b.accessToken);if(role==='customer'){if(b.refreshToken)saveLocal('refresh_token',b.refreshToken);if(b.user?.id)saveLocal('customer_id',String(b.user.id));}",
+          "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+b.accessToken});proceed();",
+          "});}}else{if(authKey)pm.request.headers.upsert({key:'Authorization',value:'Bearer '+pm.variables.get(authKey)});proceed();}}"
         ]
       }
     },
