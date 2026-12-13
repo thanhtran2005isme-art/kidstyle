@@ -19,7 +19,7 @@ public class AdminOrdersController(AdminDbContext db) : ControllerBase
         var q = db.DonHang.Include(d => d.ChiTiet).AsQueryable();
         if (!string.IsNullOrEmpty(status)) q = q.Where(d => d.TrangThai == status);
         if (!string.IsNullOrEmpty(search))
-            q = q.Where(d => d.MaDonHang.Contains(search) || d.TenNguoiNhan.Contains(search) || d.SoDienThoai.Contains(search));
+            q = q.Where(d => d.MaDonHang.Contains(search) || d.TenNguoiNhan.Contains(search) || d.SoDienThoai.Contains(search) || d.Email.Contains(search));
 
         var total = await q.CountAsync();
         var items = await q.OrderByDescending(d => d.NgayTao)
@@ -31,7 +31,7 @@ public class AdminOrdersController(AdminDbContext db) : ControllerBase
     [HasPermission("orders.view")]
     public async Task<IActionResult> GetById(int id)
     {
-        var dh = await db.DonHang.Include(d => d.ChiTiet).Include(d => d.NguoiDung)
+        var dh = await db.DonHang.Include(d => d.ChiTiet)
             .FirstOrDefaultAsync(d => d.Id == id);
         return dh is null ? NotFound() : Ok(dh);
     }
@@ -40,10 +40,20 @@ public class AdminOrdersController(AdminDbContext db) : ControllerBase
     [HasPermission("orders.update_status")]
     public async Task<IActionResult> UpdateStatus(int id, [FromBody] UpdateStatusDto dto)
     {
+        await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         var dh = await db.DonHang.Include(d => d.ChiTiet).FirstOrDefaultAsync(d => d.Id == id);
         if (dh is null) return NotFound();
 
         var truocDo = dh.TrangThai;
+        if (dto.TrangThai == truocDo) return Ok(dh);
+        var allowed = truocDo switch
+        {
+            "pending" => dto.TrangThai is "confirmed" or "cancelled",
+            "confirmed" => dto.TrangThai is "shipping" or "cancelled",
+            "shipping" => dto.TrangThai == "completed",
+            _ => false
+        };
+        if (!allowed) return Conflict(new { error = "Không thể chuyển trạng thái đơn hàng theo quy trình hiện tại." });
 
         dh.TrangThai = dto.TrangThai;
         dh.GhiChuAdmin = dto.GhiChuAdmin;
@@ -63,6 +73,7 @@ public class AdminOrdersController(AdminDbContext db) : ControllerBase
         }
 
         await db.SaveChangesAsync();
+        await transaction.CommitAsync();
         return Ok(dh);
     }
 
