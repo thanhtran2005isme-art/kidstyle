@@ -16,6 +16,7 @@ export interface CustomerSummary {
   name: string;
   phone: string;
   createdAt?: string;
+  isActive?: boolean;
   orderCount: number;
   completedOrders: number;
   cancelledOrders: number;
@@ -143,7 +144,7 @@ export function getDefaultCareStatus(tier: CustomerTier): CustomerCareStatus {
 }
 
 export function buildCustomerSummaries(
-  users: Array<{ name?: string; email?: string; phone?: string; createdAt?: string }>,
+  users: Array<{ name?: string; email?: string; phone?: string; createdAt?: string; isActive?: boolean }>,
   orders: Order[],
   storedProfiles: Record<string, StoredCustomerProfile>,
   products: Product[] = [],
@@ -189,7 +190,7 @@ export function buildCustomerSummaries(
     const customerOrders = [...(orderGroups[key] || [])].sort(
       (left, right) => new Date(right.createdAt).getTime() - new Date(left.createdAt).getTime(),
     );
-    const completedOrders = customerOrders.filter((order) => order.status !== 'cancelled');
+    const completedOrders = customerOrders.filter((order) => order.status === 'completed');
     const totalSpend = completedOrders.reduce((sum, order) => sum + (order.total || 0), 0);
     const averageOrderValue = completedOrders.length > 0 ? totalSpend / completedOrders.length : 0;
     const lastOrderAt = customerOrders[0]?.createdAt;
@@ -225,6 +226,7 @@ export function buildCustomerSummaries(
       name: matchedUser?.name || customerOrders[0]?.customer.name || 'Khách hàng',
       phone: matchedUser?.phone || customerOrders[0]?.customer.phone || '',
       createdAt: matchedUser?.createdAt,
+      isActive: matchedUser?.isActive,
       orderCount: customerOrders.length,
       completedOrders: completedOrders.length,
       cancelledOrders: customerOrders.filter((order) => order.status === 'cancelled').length,
