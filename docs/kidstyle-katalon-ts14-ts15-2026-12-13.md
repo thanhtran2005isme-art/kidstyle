@@ -26,3 +26,10 @@ Windows pulled 8510feb, frontend build PASS (bundle warning), backend rebuilt an
 - Consolidated TS14 15/16 PASS, TS15 7/8 PASS; total 155/280 accepted PASS, 1 conditional BLOCKED, 2 ERROR, 122 not authored.
 - f3578e5: wait for the exact authenticated staff name. 4d4d3c7: verified actual CChromeDriver extends ChromeDriver using local javap; invoke executeCdpCommand through the actual runtime class, preserving 375x720 viewport assertions and menu checks.
 - Final targeted suite TS_14_15_Final_Retest 20261213_150059 started at 15:00:59 ICT, original IDs TC14-02 and TC15-08. Pending final report.
+
+## Final acceptance, 2026-12-13
+- Final retest 20261213_150059: TC14-02 PASS; TC15-08 ERROR at viewport check. TS14 consolidated 16/16 PASS.
+- ca2ed2e: reload in mobile emulation and verify CSS viewport metrics. TC15-08 20261213_150855 and diagnostic 20261213_151014 exposed real homepage horizontal overflow: viewport 375x720, scrollWidth 391px, product cards reached x=390px.
+- 07496de: constrain grid tracks with minmax(0,1fr), allow price wrapping, retain cart touch target, and constrain product card min/max width. Pulled to Windows; frontend build PASS, existing large bundle warning. Retest 20261213_151154 passed viewport, catalog navigation and menu closure, but immediate post-close scroll assertion errored.
+- d26473a: verify body/root scroll unlock and actual scrollable content; use instant scroll and wait for nonzero scroll position, preserving viewport/no-overflow assertions. Final isolated TC15-08 20261213_151329: 1/1 PASS, 0 FAIL/ERROR. Consolidated TS15 8/8 PASS. All 24 TS14/15 cases accepted using latest per-case evidence, not a fresh full-suite rerun. Older errors retained.
+- Cumulative 157/280 PASS (56.07%), 1 conditional BLOCKED TC12-04, 122 not implemented. 158/280 authored across 15/25 suites. Full post-fixture regression of TS01-11 remains unexecuted; representative checks accepted. TC14-15 covers enabled COD only.
