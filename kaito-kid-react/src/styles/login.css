@@ -740,6 +740,8 @@ body {
 
 /* Make checkbox wrapper play nice with inline checkbox (no custom span) */
 .checkbox-wrapper input[type="checkbox"] {
+  display: inline-block;
+  flex-shrink: 0;
   width: 16px;
   height: 16px;
   accent-color: #ec4899;
