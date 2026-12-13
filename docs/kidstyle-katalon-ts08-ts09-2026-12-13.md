@@ -27,3 +27,7 @@ Initial UI evidence:
 - TS_09 full run 20261213_090504: 7/8 PASS, completed 09:17:25 ICT. TC09-07 failed at OrderChecks.groovy:32: expected .login-required-box, but /orders is protected by ProtectedRoute and redirects unauthenticated users to /login. The disabled-account login error was already verified before that step.
 - Corrected Katalon assertion to require /login redirect, visible login form, and absence of order page/user details; no production source change needed for this issue. Retest 20261213_112710 hit a temporary Groovy compilation error during keyword editing; fixed duplicated source and malformed line, retest 20261213_112842 launched. Preserve initial failed and error results.
 - Backend full regression: 18/18 PASS (no-build). Awaiting final TC09-07 result, consolidated UI count currently 23/24 PASS.
+
+## Final acceptance
+- TC09-07 retest 20261213_112842: 1/1 PASS, completed 11:29:42 ICT. Verified disabled-account error, redirect to login, and no order/user details displayed.
+- TS_08: 16/16 PASS in full suite. TS_09: 8/8 PASS consolidated from 7 passing cases in full suite and isolated passing retest. Combined 24/24 PASS. Cumulative TS_01–TS_09: 100/280 PASS (35.71%); 9/25 suites accepted. Prior failure and error reports retained; no full TS_09 rerun after keyword-only redirect fix.
