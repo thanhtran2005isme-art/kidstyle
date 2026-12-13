@@ -116,6 +116,8 @@ public class AdminVariantStockController(AdminDbContext db) : ControllerBase
             return BadRequest(new { error = "Số lượng vượt giới hạn." });
         var newQty = mode == "import" ? oldQty + dto.SoLuong :
                      mode == "export" ? oldQty - dto.SoLuong : dto.SoLuong;
+        if (newQty < v.SoLuongDaGiu)
+            return Conflict(new { error = "Không thể giảm tồn dưới số lượng đang được giữ trong giỏ hàng." });
         var diff = newQty - oldQty;
         var variantTotal = await db.TonKhoBienThe.Where(x => x.SanPhamId == sp.Id).SumAsync(x => (long)x.SoLuong);
         if (variantTotal != sp.TonKho)
