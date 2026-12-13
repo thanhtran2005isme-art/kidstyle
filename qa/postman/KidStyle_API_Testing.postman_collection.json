@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "735f6e97-c5b1-4944-8833-4396e039acdc",
     "name": "KidStyle_API_Testing",
-    "description": "120 ca / 10 nhóm. Chỉ QA localhost. Runtime fixtures: qa/postman runner. Không chứa credentials/JWT. Chưa nghiệm thu.",
+    "description": "120 ca / 10 nhóm. Chỉ QA localhost. Runtime fixtures: qa/postman runner. Không chứa credentials/JWT. Chưa nghiệm thu. Send riêng: nhập thông tin đăng nhập vào local Value của KidStyle Local; chạy TC-API-01-01/02 để giữ JWT local. Newman giữ nguyên token runtime.",
     "schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -3256,7 +3256,7 @@
           "const missing=(spec?.requires||[]).filter(k=>!pm.variables.get(k));",
           "const local=pm.variables.get('base_url')==='http://localhost:5155';",
           "const owned=!spec?.mutation||(pm.variables.get('qa_ready')==='yes'&&/^[A-Z0-9]{8}$/.test(pm.variables.get('run_id')||'')&&/^qa-pm-[a-z0-9]+@kidstyle\\.test$/.test(pm.variables.get('customer_email')||''));",
-          "if(!local||!owned||missing.length){console.warn('NOT RUN '+id+': local QA variables missing '+missing.join(', '));pm.execution.skipRequest();}",
+          "if(!local||!owned||missing.length){console.error('NOT RUN '+id+': '+(!local?'Chỉ hỗ trợ localhost:5155':!owned?'Cần fixture QA từ runner local':'Thiếu biến: '+missing.join(', ')+'; hãy chọn KidStyle Local và đăng nhập API_01 trước.'));pm.execution.skipRequest();}",
           "if(id==='TC-API-09-10'&&local&&owned&&!missing.length){pm.sendRequest({url:pm.variables.get('base_url')+'/api/cart',method:'POST',header:{Authorization:'Bearer '+pm.variables.get('customer_token'),'Content-Type':'application/json'},body:{mode:'raw',raw:JSON.stringify({productId:Number(pm.variables.get('fixture_product_id')),size:'110',color:'Trắng',quantity:2})}},(err,res)=>{if(err||res.code!==200||res.json().quantity!==2)throw new Error('QA cart preparation failed');});}"
         ]
       }
@@ -3267,12 +3267,13 @@
         "type": "text/javascript",
         "exec": [
           "const meta=Object.fromEntries(Object.entries(JSON.parse(pm.collectionVariables.get('qa_specs'))).map(([k,v])=>['TC-API-'+k,{status:v[0],requires:v[1],mutation:!!v[2]}]));",
+          "function saveAuth(k,v){pm.variables.set(k,v);if(pm.variables.get('qa_ready')!=='yes'&&pm.environment.name==='KidStyle Local')pm.environment.set(k,v);}",
           "const id=pm.info.requestName.split(\" \")[0];",
           "pm.test(id+\" HTTP status\",()=>pm.response.to.have.status(meta[id].status));",
           "if(pm.response.code===meta[id].status){",
           "switch(id){",
-          "case 'TC-API-01-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.accessToken).to.be.a('string').and.not.empty;pm.expect(b.user.email.toLowerCase()).to.eql(pm.variables.get('customer_email').toLowerCase());pm.variables.set('customer_token',b.accessToken);pm.variables.set('refresh_token',b.refreshToken);pm.variables.set('customer_id',String(b.user.id)); }); break; }",
-          "case 'TC-API-01-02': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.accessToken).to.be.a('string').and.not.empty;pm.expect(b.user.permissions).to.be.an('array');pm.variables.set('admin_token',b.accessToken); }); break; }",
+          "case 'TC-API-01-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.accessToken).to.be.a('string').and.not.empty;pm.expect(b.user.email.toLowerCase()).to.eql(pm.variables.get('customer_email').toLowerCase());saveAuth('customer_token',b.accessToken);saveAuth('refresh_token',b.refreshToken);saveAuth('customer_id',String(b.user.id)); }); break; }",
+          "case 'TC-API-01-02': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.accessToken).to.be.a('string').and.not.empty;pm.expect(b.user.permissions).to.be.an('array');saveAuth('admin_token',b.accessToken); }); break; }",
           "case 'TC-API-01-03': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
           "case 'TC-API-01-04': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
           "case 'TC-API-01-05': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
@@ -3280,7 +3281,7 @@
           "case 'TC-API-01-07': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
           "case 'TC-API-01-08': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
           "case 'TC-API-01-09': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.email.toLowerCase()).to.eql(pm.variables.get('customer_email').toLowerCase()); }); break; }",
-          "case 'TC-API-01-12': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.accessToken).to.be.a('string').and.not.empty;pm.variables.set('customer_token',b.accessToken);pm.variables.set('refresh_token',b.refreshToken); }); break; }",
+          "case 'TC-API-01-12': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.accessToken).to.be.a('string').and.not.empty;saveAuth('customer_token',b.accessToken);saveAuth('refresh_token',b.refreshToken); }); break; }",
           "case 'TC-API-01-13': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.message).to.be.a('string'); }); break; }",
           "case 'TC-API-02-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b.items).to.be.an('array');pm.expect(b.total).to.be.a('number');pm.expect(b.items.length).to.be.at.most(b.pageSize); }); break; }",
           "case 'TC-API-03-01': { pm.test('Nghiệp vụ và cấu trúc phản hồi',()=>{const b=pm.response.json(); pm.expect(b).to.be.an('array'); }); break; }",
