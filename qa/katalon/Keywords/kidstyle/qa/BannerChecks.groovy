@@ -66,7 +66,38 @@ class BannerChecks extends MarketingChecks {
         case 1:
           page();assert !W.getText(css('.banner-admin-page')).contains('NaN');break
         case 2:
-          create(name);saveBanner();verifyBanner(name,'active','/products');assert count(name)==1;break
+          create(name,false)
+          File png=File.createTempFile('kidstyle-banner-valid-','.png')
+          String uploaded=''
+          try{
+            def image=new java.awt.image.BufferedImage(640,240,java.awt.image.BufferedImage.TYPE_INT_RGB)
+            def g=image.createGraphics()
+            try{g.setColor(java.awt.Color.BLUE);g.fillRect(0,0,640,240)}finally{g.dispose()}
+            assert javax.imageio.ImageIO.write(image,'png',png)
+            W.uploadFile(css('#banner-image-file'),png.absolutePath)
+            visible(x("//input[@placeholder='https://example.com/hero-banner.jpg' and starts-with(@value,'/api/banner-images/')]"))
+            uploaded=value(field('URL hình ảnh'))
+            assert uploaded==~ /\/api\/banner-images\/[a-f0-9]{32}\.png/
+            W.waitForElementClickable(b('Lưu banner'),30);saveBanner()
+            page();visible(card(name));assert count(name)==1
+            assert QaFixtures.sql("SELECT COUNT(*) FROM Banner WHERE TieuDe="+QaFixtures.q(name)+" AND HinhAnh="+QaFixtures.q(uploaded)+" AND LienKet='/products' AND TrangThai='active';")=='1'
+            def target=x("//article[.//h3[normalize-space(.)='"+name+"']]//img")
+            visible(target)
+            for(int k=0;k<10;k++){if(W.executeJavaScript("return arguments[0].complete && arguments[0].naturalWidth>0",[W.findWebElement(target,5)]))break;W.delay(1)}
+            assert W.getAttribute(target,'src').endsWith(uploaded)
+            assert W.executeJavaScript("return arguments[0].complete && arguments[0].naturalWidth>0",[W.findWebElement(target,5)])
+            W.takeScreenshot()
+          }finally{
+            png.delete()
+            if(uploaded==~ /\/api\/banner-images\/[a-f0-9]{32}\.png/){
+              QaFixtures.sql("DELETE FROM Banner WHERE TieuDe="+QaFixtures.q(name)+" AND HinhAnh="+QaFixtures.q(uploaded)+";")
+              if(QaFixtures.sql("SELECT COUNT(*) FROM Banner WHERE HinhAnh="+QaFixtures.q(uploaded)+";")=='0'){
+                File local=new File('C:/Users/Admin/Pictures/kidstyle/BACKEND/API.Admin/App_Data/banner-images',uploaded.tokenize('/').last())
+                if(local.isFile())local.delete()
+              }
+            }
+          }
+          break
         case 3:
           create(name,false);click(b('Lưu banner'));visible(x("//*[contains(@class,'admin-ui-toast') and contains(normalize-space(.),'hình ảnh banner')]"));visible(field('URL hình ảnh'));assert count(name)==0;W.takeScreenshot();click(b('Hủy'));page();W.verifyElementNotPresent(card(name),2);break
         case 4:
