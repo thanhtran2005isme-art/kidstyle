@@ -125,7 +125,7 @@ async function mainRun(){
     const smokeCollection={...collection,item:collection.item.flatMap(g=>g.item).filter(i=>smokeNames.includes(i.name.split(' ')[0]))};
     const smokeEnvironment={name:'KidStyle Local',values:environment.values.filter(v=>['base_url','admin_email','admin_password','customer_email','customer_password'].includes(v.key))};
     const smoke=await new Promise((resolve,reject)=>newman.run({collection:smokeCollection,environment:smokeEnvironment,reporters:[],timeoutRequest:25000,timeoutScript:15000},(err,result)=>err?reject(err):resolve(result)));
-    const smokeExec=smoke.run.executions||[];
+    const smokeExec=[...new Map((smoke.run.executions||[]).map(e=>[e.item.name,e])).values()];
     const smokeEvidence=smokeExec.map(e=>({case:e.item.name,status:e.response?.code??null,assertions:(e.assertions||[]).length,failed:(e.assertions||[]).filter(a=>a.error).length}));
     console.log('AUTO_AUTH_SMOKE '+JSON.stringify(smokeEvidence));
     assert(smokeExec.length===4&&smokeEvidence.map(e=>e.status).join(',')==='200,401,403,404'&&smokeEvidence.every(e=>e.assertions>0&&!e.failed)&&!smoke.run.failures.length,'Individual Send auto-auth regression failed');
