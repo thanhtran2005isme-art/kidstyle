@@ -163,6 +163,7 @@ public class AuthService(
         if (string.IsNullOrEmpty(user.PasswordHash) ||
             !BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
             throw new UnauthorizedAccessException("Sai mật khẩu");
+        if (!user.IsActive) throw new UnauthorizedAccessException("Tài khoản đã bị vô hiệu hóa.");
         if (!user.TwoFactorEnabled || string.IsNullOrEmpty(user.TwoFactorSecret))
             throw new UnauthorizedAccessException("Tài khoản chưa bật 2FA");
         if (!twoFactor.VerifyCode(user.TwoFactorSecret, dto.Code))
@@ -179,7 +180,7 @@ public class AuthService(
     public async Task<TokenDTO> RefreshTokenAsync(string refreshToken)
     {
         var user = await db.Users
-            .FirstOrDefaultAsync(u => u.RefreshToken == refreshToken && u.RefreshTokenExpiry > DateTime.UtcNow);
+            .FirstOrDefaultAsync(u => u.IsActive && u.RefreshToken == refreshToken && u.RefreshTokenExpiry > DateTime.UtcNow);
         if (user is null) throw new UnauthorizedAccessException("Refresh token không hợp lệ hoặc đã hết hạn");
         return GenerateTokenResponse(user);
     }
