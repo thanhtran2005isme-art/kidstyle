@@ -60,7 +60,7 @@ export default function ProductCard({ product, onToggleWishlist, isWishlisted }:
         </Link>
         {/* Badge */}
         {product.isNew && <span className="ivy-badge ivy-badge-new">MỚI</span>}
-        {product.isSale && !product.isNew && <span className="ivy-badge ivy-badge-sale">GIẢM GIÁ</span>}
+        {product.isSale && <span className="ivy-badge ivy-badge-sale">GIẢM GIÁ</span>}
         {product.isBestSeller && !product.isNew && !product.isSale && <span className="ivy-badge ivy-badge-hot">BÁN CHẠY</span>}
       </div>
 
