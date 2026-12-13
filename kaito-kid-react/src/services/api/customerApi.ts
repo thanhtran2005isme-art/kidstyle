@@ -31,6 +31,12 @@ export interface CustomerListResponse {
   totalPages: number;
 }
 
+function normalizeCustomer(raw: any): CustomerDTO {
+  return { id: raw.id, name: raw.hoTen ?? raw.name ?? '', email: raw.email ?? '',
+    phone: raw.soDienThoai ?? raw.phone, isActive: raw.trangThai ?? raw.isActive ?? false,
+    createdAt: raw.ngayTao ?? raw.createdAt, orderCount: raw.orderCount, totalSpent: raw.totalSpent };
+}
+
 export const customerApi = {
   /**
    * Lấy danh sách khách hàng (Admin)
@@ -40,7 +46,7 @@ export const customerApi = {
       const response = await apiClient.get<CustomerListResponse>('/api/admin/customers', { params });
       return {
         success: true,
-        data: response.data,
+        data: { ...response.data, items: response.data.items.map(normalizeCustomer) },
       };
     } catch (error) {
       return {
@@ -58,7 +64,7 @@ export const customerApi = {
       const response = await apiClient.get<CustomerDTO>(`/api/admin/customers/${id}`);
       return {
         success: true,
-        data: response.data,
+        data: normalizeCustomer(response.data),
       };
     } catch (error) {
       return {
