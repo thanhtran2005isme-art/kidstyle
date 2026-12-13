@@ -1,4 +1,5 @@
 import apiClient, { getErrorMessage } from '../apiClient';
+import { bannerImageSrc } from './bannerApi';
 import type { ApiResponse } from '../../types/api';
 
 export interface PublicBannerDTO {
@@ -23,7 +24,7 @@ export const publicBannerApi = {
       const params: Record<string, string> = { position };
       if (type) params.type = type;
       const res = await apiClient.get<PublicBannerDTO[]>('/api/banners', { params });
-      return { success: true, data: res.data };
+      return { success: true, data: res.data.map(banner => ({ ...banner, image: bannerImageSrc(banner.image) })) };
     } catch (e) { return { success: false, error: getErrorMessage(e) }; }
   },
 };
