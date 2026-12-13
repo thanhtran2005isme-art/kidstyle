@@ -41,9 +41,9 @@ function mapDtoToReview(dto: ReviewDTO): ReviewRecord {
     id: dto.id,
     orderId: String(dto.donHangId || ''),
     productId: dto.sanPhamId,
-    productName: '', // will be resolved from product lookup
+    productName: dto.tenSanPham || '',
     customerName: dto.tenKhachHang || 'Khách hàng',
-    customerEmail: '',
+    customerEmail: dto.email || '',
     rating: dto.soSao || 5,
     comment: dto.noiDung || '',
     createdAt: dto.ngayTao || new Date().toISOString(),
@@ -71,7 +71,14 @@ export default function AdminReviews() {
   const loadReviews = async () => {
     const result = await reviewApi.getAll({ page: 1, pageSize: 200 });
     if (result.success && result.data) {
-      setReviews(result.data.items.map(mapDtoToReview));
+      const first = result.data;
+      const items = [...first.items];
+      for (let page = 2; (page - 1) * first.pageSize < first.total; page++) {
+        const next = await reviewApi.getAll({ page, pageSize: first.pageSize });
+        if (!next.success || !next.data) break;
+        items.push(...next.data.items);
+      }
+      setReviews(items.map(mapDtoToReview));
     }
   };
 
