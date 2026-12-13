@@ -107,12 +107,15 @@ public class AdminStockReceiptsController(AdminDbContext db) : ControllerBase
                 return BadRequest(new { error = "Đơn giá nhập không được âm." });
         }
 
+        await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+
         // Validate supplier nếu có
         string? tenNCC = dto.TenNhaCungCap?.Trim();
         if (dto.NhaCungCapId.HasValue)
         {
             var ncc = await db.NhaCungCap.FindAsync(dto.NhaCungCapId.Value);
             if (ncc is null) return BadRequest(new { error = "Nhà cung cấp không tồn tại." });
+            if (!ncc.TrangThai) return BadRequest(new { error = "Nhà cung cấp đã ngừng hoạt động." });
             tenNCC = ncc.TenNhaCungCap;
         }
 
@@ -174,7 +177,9 @@ public class AdminStockReceiptsController(AdminDbContext db) : ControllerBase
             // Cộng tồn biến thể nếu có size + màu
             if (!string.IsNullOrWhiteSpace(item.KichCo) && !string.IsNullOrWhiteSpace(item.MauSac))
             {
-                var variant = await db.TonKhoBienThe.FirstOrDefaultAsync(t =>
+                var variant = db.TonKhoBienThe.Local.FirstOrDefault(t =>
+                    t.SanPhamId == sp.Id && t.KichCo == item.KichCo && t.MauSac == item.MauSac)
+                    ?? await db.TonKhoBienThe.FirstOrDefaultAsync(t =>
                     t.SanPhamId == sp.Id && t.KichCo == item.KichCo && t.MauSac == item.MauSac);
 
                 if (variant is null)
@@ -230,6 +235,7 @@ public class AdminStockReceiptsController(AdminDbContext db) : ControllerBase
         db.ChiTietPhieuNhap.AddRange(chiTietList);
         await db.SaveChangesAsync();
 
+        await transaction.CommitAsync();
         return CreatedAtAction(nameof(GetById), new { id = phieu.Id }, new
         {
             phieu.Id, phieu.MaPhieu, phieu.TongGiaTri, phieu.NgayNhap,
@@ -242,6 +248,7 @@ public class AdminStockReceiptsController(AdminDbContext db) : ControllerBase
     [HasPermission("stock_receipts.cancel")]
     public async Task<IActionResult> Cancel(int id, [FromBody] CancelReceiptDTO? dto = null)
     {
+        await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         var p = await db.PhieuNhap
             .Include(x => x.ChiTiet)
             .FirstOrDefaultAsync(x => x.Id == id);
@@ -255,23 +262,23 @@ public class AdminStockReceiptsController(AdminDbContext db) : ControllerBase
         foreach (var ct in p.ChiTiet)
         {
             var sp = await db.SanPham.FindAsync(ct.SanPhamId);
-            if (sp is null) continue;
+            if (sp is null || sp.TonKho < ct.SoLuong)
+                return Conflict(new { error = "Không đủ tồn kho để hủy phiếu nhập." });
 
             var tonKhoTruoc = sp.TonKho;
-            sp.TonKho = Math.Max(0, sp.TonKho - ct.SoLuong);
+            sp.TonKho -= ct.SoLuong;
             sp.NgayCapNhat = DateTime.UtcNow;
-            if (sp.TonKho == 0) sp.TrangThai = "out-of-stock";
+            if (sp.TonKho == 0 && sp.TrangThai == "active") sp.TrangThai = "out-of-stock";
 
             // Trừ biến thể
             if (!string.IsNullOrWhiteSpace(ct.KichCo) && !string.IsNullOrWhiteSpace(ct.MauSac))
             {
                 var variant = await db.TonKhoBienThe.FirstOrDefaultAsync(t =>
                     t.SanPhamId == sp.Id && t.KichCo == ct.KichCo && t.MauSac == ct.MauSac);
-                if (variant is not null)
-                {
-                    variant.SoLuong = Math.Max(0, variant.SoLuong - ct.SoLuong);
-                    variant.NgayCapNhat = DateTime.UtcNow;
-                }
+                if (variant is null || variant.SoLuong - variant.SoLuongDaGiu < ct.SoLuong)
+                    return Conflict(new { error = "Không đủ tồn khả dụng của biến thể để hủy phiếu nhập." });
+                variant.SoLuong -= ct.SoLuong;
+                variant.NgayCapNhat = DateTime.UtcNow;
             }
 
             db.TonKhoLichSu.Add(new TonKhoLichSu
@@ -295,6 +302,7 @@ public class AdminStockReceiptsController(AdminDbContext db) : ControllerBase
             : $"{p.GhiChu}\n[Đã hủy] {dto?.LyDo}";
 
         await db.SaveChangesAsync();
+        await transaction.CommitAsync();
         return Ok(new { message = "Đã hủy phiếu nhập và rollback tồn kho.", maPhieu = p.MaPhieu });
     }
 }
