@@ -45,15 +45,6 @@ const COLOR_MAP: Record<string, string> = {
   'Tím': '#9333ea',
 };
 
-// Bảng size mẫu cho áo (cm). Production nên đặt vào DB
-const SIZE_TABLE_TOP = [
-  { size: 'S',  shoulder: 38, chest: 90,  waist: 80,  length: 65, height: '< 1m60' },
-  { size: 'M',  shoulder: 40, chest: 96,  waist: 85,  length: 67, height: '1m60-1m65' },
-  { size: 'L',  shoulder: 42, chest: 102, waist: 90,  length: 69, height: '1m65-1m70' },
-  { size: 'XL', shoulder: 44, chest: 108, waist: 95,  length: 71, height: '1m70-1m75' },
-  { size: 'XXL', shoulder: 46, chest: 114, waist: 100, length: 73, height: '> 1m75' },
-];
-
 export default function ProductDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -122,9 +113,12 @@ export default function ProductDetail() {
     else if (cat.includes('đầm') || cat.includes('váy') || cat.includes('dam') || cat.includes('vay')) type = 'dress';
     else if (cat.includes('giày') || cat.includes('giay')) type = 'shoes';
     if (type !== 'shoes' && (product.gender === 'Tre em' || product.ageGroup)) type = 'kids';
+    let cancelled = false;
+    setSizeChart(null);
     void productExtrasApi.getSizeChart(type).then((r) => {
-      if (r.success && r.data) setSizeChart(r.data);
+      if (!cancelled && r.success && r.data) setSizeChart(r.data);
     });
+    return () => { cancelled = true; };
   }, [product]);
 
   // Q&A list
@@ -177,6 +171,7 @@ export default function ProductDetail() {
           gender: pRes.data.gender,
         });
       } else {
+        setProduct(null); setRelated([]); setReviews([]);
         toast.error(pRes.error || 'Không tìm thấy sản phẩm');
       }
       if (rRes.success && rRes.data) setRelated(rRes.data);
@@ -184,6 +179,7 @@ export default function ProductDetail() {
         setReviews(((revRes as { data: CustomerReviewDTO[] }).data) || []);
       }
     } catch (e) {
+      setProduct(null); setRelated([]); setReviews([]);
       console.error(e);
       toast.error('Không thể tải chi tiết sản phẩm');
     } finally {
@@ -506,7 +502,7 @@ export default function ProductDetail() {
                   <PiRulerBold style={{ verticalAlign: -2 }} /> Hướng dẫn chọn size
                 </button>
               </div>
-              <div className="pd-size-options">
+              <div className="pd-size-options" aria-busy={stockLoadedFor !== product.id}>
                 {product.sizes.map((s) => {
                   const stock = stockBySize.get(s) || 0;
                   const out = stock <= 0;
@@ -523,9 +519,9 @@ export default function ProductDetail() {
                   );
                 })}
               </div>
-              {selectedSize && stockBySize.get(selectedSize)! <= 5 && stockBySize.get(selectedSize)! > 0 && (
+              {selectedSize && stockBySize.get(selectedSize)! > 0 && (
                 <div className="pd-size-stock">
-                  <PiFire /> Chỉ còn {stockBySize.get(selectedSize)} sản phẩm size {selectedSize}
+                  <PiPackage /> Còn {stockBySize.get(selectedSize)} sản phẩm size {selectedSize}
                 </div>
               )}
             </div>
@@ -715,39 +711,22 @@ export default function ProductDetail() {
       {/* ============ SIZE GUIDE MODAL ============ */}
       {sizeGuideOpen && (
         <div className="pd-modal-overlay" onClick={() => setSizeGuideOpen(false)}>
-          <div className="pd-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="pd-modal" role="dialog" aria-modal="true" aria-label="Bảng size tham khảo" onClick={(e) => e.stopPropagation()}>
             <div className="pd-modal-header">
               <h3><PiRulerBold style={{ verticalAlign: -3, marginRight: 8 }} /> Bảng size tham khảo</h3>
-              <button className="pd-modal-close" onClick={() => setSizeGuideOpen(false)}><PiX /></button>
+              <button className="pd-modal-close" aria-label="Đóng bảng size" onClick={() => setSizeGuideOpen(false)}><PiX /></button>
             </div>
             <div className="pd-modal-body">
               <p style={{ fontSize: 13, color: '#475569', marginTop: 0 }}>
                 <PiQuestion style={{ verticalAlign: -2 }} /> Cách đo: dùng thước dây mềm, đo sát người. Nếu nằm giữa 2 size, ưu tiên size lớn để mặc thoải mái.
               </p>
-              <table className="pd-size-table">
-                <thead>
-                  <tr>
-                    <th>Size</th>
-                    <th>Vai (cm)</th>
-                    <th>Ngực (cm)</th>
-                    <th>Eo (cm)</th>
-                    <th>Dài áo (cm)</th>
-                    <th>Chiều cao gợi ý</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {SIZE_TABLE_TOP.map((row) => (
-                    <tr key={row.size}>
-                      <td><strong>{row.size}</strong></td>
-                      <td>{row.shoulder}</td>
-                      <td>{row.chest}</td>
-                      <td>{row.waist}</td>
-                      <td>{row.length}</td>
-                      <td>{row.height}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <p>Chọn size theo số đo thực tế của bé. Không sử dụng bảng size người lớn.</p>
+              {sizeChart?.items.length ? <div style={{ overflowX: 'auto' }}>
+                <table className="pd-size-table">
+                  <thead><tr><th>Size</th><th>Chiều cao gợi ý</th><th>Cân nặng</th><th>Ngực (cm)</th><th>Dài (cm)</th></tr></thead>
+                  <tbody>{sizeChart.items.map(row => <tr key={row.size}><td><strong>{row.size}</strong></td><td>{row.height ?? '—'}</td><td>{row.weight ?? '—'}</td><td>{row.chest ?? '—'}</td><td>{row.topLength ?? row.bottomLength ?? '—'}</td></tr>)}</tbody>
+                </table>
+              </div> : <p>Chưa có bảng số đo chi tiết. Kích cỡ hiện có: {product.sizes?.join(', ') || 'Liên hệ cửa hàng'}. Vui lòng đối chiếu số đo của bé.</p>}
               <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 16 }}>
                 * Số đo có thể chênh lệch ±1cm tùy lô sản xuất.
               </p>
