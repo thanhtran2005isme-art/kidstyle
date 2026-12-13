@@ -1,3 +1,4 @@
+import { bannerImageSrc } from '../services/api/bannerApi';
 import AdminPageDialog from '../components/admin/AdminPageDialog';
 import { useEffect, useMemo, useState } from 'react';
 import { useAdminUi } from '../components/admin/AdminUiProvider';
@@ -45,6 +46,8 @@ export default function AdminBanners() {
   const [showForm, setShowForm] = useState(false);
   const [editingBannerId, setEditingBannerId] = useState<number | null>(null);
   const [msg, setMsg] = useState('');
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState('');
   const [form, setForm] = useState<BannerFormState>(createBannerDefaults('slider'));
 
   useEffect(() => {
@@ -114,24 +117,47 @@ export default function AdminBanners() {
   );
 
   const openCreateForm = () => {
+    setUploadError('');
     setEditingBannerId(null);
     setForm(createBannerDefaults(activeTab, banners));
     setShowForm(true);
   };
 
   const openEditForm = (banner: BannerItem) => {
+    setUploadError('');
     setEditingBannerId(banner.id);
     setForm({ ...banner });
     setShowForm(true);
   };
 
   const closeForm = () => {
+    setUploadError('');
     setEditingBannerId(null);
     setForm(createBannerDefaults(activeTab, banners));
     setShowForm(false);
   };
 
+  const uploadImage = async (file?: File) => {
+    if (!file || uploading) return;
+    setUploadError('');
+    if (!/\.(png|jpe?g|webp)$/i.test(file.name) || !['image/png','image/jpeg','image/webp'].includes(file.type)) {
+      setUploadError('Định dạng không hỗ trợ. Chỉ chấp nhận PNG, JPG, JPEG, WebP.');
+      return;
+    }
+    if (!file.size || file.size > 5 * 1024 * 1024) {
+      setUploadError('Ảnh banner phải có dung lượng từ 1 byte đến 5 MB.');
+      return;
+    }
+    setUploading(true);
+    try {
+      const result = await bannerApi.uploadImage(file);
+      if (result.success && result.data) setForm(current => ({ ...current, imageUrl: result.data!.url }));
+      else setUploadError(result.error || 'Không thể tải ảnh lên.');
+    } finally { setUploading(false); }
+  };
+
   const handleSave = async () => {
+    if (uploading || uploadError) return;
     if (!form.title.trim() || !form.imageUrl.trim()) {
       notify({
         tone: 'error',
@@ -324,7 +350,7 @@ export default function AdminBanners() {
           filteredBanners.map((banner, index) => (
             <article key={banner.id} className="banner-card">
               <div className="banner-image-wrapper">
-                <img src={banner.imageUrl} alt={banner.title} />
+                <img src={bannerImageSrc(banner.imageUrl)} alt={banner.title} />
                 <span className="banner-order-pill">{formatOrderLabel(banner.order)}</span>
                 <div className="banner-card-overlay">
                   <button
@@ -522,10 +548,15 @@ export default function AdminBanners() {
                         className="form-control"
                         value={form.imageUrl}
                         onChange={(event) =>
-                          setForm((current) => ({ ...current, imageUrl: event.target.value }))
+                          { setUploadError(''); setForm((current) => ({ ...current, imageUrl: event.target.value })); }
                         }
                         placeholder="https://example.com/hero-banner.jpg"
                       />
+                      <label htmlFor="banner-image-file" className="form-label" style={{ marginTop: 10 }}>Tải ảnh banner từ máy</label>
+                      <input id="banner-image-file" className="form-control" type="file" accept="image/png,image/jpeg,image/webp" disabled={uploading} onChange={e => { void uploadImage(e.target.files?.[0]); e.target.value = ''; }} />
+                      <small>PNG, JPG, JPEG, WebP · tối đa 5 MB</small>
+                      {uploading && <p role="status">Đang tải ảnh...</p>}
+                      {uploadError && <p role="alert" className="banner-upload-error" style={{ color: '#b91c1c' }}>{uploadError}</p>}
                     </div>
 
                     <div className="form-grid">
@@ -629,7 +660,7 @@ export default function AdminBanners() {
                   <div className="banner-preview-panel">
                     <h4>Preview hero</h4>
                     <div className="banner-preview-card">
-                      <img src={previewBanner.imageUrl || '/slide_1.jpg'} alt={previewBanner.title} />
+                      <img src={bannerImageSrc(previewBanner.imageUrl || '/slide_1.jpg')} alt={previewBanner.title} />
                       <div className="banner-preview-overlay">
                         <span className="banner-preview-tagline">
                           {previewBanner.tagline || 'TAGLINE'}
@@ -665,7 +696,7 @@ export default function AdminBanners() {
                 <button className="btn btn-outline" onClick={closeForm}>
                   Hủy
                 </button>
-                <button className="btn btn-primary" onClick={handleSave}>
+                <button className="btn btn-primary" onClick={handleSave} disabled={uploading || !!uploadError}>
                   <AdminIcon name="fa fa-save" /> Lưu banner
                 </button>
               </div>
