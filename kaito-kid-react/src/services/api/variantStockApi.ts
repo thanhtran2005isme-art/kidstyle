@@ -48,9 +48,9 @@ export const variantStockApi = {
     }
   },
 
-  async adjustVariant(id: number, soLuong: number, lyDo?: string): Promise<ApiResponse<{ id: number; sanPhamId: number; kichCo: string; mauSac: string; soLuong: number; tonKhoTongMoi: number }>> {
+  async adjustVariant(id: number, soLuong: number, lyDo?: string, loaiThayDoi: 'import' | 'export' | 'set' = 'set'): Promise<ApiResponse<{ id: number; sanPhamId: number; kichCo: string; mauSac: string; soLuong: number; tonKhoTongMoi: number }>> {
     try {
-      const res = await apiClient.put(`/api/admin/variant-stock/${id}`, { soLuong, lyDo });
+      const res = await apiClient.put(`/api/admin/variant-stock/${id}`, { soLuong, lyDo, loaiThayDoi });
       return { success: true, data: res.data };
     } catch (error) {
       return { success: false, error: getErrorMessage(error) };
