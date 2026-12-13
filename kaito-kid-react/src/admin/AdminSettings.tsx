@@ -92,6 +92,7 @@ function getFlashIcon(type: FlashMessage['type']) {
 export default function AdminSettings() {
   const [activeTab, setActiveTab] = useState<TabType>('general');
   const [settings, setSettings] = useState<AdminSettingsConfig>(() => defaultAdminSettings);
+  const [settingsReady, setSettingsReady] = useState(false);
   const [message, setMessage] = useState<FlashMessage | null>(null);
   const [passwordForm, setPasswordForm] = useState<PasswordFormState>(emptyPasswordForm);
   const [emailActivities, setEmailActivities] = useState<EmailActivityRecord[]>(() => readEmailActivities().slice(0, 6));
@@ -119,6 +120,7 @@ export default function AdminSettings() {
           }
         });
         setSettings(loaded);
+        setSettingsReady(true);
       }
     };
     void loadSettings();
@@ -195,12 +197,13 @@ export default function AdminSettings() {
     return 'security';
   };
 
-  const persistSettings = async (nextSettings: AdminSettingsConfig, successText: string) => {
+  const persistSettings = async (nextSettings: AdminSettingsConfig, successText: string, group?: 'general' | 'payment') => {
+    if (!settingsReady) { showMessage('error', 'Chưa tải được cấu hình, không thể lưu.'); return; }
     setSettings(nextSettings);
 
     // Convert settings to key-value pairs for backend
     const payload: UpsertSettingDTO[] = Object.entries(nextSettings)
-      .filter(([key]) => getSettingGroup(key) === 'general' || getSettingGroup(key) === 'payment')
+      .filter(([key]) => group ? getSettingGroup(key) === group : getSettingGroup(key) === 'general' || getSettingGroup(key) === 'payment')
       .map(([key, value]) => ({
         maCauHinh: key,
         giaTri: typeof value === 'object' ? JSON.stringify(value) : String(value),
@@ -255,7 +258,10 @@ export default function AdminSettings() {
   };
 
   const handleSaveSection = (sectionLabel: string) => {
-    persistSettings(settings, `Đã lưu cài đặt ${sectionLabel}.`);
+    if (sectionLabel === 'thông tin cửa hàng' && settings.storeEmail.trim() && !isValidEmail(settings.storeEmail.trim())) {
+      showMessage('error', 'Email liên hệ không hợp lệ.'); return;
+    }
+    persistSettings(settings, `Đã lưu cài đặt ${sectionLabel}.`, sectionLabel === 'thanh toán' ? 'payment' : 'general');
   };
 
   const handleBankQrUpload = (bankId: number, file: File) => {
@@ -421,7 +427,7 @@ export default function AdminSettings() {
   );
 
   return (
-    <div className="settings-admin-page settings-studio-page">
+    <div className="settings-admin-page settings-studio-page" aria-busy={!settingsReady}>
       <div className="settings-studio-shell">
         <aside className="settings-studio-rail">
           <div className="settings-brand-block">
