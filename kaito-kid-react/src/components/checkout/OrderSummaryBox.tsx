@@ -3,6 +3,7 @@
 import { formatCurrency } from '../../utils/format';
 
 interface Props {
+  items: { id: number; name: string; size?: string; color?: string; quantity: number; price: number }[];
   subtotal: number;
   shippingFee: number;
   couponCode: string | null;
@@ -13,20 +14,22 @@ interface Props {
   promoInput: string;
   onPromoInputChange: (v: string) => void;
   onApplyCoupon: () => void;
+  onRemoveCoupon: () => void;
   submitting: boolean;
   onSubmit: () => void;
   submitLabel?: string;
 }
 
 export default function OrderSummaryBox({
-  subtotal, shippingFee, couponCode, couponDiscount, comboLabel, comboDiscount, total,
-  promoInput, onPromoInputChange, onApplyCoupon,
+  items, subtotal, shippingFee, couponCode, couponDiscount, comboLabel, comboDiscount, total,
+  promoInput, onPromoInputChange, onApplyCoupon, onRemoveCoupon,
   submitting, onSubmit, submitLabel = 'XEM LẠI ĐƠN',
 }: Props) {
   return (
     <div className="ivy-checkout-right">
       <div className="ivy-summary-box">
         <h3>Tóm tắt đơn hàng</h3>
+        <ul aria-label="Sản phẩm trong đơn" style={{ listStyle: 'none', padding: 0, margin: '0 0 12px' }}>{items.map(item => <li className="checkout-summary-item" key={item.id} style={{ padding: '8px 0', borderBottom: '1px solid #eee' }}><strong>{item.name}</strong><div>{item.size} · {item.color}</div><span className="checkout-summary-quantity">{item.quantity}</span> × <span className="checkout-summary-price">{formatCurrency(item.price)}</span></li>)}</ul>
         <div className="ivy-summary-row"><span>Tạm tính</span><span>{formatCurrency(subtotal)}</span></div>
         <div className="ivy-summary-row">
           <span>Phí vận chuyển</span>
@@ -66,7 +69,7 @@ export default function OrderSummaryBox({
         </div>
         {couponCode && couponDiscount > 0 && (
           <p className="ivy-promo-applied">
-            Đã áp dụng: <strong>{couponCode}</strong> (−{formatCurrency(couponDiscount)})
+            Đã áp dụng: <strong>{couponCode}</strong> (−{formatCurrency(couponDiscount)}) <button type="button" onClick={onRemoveCoupon}>Bỏ mã</button>
           </p>
         )}
       </div>
