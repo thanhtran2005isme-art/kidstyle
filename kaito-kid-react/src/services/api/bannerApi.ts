@@ -31,7 +31,18 @@ export interface CreateBannerDTO {
   ngayKetThuc?: string;
 }
 
+export function bannerImageSrc(url: string): string {
+  return url.startsWith('/api/banner-images/') ? (apiClient.defaults.baseURL || '').replace(/\/$/, '') + url : url;
+}
 export const bannerApi = {
+  async uploadImage(file: File): Promise<ApiResponse<{ url: string }>> {
+    try {
+      const data = new FormData();
+      data.append('file', file);
+      const response = await apiClient.post<{ url: string }>('/api/admin/banners/upload-image', data, { headers: { 'Content-Type': 'multipart/form-data' } });
+      return { success: true, data: response.data };
+    } catch (error) { return { success: false, error: getErrorMessage(error) }; }
+  },
   async getAll(): Promise<ApiResponse<BannerDTO[]>> {
     try {
       const response = await apiClient.get<BannerDTO[]>('/api/admin/banners');
