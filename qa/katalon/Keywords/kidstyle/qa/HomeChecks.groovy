@@ -1,0 +1,78 @@
+package kidstyle.qa
+import com.kms.katalon.core.annotation.Keyword
+import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as W
+import com.kms.katalon.core.model.FailureHandling as FH
+import com.kms.katalon.core.testobject.TestObject
+import com.kms.katalon.core.webui.driver.DriverFactory
+import org.openqa.selenium.By
+import org.openqa.selenium.chrome.ChromeDriver
+
+class HomeChecks extends MarketingChecks {
+  final String img='/images/qa/banner-ts12.png'
+  void home(){go('/',css('.home-page'));W.waitForElementNotPresent(x("//p[normalize-space(.)='Đang tải sản phẩm...']"),40);visible(css('.home-page .ivy-product-card'));assert W.getText(css('.main-header .logo')).contains('KidStyle')}
+  void imageOK(TestObject t){visible(t);W.scrollToElement(t,10);assert W.executeJavaScript("return arguments[0].complete && arguments[0].naturalWidth>0",[W.findWebElement(t,5)])}
+  void checkCatalog(String condition,boolean fresh=false,boolean sale=false){
+    Set expected=QaFixtures.sql("SELECT Id FROM SanPham WHERE TrangThai='active' AND GioiTinh='Tre em' AND "+condition+" ORDER BY Id;").readLines().findAll{it==~ /[0-9]+/}.toSet()
+    assert !expected.isEmpty()
+    W.waitForElementNotPresent(css('.pd-loading-shimmer'),45);visible(css('.plp-grid .ivy-product-card'))
+    def next=x("//button[normalize-space(.)='›']");Set actual=[] as Set
+    for(int i=0;i<100;i++){
+      visible(css('.plp-grid .ivy-product-card'))
+      W.findWebElements(css('.plp-grid .ivy-product-card'),5).each{el->
+        String id=el.findElement(By.cssSelector('.ivy-card-name')).getAttribute('href').tokenize('/').last()
+        assert id==~ /[0-9]+/;assert actual.add(id):'Duplicate product across catalog pages'
+        long price=money(el.findElement(By.cssSelector('.ivy-price-current')).text);assert price>0
+        if(fresh)assert !el.findElements(By.cssSelector('.ivy-badge-new')).isEmpty()
+        if(sale){assert !el.findElements(By.cssSelector('.ivy-badge-sale')).isEmpty();assert money(el.findElement(By.cssSelector('.ivy-price-old')).text)>price}
+      }
+      if(!W.verifyElementPresent(next,1,FH.OPTIONAL)||!W.findWebElement(next,5).isEnabled())break
+      click(next);W.waitForElementNotPresent(css('.pd-loading-shimmer'),45)
+    }
+    assert actual==expected:'Catalog ids expected '+expected.size()+', actual '+actual.size()
+    W.comment('Catalog verified '+actual.size()+' active products against local DB')
+  }
+  void categoryMenu(String name,boolean mobile=false){
+    if(mobile){
+      click(css('.main-header .mobile-menu-btn'));visible(css('.mobile-drawer.open'))
+      def details=x("//aside[contains(@class,'mobile-drawer')]//details[.//a[normalize-space(.)='"+name+"']]/summary");click(details)
+      click(x("//aside[contains(@class,'mobile-drawer')]//a[normalize-space(.)='"+name+"']"))
+    }else{
+      W.mouseOver(css('.mega-menu .has-mega-dropdown'));click(x("//div[contains(@class,'mega-dropdown')]//a[normalize-space(.)='"+name+"']"))
+    }
+    W.verifyMatch(W.getUrl(),'.*/products\\?.*category=.*',true)
+    assert java.net.URLDecoder.decode(W.getUrl(),'UTF-8').contains('category='+name)
+  }
+  @Keyword
+  void runHome(int tc){
+    QaFixtures.guard();String title='QA Banner TS15 '+nonce();boolean seeded=false
+    W.openBrowser('');W.maximizeWindow()
+    try{
+      switch(tc){
+        case 1:
+          home();imageOK(css('.home-page > section:first-of-type img'));visible(x("//h2[normalize-space(.)='Danh mục sản phẩm']"));visible(x("//h2[normalize-space(.)='Sản phẩm mới']"))
+          W.findWebElements(css('.home-page .ivy-product-card'),5).each{el->assert money(el.findElement(By.cssSelector('.ivy-price-current')).text)>0;W.executeJavaScript("arguments[0].scrollIntoView({block:'center'})",[el]);def image=el.findElement(By.cssSelector('.ivy-card-image img'));assert W.executeJavaScript("return arguments[0].complete && arguments[0].naturalWidth>0",[image])};break
+        case 2:
+          QaFixtures.sql("INSERT INTO Banner(TieuDe,HinhAnh,LienKet,LoaiBanner,ViTri,ThuTu,TrangThai) VALUES("+QaFixtures.q(title)+","+QaFixtures.q(img)+",'/products','slider','homepage',0,'active');");seeded=true
+          home();def hero=x("//div[contains(@class,'home-page')]/section[1]//img[@alt='"+title+"']");imageOK(hero);assert W.getAttribute(hero,'src').endsWith(img);click(hero);W.verifyEqual(W.getUrl(),base+'/products');visible(css('.plp-grid .ivy-product-card'));break
+        case 3:
+          home();categoryMenu('Áo bé trai');checkCatalog("(DanhMuc='Áo bé trai' OR DanhMucPhu='Áo bé trai')");break
+        case 4:
+          home();click(x("//div[contains(@class,'home-page')]//a[normalize-space(.)='Áo bé gái']"));assert java.net.URLDecoder.decode(W.getUrl(),'UTF-8').contains('category=Áo bé gái');checkCatalog("(DanhMuc='Áo bé gái' OR DanhMucPhu='Áo bé gái')");break
+        case 5:
+          home();click(x("//nav[@class='mega-menu']//a[normalize-space(.)='HÀNG MỚI']"));assert W.getUrl().contains('isNew=true');checkCatalog("LaSanPhamMoi=1",true);break
+        case 6:
+          home();click(x("//nav[@class='mega-menu']//a[normalize-space(.)='KHUYẾN MÃI']"));assert W.getUrl().contains('isSale=true');checkCatalog("DangGiamGia=1",false,true);break
+        case 7:
+          ['terms','privacy','shopping','returns'].each{slug->home();def link=css("footer a[href='/pages/"+slug+"']");W.scrollToElement(link,10);click(link);W.verifyEqual(W.getUrl(),base+'/pages/'+slug);visible(css('article h1'));assert W.getText(css('article')).length()>100;assert !W.getText(css('article h1')).contains('Không tìm thấy');W.takeScreenshot()};break
+        case 8:
+          home();def d=DriverFactory.getWebDriver();assert d instanceof ChromeDriver
+          d.executeCdpCommand('Emulation.setDeviceMetricsOverride',[width:375,height:720,deviceScaleFactor:1,mobile:true]);W.delay(1);assert W.executeJavaScript("return innerWidth===375 && innerHeight===720",[])
+          categoryMenu('Áo bé trai',true);checkCatalog("(DanhMuc='Áo bé trai' OR DanhMucPhu='Áo bé trai')")
+          W.verifyElementNotPresent(css('.mobile-drawer.open'),2);assert W.executeJavaScript("return document.documentElement.scrollWidth<=innerWidth+1 && document.body.style.overflow!=='hidden'",[])
+          click(css('.main-header .mobile-menu-btn'));visible(css('.mobile-drawer.open'));click(css('.mobile-drawer-close'));W.verifyElementNotPresent(css('.mobile-drawer.open'),2);W.executeJavaScript("window.scrollTo(0, Math.min(600,document.documentElement.scrollHeight))",[]);assert W.executeJavaScript("return scrollY>0 && document.documentElement.scrollWidth<=innerWidth+1",[]);W.takeScreenshot();d.executeCdpCommand('Emulation.clearDeviceMetricsOverride',[:]);break
+        default: assert false:'Unknown TS15'
+      }
+      W.takeScreenshot()
+    }finally{try{if(seeded)QaFixtures.sql("DELETE FROM Banner WHERE TieuDe="+QaFixtures.q(title)+" AND HinhAnh="+QaFixtures.q(img)+";")}finally{W.closeBrowser()}}
+  }
+}
