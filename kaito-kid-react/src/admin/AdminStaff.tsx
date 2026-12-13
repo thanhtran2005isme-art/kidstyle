@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 // Trang Quản lý Nhân viên (/admin/staff)
 // - Stat cards, tìm kiếm + lọc (vai trò, trạng thái), bảng nhân viên
 // - Tạo/sửa, đặt lại mật khẩu, mở khóa, vô hiệu hóa (soft delete)
@@ -365,7 +366,7 @@ export default function AdminStaff() {
       </div>
 
       {/* ===== Modal tạo/sửa ===== */}
-      {showForm && (
+      {showForm && createPortal(
         <div className="sm-modal-overlay" onClick={() => setShowForm(false)}>
           <div className="sm-modal" role="dialog" aria-modal="true" aria-labelledby="sm-staff-form-title" onClick={(e) => e.stopPropagation()}>
             <div className="sm-modal-header">
@@ -442,11 +443,11 @@ export default function AdminStaff() {
               </div>
             </form>
           </div>
-        </div>
+        </div>, document.body
       )}
 
       {/* ===== Modal reset password ===== */}
-      {resetTarget && (
+      {resetTarget && createPortal(
         <div className="sm-modal-overlay" onClick={() => setResetTarget(null)}>
           <div className="sm-modal" style={{ maxWidth: 460 }} role="dialog" aria-modal="true" aria-labelledby="sm-reset-title" onClick={(e) => e.stopPropagation()}>
             <div className="sm-modal-header">
@@ -469,7 +470,7 @@ export default function AdminStaff() {
               </div>
             </form>
           </div>
-        </div>
+        </div>, document.body
       )}
     </div>
   );
