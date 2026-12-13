@@ -88,7 +88,7 @@ public class ProductService(CustomerDbContext db) : IProductService
     {
         var product = await db.Products
             .Include(p => p.Reviews.Where(r => r.Status == "approved"))
-            .FirstOrDefaultAsync(p => p.Id == id && p.Status == "active" && p.Gender == "Tre em");
+            .FirstOrDefaultAsync(p => p.Id == id && (p.Status == "active" || p.Status == "out-of-stock") && p.Gender == "Tre em");
 
         return product is null ? null : MapToDetailDTO(product);
     }
@@ -97,7 +97,7 @@ public class ProductService(CustomerDbContext db) : IProductService
     {
         var product = await db.Products
             .Include(p => p.Reviews.Where(r => r.Status == "approved"))
-            .FirstOrDefaultAsync(p => p.Slug == slug && p.Status == "active" && p.Gender == "Tre em");
+            .FirstOrDefaultAsync(p => p.Slug == slug && (p.Status == "active" || p.Status == "out-of-stock") && p.Gender == "Tre em");
 
         return product is null ? null : MapToDetailDTO(product);
     }
